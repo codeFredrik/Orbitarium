@@ -1,0 +1,33 @@
+{
+  "seed": "C:\\Users\\Fredrik\\vscode_projects\\Projects\\Historychat\\config\\seed_topics.orbitarium.yaml",
+  "out_dir": "C:\\Users\\Fredrik\\vscode_projects\\Projects\\Historychat\\data\\orbitarium",
+  "domain": "Orbitarium",
+  "dry_run": true,
+  "totals": {
+    "topics_requested": 5,
+    "topics_ingested": 5,
+    "topics_skipped": 0,
+    "chunks_total": 60
+  },
+  "chunks_per_facet": {
+    "category": {
+      "solar_system": 60,
+      "stars_galaxies": 0,
+      "cosmology": 0,
+      "missions": 0,
+      "instruments": 0,
+      "space_science": 0
+    },
+    "agency": {
+      "nasa": 0,
+      "esa": 0,
+      "isro": 0,
+      "jaxa": 0,
+      "soviet_russian": 0,
+      "cnsa": 0,
+      "multi": 60
+    }
+  },
+  "topics_skipped": [],
+  "topics_under_3_chunks": []
+}

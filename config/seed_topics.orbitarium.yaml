@@ -1,0 +1,1803 @@
+# Curated Space & Astronomy Seed Topics for Orbitarium RAG
+# 300 articles across planets, stars, cosmology, missions, instruments and space science.
+# Fields: title, wiki_page, category, agency, year (null when timeless).
+
+- title: "Sun"
+  wiki_page: "Sun"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Solar System"
+  wiki_page: "Solar_System"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Mercury (planet)"
+  wiki_page: "Mercury_(planet)"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Venus"
+  wiki_page: "Venus"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Earth"
+  wiki_page: "Earth"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Mars"
+  wiki_page: "Mars"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Jupiter"
+  wiki_page: "Jupiter"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Saturn"
+  wiki_page: "Saturn"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Uranus"
+  wiki_page: "Uranus"
+  category: "solar_system"
+  agency: "multi"
+  year: 1781
+
+- title: "Neptune"
+  wiki_page: "Neptune"
+  category: "solar_system"
+  agency: "multi"
+  year: 1846
+
+- title: "Moon"
+  wiki_page: "Moon"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Phobos (moon)"
+  wiki_page: "Phobos_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1877
+
+- title: "Deimos (moon)"
+  wiki_page: "Deimos_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1877
+
+- title: "Io (moon)"
+  wiki_page: "Io_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Europa (moon)"
+  wiki_page: "Europa_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Ganymede (moon)"
+  wiki_page: "Ganymede_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Callisto (moon)"
+  wiki_page: "Callisto_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Titan (moon)"
+  wiki_page: "Titan_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1655
+
+- title: "Enceladus"
+  wiki_page: "Enceladus"
+  category: "solar_system"
+  agency: "multi"
+  year: 1789
+
+- title: "Mimas (moon)"
+  wiki_page: "Mimas_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1789
+
+- title: "Rhea (moon)"
+  wiki_page: "Rhea_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1672
+
+- title: "Iapetus (moon)"
+  wiki_page: "Iapetus_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1671
+
+- title: "Dione (moon)"
+  wiki_page: "Dione_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1684
+
+- title: "Tethys (moon)"
+  wiki_page: "Tethys_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1684
+
+- title: "Hyperion (moon)"
+  wiki_page: "Hyperion_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1848
+
+- title: "Titania (moon)"
+  wiki_page: "Titania_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1787
+
+- title: "Oberon (moon)"
+  wiki_page: "Oberon_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1787
+
+- title: "Miranda (moon)"
+  wiki_page: "Miranda_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1948
+
+- title: "Ariel (moon)"
+  wiki_page: "Ariel_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1851
+
+- title: "Umbriel (moon)"
+  wiki_page: "Umbriel_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1851
+
+- title: "Triton (moon)"
+  wiki_page: "Triton_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1846
+
+- title: "Charon (moon)"
+  wiki_page: "Charon_(moon)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1978
+
+- title: "Pluto"
+  wiki_page: "Pluto"
+  category: "solar_system"
+  agency: "multi"
+  year: 1930
+
+- title: "Ceres (dwarf planet)"
+  wiki_page: "Ceres_(dwarf_planet)"
+  category: "solar_system"
+  agency: "multi"
+  year: 1801
+
+- title: "Eris (dwarf planet)"
+  wiki_page: "Eris_(dwarf_planet)"
+  category: "solar_system"
+  agency: "multi"
+  year: 2005
+
+- title: "Haumea"
+  wiki_page: "Haumea"
+  category: "solar_system"
+  agency: "multi"
+  year: 2004
+
+- title: "Makemake"
+  wiki_page: "Makemake"
+  category: "solar_system"
+  agency: "multi"
+  year: 2005
+
+- title: "Asteroid belt"
+  wiki_page: "Asteroid_belt"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Kuiper belt"
+  wiki_page: "Kuiper_belt"
+  category: "solar_system"
+  agency: "multi"
+  year: 1992
+
+- title: "Oort cloud"
+  wiki_page: "Oort_cloud"
+  category: "solar_system"
+  agency: "multi"
+  year: 1950
+
+- title: "Comet"
+  wiki_page: "Comet"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Halley's Comet"
+  wiki_page: "Halley's_Comet"
+  category: "solar_system"
+  agency: "multi"
+  year: 1705
+
+- title: "Comet Hale–Bopp"
+  wiki_page: "Comet_Hale–Bopp"
+  category: "solar_system"
+  agency: "multi"
+  year: 1995
+
+- title: "Comet Shoemaker–Levy 9"
+  wiki_page: "Comet_Shoemaker–Levy_9"
+  category: "solar_system"
+  agency: "multi"
+  year: 1993
+
+- title: "67P/Churyumov–Gerasimenko"
+  wiki_page: "67P/Churyumov–Gerasimenko"
+  category: "solar_system"
+  agency: "multi"
+  year: 1969
+
+- title: "4 Vesta"
+  wiki_page: "4_Vesta"
+  category: "solar_system"
+  agency: "multi"
+  year: 1807
+
+- title: "2 Pallas"
+  wiki_page: "2_Pallas"
+  category: "solar_system"
+  agency: "multi"
+  year: 1802
+
+- title: "10 Hygiea"
+  wiki_page: "10_Hygiea"
+  category: "solar_system"
+  agency: "multi"
+  year: 1849
+
+- title: "Asteroid"
+  wiki_page: "Asteroid"
+  category: "solar_system"
+  agency: "multi"
+  year: 1801
+
+- title: "Meteoroid"
+  wiki_page: "Meteoroid"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Meteorite"
+  wiki_page: "Meteorite"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Meteor shower"
+  wiki_page: "Meteor_shower"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Perseids"
+  wiki_page: "Perseids"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Solar wind"
+  wiki_page: "Solar_wind"
+  category: "solar_system"
+  agency: "multi"
+  year: 1958
+
+- title: "Corona"
+  wiki_page: "Corona"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Sunspot"
+  wiki_page: "Sunspot"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Solar flare"
+  wiki_page: "Solar_flare"
+  category: "solar_system"
+  agency: "multi"
+  year: 1859
+
+- title: "Coronal mass ejection"
+  wiki_page: "Coronal_mass_ejection"
+  category: "solar_system"
+  agency: "multi"
+  year: 1971
+
+- title: "Heliosphere"
+  wiki_page: "Heliosphere"
+  category: "solar_system"
+  agency: "multi"
+  year: 1990
+
+- title: "Zodiacal light"
+  wiki_page: "Zodiacal_light"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Interplanetary dust cloud"
+  wiki_page: "Interplanetary_dust_cloud"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Nice model"
+  wiki_page: "Nice_model"
+  category: "solar_system"
+  agency: "multi"
+  year: 2005
+
+- title: "Grand Tack hypothesis"
+  wiki_page: "Grand_Tack_hypothesis"
+  category: "solar_system"
+  agency: "multi"
+  year: 2011
+
+- title: "Formation and evolution of the Solar System"
+  wiki_page: "Formation_and_evolution_of_the_Solar_System"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Planetary migration"
+  wiki_page: "Planetary_migration"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Late Heavy Bombardment"
+  wiki_page: "Late_Heavy_Bombardment"
+  category: "solar_system"
+  agency: "multi"
+  year: 1975
+
+- title: "Giant-impact hypothesis"
+  wiki_page: "Giant-impact_hypothesis"
+  category: "solar_system"
+  agency: "multi"
+  year: 1975
+
+- title: "Lunar mare"
+  wiki_page: "Lunar_mare"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Geology of the Moon"
+  wiki_page: "Geology_of_the_Moon"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Atmosphere of Mars"
+  wiki_page: "Atmosphere_of_Mars"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Atmosphere of Venus"
+  wiki_page: "Atmosphere_of_Venus"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Great Red Spot"
+  wiki_page: "Great_Red_Spot"
+  category: "solar_system"
+  agency: "multi"
+  year: 1665
+
+- title: "Rings of Saturn"
+  wiki_page: "Rings_of_Saturn"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Moons of Jupiter"
+  wiki_page: "Moons_of_Jupiter"
+  category: "solar_system"
+  agency: "multi"
+  year: 1610
+
+- title: "Moons of Saturn"
+  wiki_page: "Moons_of_Saturn"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Moons of Uranus"
+  wiki_page: "Moons_of_Uranus"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Moons of Neptune"
+  wiki_page: "Moons_of_Neptune"
+  category: "solar_system"
+  agency: "multi"
+  year: 1846
+
+- title: "Natural satellite"
+  wiki_page: "Natural_satellite"
+  category: "solar_system"
+  agency: "multi"
+  year: null
+
+- title: "Trans-Neptunian object"
+  wiki_page: "Trans-Neptunian_object"
+  category: "solar_system"
+  agency: "multi"
+  year: 1992
+
+- title: "Scattered disc"
+  wiki_page: "Scattered_disc"
+  category: "solar_system"
+  agency: "multi"
+  year: 1992
+
+- title: "Star"
+  wiki_page: "Star"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Stellar classification"
+  wiki_page: "Stellar_classification"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1863
+
+- title: "Main sequence"
+  wiki_page: "Main_sequence"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1910
+
+- title: "Red giant"
+  wiki_page: "Red_giant"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1905
+
+- title: "White dwarf"
+  wiki_page: "White_dwarf"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1910
+
+- title: "Neutron star"
+  wiki_page: "Neutron_star"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1934
+
+- title: "Pulsar"
+  wiki_page: "Pulsar"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1967
+
+- title: "Magnetar"
+  wiki_page: "Magnetar"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1979
+
+- title: "Black hole"
+  wiki_page: "Black_hole"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1916
+
+- title: "Supermassive black hole"
+  wiki_page: "Supermassive_black_hole"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1963
+
+- title: "Stellar black hole"
+  wiki_page: "Stellar_black_hole"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1972
+
+- title: "Event horizon"
+  wiki_page: "Event_horizon"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1958
+
+- title: "Accretion disk"
+  wiki_page: "Accretion_disk"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Supernova"
+  wiki_page: "Supernova"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Type Ia supernova"
+  wiki_page: "Type_Ia_supernova"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1938
+
+- title: "Type II supernova"
+  wiki_page: "Type_II_supernova"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1940
+
+- title: "Nova"
+  wiki_page: "Nova"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Hypernova"
+  wiki_page: "Hypernova"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1998
+
+- title: "Gamma-ray burst"
+  wiki_page: "Gamma-ray_burst"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1967
+
+- title: "Hertzsprung–Russell diagram"
+  wiki_page: "Hertzsprung–Russell_diagram"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1910
+
+- title: "Cepheid variable"
+  wiki_page: "Cepheid_variable"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1784
+
+- title: "Variable star"
+  wiki_page: "Variable_star"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Binary star"
+  wiki_page: "Binary_star"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1804
+
+- title: "Exoplanet"
+  wiki_page: "Exoplanet"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1992
+
+- title: "Methods of detecting exoplanets"
+  wiki_page: "Methods_of_detecting_exoplanets"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1995
+
+- title: "Kepler-452b"
+  wiki_page: "Kepler-452b"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 2015
+
+- title: "Proxima Centauri b"
+  wiki_page: "Proxima_Centauri_b"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 2016
+
+- title: "TRAPPIST-1"
+  wiki_page: "TRAPPIST-1"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 2016
+
+- title: "51 Pegasi b"
+  wiki_page: "51_Pegasi_b"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1995
+
+- title: "HD 209458 b"
+  wiki_page: "HD_209458_b"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1999
+
+- title: "Milky Way"
+  wiki_page: "Milky_Way"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Andromeda Galaxy"
+  wiki_page: "Andromeda_Galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 964
+
+- title: "Triangulum Galaxy"
+  wiki_page: "Triangulum_Galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1654
+
+- title: "Local Group"
+  wiki_page: "Local_Group"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1936
+
+- title: "Galaxy"
+  wiki_page: "Galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: null
+
+- title: "Spiral galaxy"
+  wiki_page: "Spiral_galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1845
+
+- title: "Elliptical galaxy"
+  wiki_page: "Elliptical_galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1924
+
+- title: "Dwarf galaxy"
+  wiki_page: "Dwarf_galaxy"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1938
+
+- title: "Galaxy cluster"
+  wiki_page: "Galaxy_cluster"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1950
+
+- title: "Virgo Cluster"
+  wiki_page: "Virgo_Cluster"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1950
+
+- title: "Great Attractor"
+  wiki_page: "Great_Attractor"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1986
+
+- title: "Laniakea Supercluster"
+  wiki_page: "Laniakea_Supercluster"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 2014
+
+- title: "Local Void"
+  wiki_page: "Local_Void"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1987
+
+- title: "Large Magellanic Cloud"
+  wiki_page: "Large_Magellanic_Cloud"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1519
+
+- title: "Small Magellanic Cloud"
+  wiki_page: "Small_Magellanic_Cloud"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1519
+
+- title: "Orion Nebula"
+  wiki_page: "Orion_Nebula"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1610
+
+- title: "Crab Nebula"
+  wiki_page: "Crab_Nebula"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1054
+
+- title: "Eagle Nebula"
+  wiki_page: "Eagle_Nebula"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1745
+
+- title: "Pillars of Creation"
+  wiki_page: "Pillars_of_Creation"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1995
+
+- title: "Stellar nucleosynthesis"
+  wiki_page: "Stellar_nucleosynthesis"
+  category: "stars_galaxies"
+  agency: "multi"
+  year: 1957
+
+- title: "Big Bang"
+  wiki_page: "Big_Bang"
+  category: "cosmology"
+  agency: "multi"
+  year: 1927
+
+- title: "Age of the universe"
+  wiki_page: "Age_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: 1929
+
+- title: "Cosmic microwave background"
+  wiki_page: "Cosmic_microwave_background"
+  category: "cosmology"
+  agency: "multi"
+  year: 1965
+
+- title: "Dark matter"
+  wiki_page: "Dark_matter"
+  category: "cosmology"
+  agency: "multi"
+  year: 1933
+
+- title: "Dark energy"
+  wiki_page: "Dark_energy"
+  category: "cosmology"
+  agency: "multi"
+  year: 1998
+
+- title: "Lambda-CDM model"
+  wiki_page: "Lambda-CDM_model"
+  category: "cosmology"
+  agency: "multi"
+  year: 1992
+
+- title: "Inflation (cosmology)"
+  wiki_page: "Inflation_(cosmology)"
+  category: "cosmology"
+  agency: "multi"
+  year: 1980
+
+- title: "Expansion of the universe"
+  wiki_page: "Expansion_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: 1929
+
+- title: "Hubble's law"
+  wiki_page: "Hubble's_law"
+  category: "cosmology"
+  agency: "multi"
+  year: 1929
+
+- title: "Hubble tension"
+  wiki_page: "Hubble_tension"
+  category: "cosmology"
+  agency: "multi"
+  year: 2019
+
+- title: "Accelerating expansion of the universe"
+  wiki_page: "Accelerating_expansion_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: 1998
+
+- title: "Cosmological constant"
+  wiki_page: "Cosmological_constant"
+  category: "cosmology"
+  agency: "multi"
+  year: 1917
+
+- title: "Quintessence (physics)"
+  wiki_page: "Quintessence_(physics)"
+  category: "cosmology"
+  agency: "multi"
+  year: 1987
+
+- title: "Modified Newtonian dynamics"
+  wiki_page: "Modified_Newtonian_dynamics"
+  category: "cosmology"
+  agency: "multi"
+  year: 1983
+
+- title: "General relativity"
+  wiki_page: "General_relativity"
+  category: "cosmology"
+  agency: "multi"
+  year: 1915
+
+- title: "Spacetime"
+  wiki_page: "Spacetime"
+  category: "cosmology"
+  agency: "multi"
+  year: 1908
+
+- title: "Gravitational wave"
+  wiki_page: "Gravitational_wave"
+  category: "cosmology"
+  agency: "multi"
+  year: 1916
+
+- title: "Gravitational-wave astronomy"
+  wiki_page: "Gravitational-wave_astronomy"
+  category: "cosmology"
+  agency: "multi"
+  year: 2015
+
+- title: "Big Bang nucleosynthesis"
+  wiki_page: "Big_Bang_nucleosynthesis"
+  category: "cosmology"
+  agency: "multi"
+  year: 1948
+
+- title: "Recombination (cosmology)"
+  wiki_page: "Recombination_(cosmology)"
+  category: "cosmology"
+  agency: "multi"
+  year: 1968
+
+- title: "Dark Ages (cosmology)"
+  wiki_page: "Dark_Ages_(cosmology)"
+  category: "cosmology"
+  agency: "multi"
+  year: 1990
+
+- title: "Reionization"
+  wiki_page: "Reionization"
+  category: "cosmology"
+  agency: "multi"
+  year: 1999
+
+- title: "Galaxy formation and evolution"
+  wiki_page: "Galaxy_formation_and_evolution"
+  category: "cosmology"
+  agency: "multi"
+  year: null
+
+- title: "Structure formation"
+  wiki_page: "Structure_formation"
+  category: "cosmology"
+  agency: "multi"
+  year: null
+
+- title: "Cosmic web"
+  wiki_page: "Cosmic_web"
+  category: "cosmology"
+  agency: "multi"
+  year: 1980
+
+- title: "Friedmann equations"
+  wiki_page: "Friedmann_equations"
+  category: "cosmology"
+  agency: "multi"
+  year: 1922
+
+- title: "Observable universe"
+  wiki_page: "Observable_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: null
+
+- title: "Shape of the universe"
+  wiki_page: "Shape_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: null
+
+- title: "Ultimate fate of the universe"
+  wiki_page: "Ultimate_fate_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: null
+
+- title: "Heat death of the universe"
+  wiki_page: "Heat_death_of_the_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: 1854
+
+- title: "Multiverse"
+  wiki_page: "Multiverse"
+  category: "cosmology"
+  agency: "multi"
+  year: 1957
+
+- title: "Anthropic principle"
+  wiki_page: "Anthropic_principle"
+  category: "cosmology"
+  agency: "multi"
+  year: 1973
+
+- title: "Cosmological principle"
+  wiki_page: "Cosmological_principle"
+  category: "cosmology"
+  agency: "multi"
+  year: 1932
+
+- title: "Copernican principle"
+  wiki_page: "Copernican_principle"
+  category: "cosmology"
+  agency: "multi"
+  year: 1543
+
+- title: "Fine-tuned universe"
+  wiki_page: "Fine-tuned_universe"
+  category: "cosmology"
+  agency: "multi"
+  year: 1980
+
+- title: "Indian Space Research Organisation"
+  wiki_page: "Indian_Space_Research_Organisation"
+  category: "missions"
+  agency: "isro"
+  year: 1969
+
+- title: "Chandrayaan-1"
+  wiki_page: "Chandrayaan-1"
+  category: "missions"
+  agency: "isro"
+  year: 2008
+
+- title: "Chandrayaan-2"
+  wiki_page: "Chandrayaan-2"
+  category: "missions"
+  agency: "isro"
+  year: 2019
+
+- title: "Chandrayaan-3"
+  wiki_page: "Chandrayaan-3"
+  category: "missions"
+  agency: "isro"
+  year: 2023
+
+- title: "Mars Orbiter Mission"
+  wiki_page: "Mars_Orbiter_Mission"
+  category: "missions"
+  agency: "isro"
+  year: 2013
+
+- title: "Gaganyaan"
+  wiki_page: "Gaganyaan"
+  category: "missions"
+  agency: "isro"
+  year: 2018
+
+- title: "Vikram Sarabhai"
+  wiki_page: "Vikram_Sarabhai"
+  category: "missions"
+  agency: "isro"
+  year: 1919
+
+- title: "Aryabhata (satellite)"
+  wiki_page: "Aryabhata_(satellite)"
+  category: "missions"
+  agency: "isro"
+  year: 1975
+
+- title: "Polar Satellite Launch Vehicle"
+  wiki_page: "Polar_Satellite_Launch_Vehicle"
+  category: "missions"
+  agency: "isro"
+  year: 1993
+
+- title: "Geosynchronous Satellite Launch Vehicle"
+  wiki_page: "Geosynchronous_Satellite_Launch_Vehicle"
+  category: "missions"
+  agency: "isro"
+  year: 1996
+
+- title: "LVM3"
+  wiki_page: "LVM3"
+  category: "missions"
+  agency: "isro"
+  year: 2014
+
+- title: "Satish Dhawan Space Centre"
+  wiki_page: "Satish_Dhawan_Space_Centre"
+  category: "missions"
+  agency: "isro"
+  year: 1971
+
+- title: "Rohini (satellite)"
+  wiki_page: "Rohini_(satellite)"
+  category: "missions"
+  agency: "isro"
+  year: 1980
+
+- title: "Bhaskara (satellite)"
+  wiki_page: "Bhaskara_(satellite)"
+  category: "missions"
+  agency: "isro"
+  year: 1979
+
+- title: "Kalpana-1"
+  wiki_page: "Kalpana-1"
+  category: "missions"
+  agency: "isro"
+  year: 2002
+
+- title: "Japan Aerospace Exploration Agency"
+  wiki_page: "Japan_Aerospace_Exploration_Agency"
+  category: "missions"
+  agency: "jaxa"
+  year: 2003
+
+- title: "Hayabusa"
+  wiki_page: "Hayabusa"
+  category: "missions"
+  agency: "jaxa"
+  year: 2003
+
+- title: "Hayabusa2"
+  wiki_page: "Hayabusa2"
+  category: "missions"
+  agency: "jaxa"
+  year: 2014
+
+- title: "Akatsuki (spacecraft)"
+  wiki_page: "Akatsuki_(spacecraft)"
+  category: "missions"
+  agency: "jaxa"
+  year: 2010
+
+- title: "SELENE"
+  wiki_page: "SELENE"
+  category: "missions"
+  agency: "jaxa"
+  year: 2007
+
+- title: "H-IIA"
+  wiki_page: "H-IIA"
+  category: "missions"
+  agency: "jaxa"
+  year: 2001
+
+- title: "H3 (rocket)"
+  wiki_page: "H3_(rocket)"
+  category: "missions"
+  agency: "jaxa"
+  year: 2023
+
+- title: "SLIM (spacecraft)"
+  wiki_page: "SLIM_(spacecraft)"
+  category: "missions"
+  agency: "jaxa"
+  year: 2023
+
+- title: "IKAROS"
+  wiki_page: "IKAROS"
+  category: "missions"
+  agency: "jaxa"
+  year: 2010
+
+- title: "Kibō (ISS module)"
+  wiki_page: "Kibō_(ISS_module)"
+  category: "missions"
+  agency: "jaxa"
+  year: 2008
+
+- title: "China National Space Administration"
+  wiki_page: "China_National_Space_Administration"
+  category: "missions"
+  agency: "cnsa"
+  year: 1993
+
+- title: "Chang'e 1"
+  wiki_page: "Chang'e_1"
+  category: "missions"
+  agency: "cnsa"
+  year: 2007
+
+- title: "Chang'e 2"
+  wiki_page: "Chang'e_2"
+  category: "missions"
+  agency: "cnsa"
+  year: 2010
+
+- title: "Chang'e 3"
+  wiki_page: "Chang'e_3"
+  category: "missions"
+  agency: "cnsa"
+  year: 2013
+
+- title: "Chang'e 4"
+  wiki_page: "Chang'e_4"
+  category: "missions"
+  agency: "cnsa"
+  year: 2018
+
+- title: "Chang'e 5"
+  wiki_page: "Chang'e_5"
+  category: "missions"
+  agency: "cnsa"
+  year: 2020
+
+- title: "Chang'e 6"
+  wiki_page: "Chang'e_6"
+  category: "missions"
+  agency: "cnsa"
+  year: 2024
+
+- title: "Tianwen-1"
+  wiki_page: "Tianwen-1"
+  category: "missions"
+  agency: "cnsa"
+  year: 2020
+
+- title: "Zhurong"
+  wiki_page: "Zhurong"
+  category: "missions"
+  agency: "cnsa"
+  year: 2021
+
+- title: "Tiangong space station"
+  wiki_page: "Tiangong_space_station"
+  category: "missions"
+  agency: "cnsa"
+  year: 2021
+
+- title: "Shenzhou (spacecraft)"
+  wiki_page: "Shenzhou_(spacecraft)"
+  category: "missions"
+  agency: "cnsa"
+  year: 1999
+
+- title: "Long March 5"
+  wiki_page: "Long_March_5"
+  category: "missions"
+  agency: "cnsa"
+  year: 2016
+
+- title: "Sputnik 1"
+  wiki_page: "Sputnik_1"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1957
+
+- title: "Vostok 1"
+  wiki_page: "Vostok_1"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1961
+
+- title: "Vostok programme"
+  wiki_page: "Vostok_programme"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1961
+
+- title: "Voskhod programme"
+  wiki_page: "Voskhod_programme"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1964
+
+- title: "Soyuz (spacecraft)"
+  wiki_page: "Soyuz_(spacecraft)"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1967
+
+- title: "Salyut programme"
+  wiki_page: "Salyut_programme"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1971
+
+- title: "Mir"
+  wiki_page: "Mir"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1986
+
+- title: "Luna 2"
+  wiki_page: "Luna_2"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1959
+
+- title: "Luna 3"
+  wiki_page: "Luna_3"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1959
+
+- title: "Luna 9"
+  wiki_page: "Luna_9"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1966
+
+- title: "Venera 7"
+  wiki_page: "Venera_7"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1970
+
+- title: "Venera 9"
+  wiki_page: "Venera_9"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1975
+
+- title: "Mars 3"
+  wiki_page: "Mars_3"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1971
+
+- title: "Buran (spacecraft)"
+  wiki_page: "Buran_(spacecraft)"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1988
+
+- title: "Roscosmos"
+  wiki_page: "Roscosmos"
+  category: "missions"
+  agency: "soviet_russian"
+  year: 1992
+
+- title: "European Space Agency"
+  wiki_page: "European_Space_Agency"
+  category: "missions"
+  agency: "esa"
+  year: 1975
+
+- title: "Rosetta (spacecraft)"
+  wiki_page: "Rosetta_(spacecraft)"
+  category: "missions"
+  agency: "esa"
+  year: 2004
+
+- title: "Philae (spacecraft)"
+  wiki_page: "Philae_(spacecraft)"
+  category: "missions"
+  agency: "esa"
+  year: 2004
+
+- title: "Mars Express"
+  wiki_page: "Mars_Express"
+  category: "missions"
+  agency: "esa"
+  year: 2003
+
+- title: "Venus Express"
+  wiki_page: "Venus_Express"
+  category: "missions"
+  agency: "esa"
+  year: 2005
+
+- title: "ExoMars"
+  wiki_page: "ExoMars"
+  category: "missions"
+  agency: "esa"
+  year: 2016
+
+- title: "Giotto (spacecraft)"
+  wiki_page: "Giotto_(spacecraft)"
+  category: "missions"
+  agency: "esa"
+  year: 1985
+
+- title: "SMART-1"
+  wiki_page: "SMART-1"
+  category: "missions"
+  agency: "esa"
+  year: 2003
+
+- title: "Apollo 11"
+  wiki_page: "Apollo_11"
+  category: "missions"
+  agency: "nasa"
+  year: 1969
+
+- title: "Apollo program"
+  wiki_page: "Apollo_program"
+  category: "missions"
+  agency: "nasa"
+  year: 1961
+
+- title: "Voyager 1"
+  wiki_page: "Voyager_1"
+  category: "missions"
+  agency: "nasa"
+  year: 1977
+
+- title: "Voyager 2"
+  wiki_page: "Voyager_2"
+  category: "missions"
+  agency: "nasa"
+  year: 1977
+
+- title: "Voyager program"
+  wiki_page: "Voyager_program"
+  category: "missions"
+  agency: "nasa"
+  year: 1977
+
+- title: "Perseverance (rover)"
+  wiki_page: "Perseverance_(rover)"
+  category: "missions"
+  agency: "nasa"
+  year: 2020
+
+- title: "International Space Station"
+  wiki_page: "International_Space_Station"
+  category: "missions"
+  agency: "multi"
+  year: 1998
+
+- title: "Cassini–Huygens"
+  wiki_page: "Cassini–Huygens"
+  category: "missions"
+  agency: "multi"
+  year: 1997
+
+- title: "James Webb Space Telescope"
+  wiki_page: "James_Webb_Space_Telescope"
+  category: "missions"
+  agency: "multi"
+  year: 2021
+
+- title: "BepiColombo"
+  wiki_page: "BepiColombo"
+  category: "missions"
+  agency: "multi"
+  year: 2018
+
+- title: "Gaia (spacecraft)"
+  wiki_page: "Gaia_(spacecraft)"
+  category: "instruments"
+  agency: "esa"
+  year: 2013
+
+- title: "Planck (spacecraft)"
+  wiki_page: "Planck_(spacecraft)"
+  category: "instruments"
+  agency: "esa"
+  year: 2009
+
+- title: "Herschel Space Observatory"
+  wiki_page: "Herschel_Space_Observatory"
+  category: "instruments"
+  agency: "esa"
+  year: 2009
+
+- title: "Hipparcos"
+  wiki_page: "Hipparcos"
+  category: "instruments"
+  agency: "esa"
+  year: 1989
+
+- title: "XMM-Newton"
+  wiki_page: "XMM-Newton"
+  category: "instruments"
+  agency: "esa"
+  year: 1999
+
+- title: "INTEGRAL"
+  wiki_page: "INTEGRAL"
+  category: "instruments"
+  agency: "esa"
+  year: 2002
+
+- title: "CHEOPS"
+  wiki_page: "CHEOPS"
+  category: "instruments"
+  agency: "esa"
+  year: 2019
+
+- title: "Euclid (spacecraft)"
+  wiki_page: "Euclid_(spacecraft)"
+  category: "instruments"
+  agency: "esa"
+  year: 2023
+
+- title: "LISA Pathfinder"
+  wiki_page: "LISA_Pathfinder"
+  category: "instruments"
+  agency: "esa"
+  year: 2015
+
+- title: "Aeolus (satellite)"
+  wiki_page: "Aeolus_(satellite)"
+  category: "instruments"
+  agency: "esa"
+  year: 2018
+
+- title: "Hubble Space Telescope"
+  wiki_page: "Hubble_Space_Telescope"
+  category: "instruments"
+  agency: "nasa"
+  year: 1990
+
+- title: "Chandra X-ray Observatory"
+  wiki_page: "Chandra_X-ray_Observatory"
+  category: "instruments"
+  agency: "nasa"
+  year: 1999
+
+- title: "Spitzer Space Telescope"
+  wiki_page: "Spitzer_Space_Telescope"
+  category: "instruments"
+  agency: "nasa"
+  year: 2003
+
+- title: "Kepler space telescope"
+  wiki_page: "Kepler_space_telescope"
+  category: "instruments"
+  agency: "nasa"
+  year: 2009
+
+- title: "Transiting Exoplanet Survey Satellite"
+  wiki_page: "Transiting_Exoplanet_Survey_Satellite"
+  category: "instruments"
+  agency: "nasa"
+  year: 2018
+
+- title: "Fermi Gamma-ray Space Telescope"
+  wiki_page: "Fermi_Gamma-ray_Space_Telescope"
+  category: "instruments"
+  agency: "nasa"
+  year: 2008
+
+- title: "Compton Gamma Ray Observatory"
+  wiki_page: "Compton_Gamma_Ray_Observatory"
+  category: "instruments"
+  agency: "nasa"
+  year: 1991
+
+- title: "Neil Gehrels Swift Observatory"
+  wiki_page: "Neil_Gehrels_Swift_Observatory"
+  category: "instruments"
+  agency: "nasa"
+  year: 2004
+
+- title: "Wide-field Infrared Survey Explorer"
+  wiki_page: "Wide-field_Infrared_Survey_Explorer"
+  category: "instruments"
+  agency: "nasa"
+  year: 2009
+
+- title: "Astrosat"
+  wiki_page: "Astrosat"
+  category: "instruments"
+  agency: "isro"
+  year: 2015
+
+- title: "Aditya-L1"
+  wiki_page: "Aditya-L1"
+  category: "instruments"
+  agency: "isro"
+  year: 2023
+
+- title: "Giant Metrewave Radio Telescope"
+  wiki_page: "Giant_Metrewave_Radio_Telescope"
+  category: "instruments"
+  agency: "isro"
+  year: 1995
+
+- title: "Hinode (satellite)"
+  wiki_page: "Hinode_(satellite)"
+  category: "instruments"
+  agency: "jaxa"
+  year: 2006
+
+- title: "Hitomi (satellite)"
+  wiki_page: "Hitomi_(satellite)"
+  category: "instruments"
+  agency: "jaxa"
+  year: 2016
+
+- title: "Spektr-R"
+  wiki_page: "Spektr-R"
+  category: "instruments"
+  agency: "soviet_russian"
+  year: 2011
+
+- title: "Five-hundred-meter Aperture Spherical Telescope"
+  wiki_page: "Five-hundred-meter_Aperture_Spherical_Telescope"
+  category: "instruments"
+  agency: "cnsa"
+  year: 2016
+
+- title: "W. M. Keck Observatory"
+  wiki_page: "W._M._Keck_Observatory"
+  category: "instruments"
+  agency: "multi"
+  year: 1993
+
+- title: "Arecibo Observatory"
+  wiki_page: "Arecibo_Observatory"
+  category: "instruments"
+  agency: "multi"
+  year: 1963
+
+- title: "Very Large Array"
+  wiki_page: "Very_Large_Array"
+  category: "instruments"
+  agency: "multi"
+  year: 1980
+
+- title: "Atacama Large Millimeter Array"
+  wiki_page: "Atacama_Large_Millimeter_Array"
+  category: "instruments"
+  agency: "multi"
+  year: 2011
+
+- title: "Event Horizon Telescope"
+  wiki_page: "Event_Horizon_Telescope"
+  category: "instruments"
+  agency: "multi"
+  year: 2019
+
+- title: "Square Kilometre Array"
+  wiki_page: "Square_Kilometre_Array"
+  category: "instruments"
+  agency: "multi"
+  year: 2018
+
+- title: "Laser Interferometer Gravitational-Wave Observatory"
+  wiki_page: "Laser_Interferometer_Gravitational-Wave_Observatory"
+  category: "instruments"
+  agency: "multi"
+  year: 1999
+
+- title: "Virgo interferometer"
+  wiki_page: "Virgo_interferometer"
+  category: "instruments"
+  agency: "multi"
+  year: 2003
+
+- title: "IceCube Neutrino Observatory"
+  wiki_page: "IceCube_Neutrino_Observatory"
+  category: "instruments"
+  agency: "multi"
+  year: 2010
+
+- title: "Parker Solar Probe"
+  wiki_page: "Parker_Solar_Probe"
+  category: "space_science"
+  agency: "nasa"
+  year: 2018
+
+- title: "Van Allen Probes"
+  wiki_page: "Van_Allen_Probes"
+  category: "space_science"
+  agency: "nasa"
+  year: 2012
+
+- title: "Magnetospheric Multiscale Mission"
+  wiki_page: "Magnetospheric_Multiscale_Mission"
+  category: "space_science"
+  agency: "nasa"
+  year: 2015
+
+- title: "Juno (spacecraft)"
+  wiki_page: "Juno_(spacecraft)"
+  category: "space_science"
+  agency: "nasa"
+  year: 2011
+
+- title: "New Horizons"
+  wiki_page: "New_Horizons"
+  category: "space_science"
+  agency: "nasa"
+  year: 2006
+
+- title: "MAVEN"
+  wiki_page: "MAVEN"
+  category: "space_science"
+  agency: "nasa"
+  year: 2013
+
+- title: "Cluster II (spacecraft)"
+  wiki_page: "Cluster_II_(spacecraft)"
+  category: "space_science"
+  agency: "esa"
+  year: 2000
+
+- title: "Copernicus Programme"
+  wiki_page: "Copernicus_Programme"
+  category: "space_science"
+  agency: "esa"
+  year: 2014
+
+- title: "Envisat"
+  wiki_page: "Envisat"
+  category: "space_science"
+  agency: "esa"
+  year: 2002
+
+- title: "ERS-1"
+  wiki_page: "ERS-1"
+  category: "space_science"
+  agency: "esa"
+  year: 1991
+
+- title: "Swarm (spacecraft)"
+  wiki_page: "Swarm_(spacecraft)"
+  category: "space_science"
+  agency: "esa"
+  year: 2013
+
+- title: "CryoSat-2"
+  wiki_page: "CryoSat-2"
+  category: "space_science"
+  agency: "esa"
+  year: 2010
+
+- title: "Meteosat"
+  wiki_page: "Meteosat"
+  category: "space_science"
+  agency: "esa"
+  year: 1977
+
+- title: "GOCE"
+  wiki_page: "GOCE"
+  category: "space_science"
+  agency: "esa"
+  year: 2009
+
+- title: "Vikram Sarabhai Space Centre"
+  wiki_page: "Vikram_Sarabhai_Space_Centre"
+  category: "space_science"
+  agency: "isro"
+  year: 1963
+
+- title: "U R Rao Satellite Centre"
+  wiki_page: "U_R_Rao_Satellite_Centre"
+  category: "space_science"
+  agency: "isro"
+  year: 1972
+
+- title: "Arase (satellite)"
+  wiki_page: "Arase_(satellite)"
+  category: "space_science"
+  agency: "jaxa"
+  year: 2016
+
+- title: "Astrobiology"
+  wiki_page: "Astrobiology"
+  category: "space_science"
+  agency: "multi"
+  year: null
+
+- title: "Fermi paradox"
+  wiki_page: "Fermi_paradox"
+  category: "space_science"
+  agency: "multi"
+  year: 1950
+
+- title: "Planetary habitability"
+  wiki_page: "Planetary_habitability"
+  category: "space_science"
+  agency: "multi"
+  year: null
+
+- title: "Extraterrestrial life"
+  wiki_page: "Extraterrestrial_life"
+  category: "space_science"
+  agency: "multi"
+  year: null
+
+- title: "Space weather"
+  wiki_page: "Space_weather"
+  category: "space_science"
+  agency: "multi"
+  year: 1957
+
+- title: "Heliophysics"
+  wiki_page: "Heliophysics"
+  category: "space_science"
+  agency: "multi"
+  year: null
+
+- title: "Magnetosphere"
+  wiki_page: "Magnetosphere"
+  category: "space_science"
+  agency: "multi"
+  year: 1958
+
+- title: "Aurora"
+  wiki_page: "Aurora"
+  category: "space_science"
+  agency: "multi"
+  year: null
+
+- title: "Ionosphere"
+  wiki_page: "Ionosphere"
+  category: "space_science"
+  agency: "multi"
+  year: 1926
+
+- title: "Geomagnetic storm"
+  wiki_page: "Geomagnetic_storm"
+  category: "space_science"
+  agency: "multi"
+  year: 1859
+
+- title: "Cosmic ray"
+  wiki_page: "Cosmic_ray"
+  category: "space_science"
+  agency: "multi"
+  year: 1912
+
+- title: "Solar energetic particles"
+  wiki_page: "Solar_energetic_particles"
+  category: "space_science"
+  agency: "multi"
+  year: 1942
+
+- title: "Space debris"
+  wiki_page: "Space_debris"
+  category: "space_science"
+  agency: "multi"
+  year: 1957

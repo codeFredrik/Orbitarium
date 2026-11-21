@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Chronicle - Ingestion Pipeline
-Fetches historical corpus articles from Wikipedia via MediaWiki API,
-cleans text, chunks by section with overlap, extracts rich metadata,
-computes BGE dense embeddings into a FAISS index, builds BM25 sparse index,
-and serializes artifacts to data/ for production RAG retrieval.
+RAG Engine - Ingestion Pipeline
+Fetches corpus articles from Wikipedia via the MediaWiki API, cleans text,
+chunks by section with overlap, extracts facet/year/image metadata, computes
+BGE dense embeddings into a FAISS index, builds a BM25 sparse index, and
+serializes artifacts to a configurable output directory for RAG retrieval.
 """
 
 import os
@@ -14,8 +14,9 @@ import json
 import time
 import pickle
 import argparse
+from collections import Counter
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Inject system certificate store for Windows SSL reliability
@@ -35,8 +36,15 @@ from sentence_transformers import SentenceTransformer
 
 # Constants & Paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
-CONFIG_PATH = ROOT_DIR / "config" / "seed_topics.yaml"
-DATA_DIR = ROOT_DIR / "data"
+
+# Make the project root importable when running `python scripts/ingest.py`.
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from app.config import settings  # noqa: E402
+from app.domain import get_domain  # noqa: E402
+
+DEFAULT_SEED_PATH = ROOT_DIR / "config" / "seed_topics.yaml"
 
 DISCARD_SECTIONS = {
     "see also",
@@ -67,16 +75,24 @@ def load_seed_topics(config_path: Path) -> List[Dict[str, Any]]:
     return topics
 
 
-def fetch_wikipedia_extract(wiki_page: str, max_retries: int = 3) -> Optional[Dict[str, Any]]:
-    """Fetches plain-text sectioned extract from Wikipedia MediaWiki API."""
+def fetch_wikipedia_extract(wiki_page: str, max_retries: int = 3) -> Dict[str, Any]:
+    """
+    Fetches a plain-text sectioned extract plus lead image from Wikipedia.
+
+    Returns a dict with title, fullurl, extract, and image_url on success, or
+    {"error": "<reason>"} for a missing page, a disambiguation page, or a
+    failed request. Never raises.
+    """
     url = "https://en.wikipedia.org/w/api.php"
     params = {
         "action": "query",
-        "prop": "extracts|info",
+        "prop": "extracts|info|pageimages|pageprops",
         "inprop": "url",
         "explaintext": 1,
         "titles": wiki_page,
         "redirects": 1,
+        "piprop": "thumbnail",
+        "pithumbsize": 640,
         "format": "json",
     }
     headers = {"User-Agent": USER_AGENT}
@@ -89,22 +105,26 @@ def fetch_wikipedia_extract(wiki_page: str, max_retries: int = 3) -> Optional[Di
                 data = resp.json()
                 pages = data.get("query", {}).get("pages", {})
                 if not pages:
-                    return None
+                    return {"error": "no_pages_returned"}
                 page_data = list(pages.values())[0]
                 if "missing" in page_data:
                     print(f"[Warning] Page missing on Wikipedia: {wiki_page}")
-                    return None
+                    return {"error": "missing"}
+                if "disambiguation" in page_data.get("pageprops", {}):
+                    print(f"[Warning] Disambiguation page on Wikipedia: {wiki_page}")
+                    return {"error": "disambiguation"}
                 return {
                     "title": page_data.get("title", wiki_page),
                     "fullurl": page_data.get("fullurl", f"https://en.wikipedia.org/wiki/{wiki_page}"),
                     "extract": page_data.get("extract", ""),
+                    "image_url": page_data.get("thumbnail", {}).get("source"),
                 }
         except Exception as e:
             if attempt == max_retries - 1:
                 print(f"[Error] Failed to fetch {wiki_page}: {e}")
-                return None
+                return {"error": f"fetch_failed: {e}"}
             time.sleep(0.5 * (attempt + 1))
-    return None
+    return {"error": "fetch_failed"}
 
 
 def split_into_sections(text: str) -> List[Dict[str, str]]:
@@ -202,13 +222,25 @@ def split_section_into_chunks(
     return chunks
 
 
-def process_topic(topic_meta: Dict[str, Any], max_chunks_per_topic: int = 14) -> List[Dict[str, Any]]:
-    """Fetches, cleans, and chunks a single topic."""
-    wiki_page = topic_meta.get("wiki_page", topic_meta["title"].replace(" ", "_"))
-    doc_data = fetch_wikipedia_extract(wiki_page)
-    if not doc_data or not doc_data.get("extract"):
-        return []
+def process_topic(
+    topic_meta: Dict[str, Any],
+    max_chunks_per_topic: int = 14,
+) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    """
+    Fetches, cleans, and chunks a single topic.
 
+    Returns (chunks, skip_reason). skip_reason is None on success; otherwise it
+    names why the topic was unusable (missing, disambiguation, empty_extract,
+    fewer_than_2_chunks, ...). Never raises for a single bad topic.
+    """
+    wiki_page = topic_meta.get("wiki_page") or topic_meta["title"].replace(" ", "_")
+    doc_data = fetch_wikipedia_extract(wiki_page)
+    if "error" in doc_data:
+        return [], doc_data["error"]
+    if not doc_data.get("extract"):
+        return [], "empty_extract"
+
+    facet_fields = [facet.metadata_field for facet in get_domain().facets]
     sections = split_into_sections(doc_data["extract"])
     chunks = []
 
@@ -222,18 +254,24 @@ def process_topic(topic_meta: Dict[str, Any], max_chunks_per_topic: int = 14) ->
                 "title": topic_meta["title"],
                 "section": sec_title,
                 "url": doc_data["fullurl"],
-                "era": topic_meta.get("era", "Unknown"),
-                "region": topic_meta.get("region", "Global"),
-                "approx_years": topic_meta.get("approx_years", ""),
-                "text": chunk_text,
             }
+            # Carry every facet field defined by the active domain config.
+            for field in facet_fields:
+                chunk_dict[field] = topic_meta.get(field)
+            chunk_dict["year"] = topic_meta.get("year")
+            chunk_dict["image_url"] = doc_data.get("image_url")
+            chunk_dict["text"] = chunk_text
             chunks.append(chunk_dict)
             if len(chunks) >= max_chunks_per_topic:
                 break
         if len(chunks) >= max_chunks_per_topic:
             break
 
-    return chunks
+    # Validation: a topic that cannot yield at least 2 chunks is skipped.
+    if len(chunks) < 2:
+        return [], "fewer_than_2_chunks"
+
+    return chunks, None
 
 
 def simple_tokenize(text: str) -> List[str]:
@@ -241,21 +279,72 @@ def simple_tokenize(text: str) -> List[str]:
     return re.findall(r"\b[a-zA-Z0-9]{2,}\b", text.lower())
 
 
+def build_ingest_report(
+    seed_path: Path,
+    out_dir: Path,
+    domain,
+    topics: List[Dict[str, Any]],
+    all_chunks: List[Dict[str, Any]],
+    skipped: List[Dict[str, Any]],
+    under_3_chunks: List[Dict[str, Any]],
+    dry_run: bool,
+) -> Dict[str, Any]:
+    """Builds the JSON-serializable payload written to ingest_report.json."""
+    chunks_per_facet: Dict[str, Dict[str, int]] = {}
+    for facet in domain.facets:
+        counts = {value.value: 0 for value in facet.values}
+        observed = Counter(str(chunk.get(facet.metadata_field)) for chunk in all_chunks)
+        for key, count in observed.items():
+            counts[key] = count
+        chunks_per_facet[facet.metadata_field] = counts
+
+    return {
+        "seed": str(seed_path),
+        "out_dir": str(out_dir),
+        "domain": domain.app.name,
+        "dry_run": dry_run,
+        "totals": {
+            "topics_requested": len(topics),
+            "topics_ingested": len(topics) - len(skipped),
+            "topics_skipped": len(skipped),
+            "chunks_total": len(all_chunks),
+        },
+        "chunks_per_facet": chunks_per_facet,
+        "topics_skipped": skipped,
+        "topics_under_3_chunks": under_3_chunks,
+    }
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Ingest Wikipedia articles into Chronicle RAG index")
+    parser = argparse.ArgumentParser(description="Ingest Wikipedia articles into the RAG index")
+    parser.add_argument("--seed", default=str(DEFAULT_SEED_PATH), help="Seed topics YAML file")
+    parser.add_argument("--out-dir", default=str(settings.DATA_DIR), help="Directory for index artifacts")
     parser.add_argument("--workers", type=int, default=10, help="Parallel download workers")
     parser.add_argument("--max-chunks", type=int, default=12, help="Max chunks per topic")
-    parser.add_argument("--limit", type=int, default=None, help="Limit number of topics to ingest (for testing)")
+    parser.add_argument("--limit", type=int, default=None, help="Process only the first N topics")
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and chunk but write no index files")
     args = parser.parse_args()
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    seed_path = Path(args.seed)
+    if not seed_path.is_absolute():
+        seed_path = ROOT_DIR / seed_path
+    out_dir = Path(args.out_dir)
+    if not out_dir.is_absolute():
+        out_dir = ROOT_DIR / out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    topics = load_seed_topics(CONFIG_PATH)
+    topics = load_seed_topics(seed_path)
     if args.limit:
         topics = topics[: args.limit]
         print(f"[Ingest] Limited to {args.limit} topics.")
 
+    domain = get_domain()
+    facet_fields = [facet.metadata_field for facet in domain.facets]
+    print(f"[Ingest] Domain: {domain.app.name}; facet fields: {', '.join(facet_fields)}")
+
     all_chunks = []
+    skipped: List[Dict[str, Any]] = []
+    under_3_chunks: List[Dict[str, Any]] = []
     print(f"[Ingest] Fetching and chunking {len(topics)} topics with {args.workers} workers...")
     start_fetch = time.time()
 
@@ -264,17 +353,56 @@ def main():
         completed_count = 0
         for future in as_completed(futures):
             topic = futures[future]
+            title = topic.get("title", "<unknown>")
             try:
-                topic_chunks = future.result()
-                all_chunks.extend(topic_chunks)
+                topic_chunks, skip_reason = future.result()
             except Exception as e:
-                print(f"[Error] Failed processing {topic.get('title')}: {e}")
+                # Defensive: a single bad topic must never abort the whole ingest.
+                print(f"[Error] Failed processing {title}: {e}")
+                skipped.append({"title": title, "reason": f"exception: {e}"})
+                topic_chunks, skip_reason = [], None
+
+            if skip_reason:
+                print(f"[Skip] {title}: {skip_reason}")
+                skipped.append({"title": title, "reason": skip_reason})
+            elif topic_chunks and len(topic_chunks) < 3:
+                under_3_chunks.append({"title": title, "chunks": len(topic_chunks)})
+
+            if topic_chunks:
+                all_chunks.extend(topic_chunks)
+
             completed_count += 1
             if completed_count % 30 == 0 or completed_count == len(topics):
                 print(f"[Ingest] Progress: {completed_count}/{len(topics)} topics processed ({len(all_chunks)} chunks total)")
 
     fetch_duration = time.time() - start_fetch
     print(f"[Ingest] Ingestion completed in {fetch_duration:.1f}s. Total chunks extracted: {len(all_chunks)}")
+
+    # Always write the report, including for dry runs and fully failed runs.
+    report = build_ingest_report(
+        seed_path=seed_path,
+        out_dir=out_dir,
+        domain=domain,
+        topics=topics,
+        all_chunks=all_chunks,
+        skipped=skipped,
+        under_3_chunks=under_3_chunks,
+        dry_run=args.dry_run,
+    )
+    report_path = out_dir / "ingest_report.json"
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print(f"[Ingest] Wrote ingest report to {report_path}")
+    print(f"[Ingest] Totals: {json.dumps(report['totals'])}")
+
+    if args.dry_run:
+        print("[Ingest] Dry run: fetch and chunk complete; no index files written.")
+        if all_chunks:
+            sample = {k: v for k, v in all_chunks[0].items() if k != "text"}
+            sample["text_preview"] = all_chunks[0].get("text", "")[:200]
+            print("[Ingest] Sample chunk metadata:")
+            print(json.dumps(sample, ensure_ascii=False, indent=2))
+        return
 
     if not all_chunks:
         print("[Error] No chunks were extracted. Aborting index build.")
@@ -285,13 +413,13 @@ def main():
         c["id"] = idx
 
     # 1. Save metadata.json
-    metadata_path = DATA_DIR / "metadata.json"
+    metadata_path = out_dir / "metadata.json"
     print(f"[Ingest] Writing metadata to {metadata_path}...")
     with open(metadata_path, "w", encoding="utf-8") as f:
         json.dump(all_chunks, f, ensure_ascii=False, indent=2)
 
     # 2. Build and save BM25 sparse index
-    bm25_path = DATA_DIR / "bm25.pkl"
+    bm25_path = out_dir / "bm25.pkl"
     print(f"[Ingest] Tokenizing {len(all_chunks)} chunks for BM25...")
     tokenized_corpus = [simple_tokenize(f"{c['title']} {c['section']} {c['text']}") for c in all_chunks]
     bm25 = BM25Okapi(tokenized_corpus)
@@ -300,7 +428,7 @@ def main():
         pickle.dump({"bm25": bm25, "tokenized_corpus": tokenized_corpus}, f, protocol=pickle.HIGHEST_PROTOCOL)
 
     # 3. Build and save FAISS dense index
-    index_path = DATA_DIR / "index.faiss"
+    index_path = out_dir / "index.faiss"
     print("[Ingest] Loading embedding model BAAI/bge-base-en-v1.5...")
     torch.set_num_threads(6)
     embed_model = SentenceTransformer("BAAI/bge-base-en-v1.5", device="cpu")
@@ -332,9 +460,11 @@ def main():
     total_mb = meta_size_mb + bm25_size_mb + index_size_mb
 
     print("\n" + "=" * 60)
-    print("CHRONICLE INGESTION COMPLETE")
+    print("RAG INGESTION COMPLETE")
     print("=" * 60)
-    print(f"Total Topics Processed:  {len(topics)}")
+    print(f"Output Directory:        {out_dir}")
+    print(f"Total Topics Processed:  {len(topics) - len(skipped)}")
+    print(f"Total Topics Skipped:    {len(skipped)}")
     print(f"Total Chunks Generated:  {len(all_chunks)}")
     print(f"Metadata Size:           {meta_size_mb:.2f} MB")
     print(f"BM25 Index Size:         {bm25_size_mb:.2f} MB")
