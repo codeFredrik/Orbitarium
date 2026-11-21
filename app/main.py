@@ -19,10 +19,13 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
 from app.config import settings
+from app.domain import get_domain
 from app.rag.embed import EmbeddingService
 from app.rag.retrieve import HybridRetriever
 from app.rag.rerank import RerankerService
 from app.rag.generate import GenerationService
+
+domain = get_domain()
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -30,18 +33,18 @@ limiter = Limiter(key_func=get_remote_address)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Preloads RAG models and index artifacts into memory during cold start."""
-    print("[Chronicle] Booting up and pre-loading RAG models & index...")
+    print(f"[{domain.app.name}] Booting up and pre-loading RAG models & index...")
     EmbeddingService.get_instance()
     HybridRetriever.get_instance()
     RerankerService.get_instance()
-    print("[Chronicle] Cold start complete. Archives are open.")
+    print(f"[{domain.app.name}] Cold start complete. Archives are open.")
     yield
-    print("[Chronicle] Shutting down.")
+    print(f"[{domain.app.name}] Shutting down.")
 
 
 app = FastAPI(
-    title="Chronicle - World History RAG",
-    description="A production-quality World History FAQ chatbot powered by hybrid retrieval and LLM fallback.",
+    title=f"{domain.app.name} - {domain.app.tagline}",
+    description=domain.app.description,
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -82,48 +85,7 @@ class ChatRequest(BaseModel):
         return clean
 
 
-STARTER_QUESTIONS = [
-    {
-        "question": "What factors triggered the Late Bronze Age collapse around 1200 BCE?",
-        "era": "Ancient",
-        "region": "Trans-regional",
-    },
-    {
-        "question": "How did the Silk Road foster cultural exchange during the Tang Dynasty?",
-        "era": "Medieval",
-        "region": "East Asia",
-    },
-    {
-        "question": "What led to the drafting of the Magna Carta in 1215 and what were its key clauses?",
-        "era": "Medieval",
-        "region": "Europe",
-    },
-    {
-        "question": "How did the Gutenberg printing press accelerate the spread of the Protestant Reformation?",
-        "era": "Early Modern",
-        "region": "Europe",
-    },
-    {
-        "question": "What were the administrative and religious policies of Akbar the Great in the Mughal Empire?",
-        "era": "Early Modern",
-        "region": "South Asia",
-    },
-    {
-        "question": "What was the significance of the Haitian Revolution under Toussaint Louverture?",
-        "era": "Modern",
-        "region": "Americas",
-    },
-    {
-        "question": "How did the Meiji Restoration transform Japanese society and industry?",
-        "era": "Modern",
-        "region": "East Asia",
-    },
-    {
-        "question": "What precipitated the Berlin Conference of 1884 and the Scramble for Africa?",
-        "era": "Modern",
-        "region": "Sub-Saharan Africa",
-    },
-]
+STARTER_QUESTIONS = domain.starter_questions_as_dicts()
 
 
 @app.get("/healthz")
@@ -133,7 +95,7 @@ async def health_check():
     reranker = RerankerService.get_instance()
     return {
         "status": "healthy",
-        "app": "Chronicle",
+        "app": domain.app.name,
         "total_chunks": len(retriever.metadata),
         "embedding_model": settings.EMBEDDING_MODEL_NAME,
         "reranker_model": reranker.model_name,
@@ -156,6 +118,8 @@ async def get_topics():
         "eras": ["All"] + eras,
         "regions": ["All"] + regions,
         "starter_questions": STARTER_QUESTIONS,
+        "app": domain.app.model_dump(),
+        "facets": domain.facets_as_dicts(),
         "total_chunks": len(retriever.metadata),
         "is_space": settings.is_space,
         "offline_dev_mode": settings.is_offline_mode,
@@ -172,8 +136,16 @@ async def chat_endpoint(request: Request, body: ChatRequest):
     relevance gating, and LLM provider fallback streaming.
     """
     user_query = body.message
-    era_filter = body.era if body.era and body.era.lower() != "all" else None
-    region_filter = body.region if body.region and body.region.lower() != "all" else None
+
+    # Bind request filter values to the configured facets by facet key, then key
+    # the retrieval filters by each facet's metadata_field (never a literal name).
+    request_facet_values = {"era": body.era, "region": body.region}
+    facet_filters: Dict[str, Optional[str]] = {}
+    for facet in domain.facets:
+        value = request_facet_values.get(facet.key)
+        facet_filters[facet.metadata_field] = (
+            value if value and value.lower() != "all" else None
+        )
 
     gen_service = GenerationService()
     retriever = HybridRetriever.get_instance()
@@ -191,8 +163,7 @@ async def chat_endpoint(request: Request, body: ChatRequest):
             # 2. Hybrid retrieval (Dense FAISS + Sparse BM25 + RRF)
             candidates = retriever.retrieve(
                 query=search_query,
-                era=era_filter,
-                region=region_filter,
+                filters=facet_filters,
                 top_k=settings.TOP_K_RETRIEVAL,
             )
 
@@ -237,7 +208,7 @@ async def serve_index():
     index_file = settings.STATIC_DIR / "index.html"
     if index_file.exists():
         return FileResponse(index_file)
-    return JSONResponse({"status": "Chronicle API is running. UI not found."})
+    return JSONResponse({"status": f"{domain.app.name} API is running. UI not found."})
 
 
 # Mount static assets

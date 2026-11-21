@@ -23,13 +23,21 @@ class Settings(BaseSettings):
     RELEVANCE_THRESHOLD: float = 0.15
     TOP_K_RETRIEVAL: int = 20
     TOP_K_RERANK: int = 4  # Top 4 chunks in context for quota efficiency
+    DENSE_TOP_K: int = 40  # Candidates taken from the FAISS dense search
+    SPARSE_TOP_K: int = 40  # Candidates taken from the BM25 sparse search
     RRF_K: int = 60
     MAX_TOKENS: int = 600  # Strict quota cap on generation length
+
+    # Quota protection
+    QUERY_CACHE_CAPACITY: int = 200  # In-memory LRU cache entries for repeated queries
 
     # Paths
     DATA_DIR: Path = ROOT_DIR / "data"
     CONFIG_DIR: Path = ROOT_DIR / "config"
     STATIC_DIR: Path = ROOT_DIR / "static"
+
+    # Domain configuration (e.g. config/domain.history.yaml)
+    DOMAIN_FILE: str = ""
 
     # API Server & Quota Protection Settings
     HOST: str = "0.0.0.0"

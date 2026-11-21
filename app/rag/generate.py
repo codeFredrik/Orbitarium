@@ -21,6 +21,7 @@ except ImportError:
     pass
 
 from app.config import settings
+from app.domain import get_domain
 from app.rag.prompts import (
     build_chat_messages,
     build_rewrite_messages,
@@ -28,14 +29,11 @@ from app.rag.prompts import (
     UNGROUNDED_REFUSAL_TEXT,
 )
 
-RESTING_ARCHIVES_MESSAGE = "The archives are resting, return shortly."
+_domain = get_domain()
 
-OFF_TOPIC_PATTERNS = [
-    "python", "javascript", "write code", "html", "css", "fix my car",
-    "weather tomorrow", "recipe", "bake a cake", "diet plan",
-    "super bowl", "who won the game", "crypto", "bitcoin",
-    "stock price", "calculate", "solve this equation"
-]
+RESTING_ARCHIVES_MESSAGE = _domain.refusal_service_down
+
+OFF_TOPIC_PATTERNS = list(_domain.off_topic_keywords)
 
 
 def is_clearly_off_topic(query: str) -> bool:
@@ -48,7 +46,7 @@ def is_clearly_off_topic(query: str) -> bool:
 
 class QueryLRUCache:
     """Thread-safe in-memory LRU cache for identical inquiries to protect API quota."""
-    def __init__(self, capacity: int = 150):
+    def __init__(self, capacity: int = settings.QUERY_CACHE_CAPACITY):
         self.capacity = capacity
         self.cache: OrderedDict[str, Dict[str, Any]] = OrderedDict()
         self._lock = asyncio.Lock()
@@ -70,7 +68,7 @@ class QueryLRUCache:
 
 
 # Module-level cache singleton
-query_cache = QueryLRUCache(capacity=200)
+query_cache = QueryLRUCache(capacity=settings.QUERY_CACHE_CAPACITY)
 
 
 class GenerationService:
@@ -152,7 +150,7 @@ class GenerationService:
 
         # 2. Check for clear off-topic inquiries
         if is_clearly_off_topic(user_query):
-            yield {"event": "status", "data": {"text": "Consulting canon of historical archives..."}}
+            yield {"event": "status", "data": {"text": _domain.status_off_topic}}
             await asyncio.sleep(0.04)
             for word in OFF_TOPIC_REFUSAL_TEXT.split(" "):
                 yield {"event": "token", "data": {"text": word + " "}}
@@ -169,7 +167,7 @@ class GenerationService:
 
         # 3. Check relevance gate
         if not is_grounded or not context_chunks:
-            yield {"event": "status", "data": {"text": "Searching annals across all eras..."}}
+            yield {"event": "status", "data": {"text": _domain.status_ungrounded}}
             await asyncio.sleep(0.04)
             for word in UNGROUNDED_REFUSAL_TEXT.split(" "):
                 yield {"event": "token", "data": {"text": word + " "}}
@@ -188,7 +186,7 @@ class GenerationService:
         cache_key = f"{user_query.strip().lower()}|{era or 'All'}|{region or 'All'}"
         cached_result = await query_cache.get(cache_key)
         if cached_result:
-            yield {"event": "status", "data": {"text": "Unfolding inscribed folio from memory..."}}
+            yield {"event": "status", "data": {"text": _domain.status_cached}}
             await asyncio.sleep(0.03)
             # Stream cached tokens smoothly
             cached_text = cached_result["text"]
@@ -258,7 +256,7 @@ class GenerationService:
             return
 
         messages = build_chat_messages(user_query, context_chunks[:settings.TOP_K_RERANK], chat_history)
-        yield {"event": "status", "data": {"text": "Consulting annals with Gemini..."}}
+        yield {"event": "status", "data": {"text": _domain.status_generating}}
 
         accumulated_tokens = []
         active_model = self.primary_model
@@ -349,14 +347,16 @@ class GenerationService:
         sentences = [s.strip() for s in text_snip.split(". ") if s.strip()]
         first_part = ". ".join(sentences[:3]) + "." if sentences else text_snip[:300]
 
-        response = (
-            f"According to historical annals regarding {primary.get('title')}, {first_part} [1]"
+        response = _domain.offline_primary_template.format(
+            title=primary.get("title"), body=first_part
         )
 
         if len(chunks) > 1:
             sec = chunks[1]
             sec_sentences = [s.strip() for s in sec.get("text", "").split(". ") if s.strip()]
             sec_part = ". ".join(sec_sentences[:2]) + "." if sec_sentences else sec.get("text", "")[:200]
-            response += f" Furthermore, archives detailing {sec.get('section', 'related records')} record that {sec_part} [2]"
+            response += _domain.offline_secondary_template.format(
+                section=sec.get("section", "related records"), body=sec_part
+            )
 
         return response
