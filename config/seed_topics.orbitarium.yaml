@@ -1,5 +1,5 @@
 # Curated Space & Astronomy Seed Topics for Orbitarium RAG
-# 300 articles across planets, stars, cosmology, missions, instruments and space science.
+# 326 articles across planets, stars, cosmology, missions, instruments and space science.
 # Fields: title, wiki_page, category, agency, year (null when timeless).
 
 - title: "Sun"
@@ -326,8 +326,8 @@
   agency: "multi"
   year: 1958
 
-- title: "Corona"
-  wiki_page: "Corona"
+- title: "Stellar corona"
+  wiki_page: "Stellar_corona"
   category: "solar_system"
   agency: "multi"
   year: null
@@ -1388,6 +1388,162 @@
   agency: "nasa"
   year: 2020
 
+- title: "Curiosity (rover)"
+  wiki_page: "Curiosity_(rover)"
+  category: "missions"
+  agency: "nasa"
+  year: 2011
+
+- title: "Spirit (rover)"
+  wiki_page: "Spirit_(rover)"
+  category: "missions"
+  agency: "nasa"
+  year: 2003
+
+- title: "Opportunity (rover)"
+  wiki_page: "Opportunity_(rover)"
+  category: "missions"
+  agency: "nasa"
+  year: 2003
+
+- title: "Viking 1"
+  wiki_page: "Viking_1"
+  category: "missions"
+  agency: "nasa"
+  year: 1975
+
+- title: "Viking 2"
+  wiki_page: "Viking_2"
+  category: "missions"
+  agency: "nasa"
+  year: 1975
+
+- title: "Mariner 4"
+  wiki_page: "Mariner_4"
+  category: "missions"
+  agency: "nasa"
+  year: 1964
+
+- title: "Mariner 10"
+  wiki_page: "Mariner_10"
+  category: "missions"
+  agency: "nasa"
+  year: 1973
+
+- title: "Pioneer 10"
+  wiki_page: "Pioneer_10"
+  category: "missions"
+  agency: "nasa"
+  year: 1972
+
+- title: "Pioneer 11"
+  wiki_page: "Pioneer_11"
+  category: "missions"
+  agency: "nasa"
+  year: 1973
+
+- title: "Galileo (spacecraft)"
+  wiki_page: "Galileo_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 1989
+
+- title: "Magellan (spacecraft)"
+  wiki_page: "Magellan_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 1989
+
+- title: "Mars Global Surveyor"
+  wiki_page: "Mars_Global_Surveyor"
+  category: "missions"
+  agency: "nasa"
+  year: 1996
+
+- title: "Mars Reconnaissance Orbiter"
+  wiki_page: "Mars_Reconnaissance_Orbiter"
+  category: "missions"
+  agency: "nasa"
+  year: 2005
+
+- title: "InSight"
+  wiki_page: "InSight"
+  category: "missions"
+  agency: "nasa"
+  year: 2018
+
+- title: "Phoenix (spacecraft)"
+  wiki_page: "Phoenix_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 2007
+
+- title: "Mars Pathfinder"
+  wiki_page: "Mars_Pathfinder"
+  category: "missions"
+  agency: "nasa"
+  year: 1996
+
+- title: "Sojourner (rover)"
+  wiki_page: "Sojourner_(rover)"
+  category: "missions"
+  agency: "nasa"
+  year: 1996
+
+- title: "MESSENGER"
+  wiki_page: "MESSENGER"
+  category: "missions"
+  agency: "nasa"
+  year: 2004
+
+- title: "Dawn (spacecraft)"
+  wiki_page: "Dawn_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 2007
+
+- title: "OSIRIS-REx"
+  wiki_page: "OSIRIS-REx"
+  category: "missions"
+  agency: "nasa"
+  year: 2016
+
+- title: "Lucy (spacecraft)"
+  wiki_page: "Lucy_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 2021
+
+- title: "Psyche (spacecraft)"
+  wiki_page: "Psyche_(spacecraft)"
+  category: "missions"
+  agency: "nasa"
+  year: 2023
+
+- title: "Europa Clipper"
+  wiki_page: "Europa_Clipper"
+  category: "missions"
+  agency: "nasa"
+  year: 2024
+
+- title: "Space Shuttle"
+  wiki_page: "Space_Shuttle"
+  category: "missions"
+  agency: "nasa"
+  year: 1981
+
+- title: "Skylab"
+  wiki_page: "Skylab"
+  category: "missions"
+  agency: "nasa"
+  year: 1973
+
+- title: "Gemini program"
+  wiki_page: "Gemini_program"
+  category: "missions"
+  agency: "nasa"
+  year: 1961
+
 - title: "International Space Station"
   wiki_page: "International_Space_Station"
   category: "missions"
@@ -1466,8 +1622,8 @@
   agency: "esa"
   year: 2015
 
-- title: "Aeolus (satellite)"
-  wiki_page: "Aeolus_(satellite)"
+- title: "ADM-Aeolus"
+  wiki_page: "ADM-Aeolus"
   category: "instruments"
   agency: "esa"
   year: 2018

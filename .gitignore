@@ -22,6 +22,9 @@ htmlcov/
 # Hugging Face cache (local only)
 .cache/
 
+# Ingest caches (page + embedding caches)
+data/**/cache/
+
 # OS specific
 .DS_Store
 Thumbs.db

@@ -126,7 +126,7 @@ facets:
       - value: "cnsa"
         label: "CNSA"
       - value: "multi"
-        label: "Multi-agency"
+        label: "General / Joint"
 
 # UI / prompt scaffolding copy (kept in config to avoid domain strings in code)
 context_header: "ASTRONOMICAL CONTEXT PASSAGES:"
