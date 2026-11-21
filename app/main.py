@@ -1,5 +1,5 @@
 """
-Chronicle - FastAPI Application
+RAG Engine - FastAPI Application
 Provides SSE streaming chat endpoint, topic exploration metadata,
 health check, input sanitization, rate limiting, and static UI delivery.
 """

@@ -1,5 +1,5 @@
 """
-Chronicle - Gemini LLM Generation & Quota Protection Router
+RAG Engine - Gemini LLM Generation & Quota Protection Router
 Streams tokens via Server-Sent Events (SSE) using Google Gemini's
 OpenAI-compatible endpoint (https://generativelanguage.googleapis.com/v1beta/openai/).
 Includes in-memory LRU cache for repeated inquiries, 1-retry with backoff,
@@ -159,7 +159,7 @@ class GenerationService:
                 "event": "done",
                 "data": {
                     "sources": [],
-                    "model": "chronicle-guardrail",
+                    "model": "guardrail",
                     "status": "refused_off_topic"
                 }
             }
@@ -176,7 +176,7 @@ class GenerationService:
                 "event": "done",
                 "data": {
                     "sources": [],
-                    "model": "chronicle-relevance-gate",
+                    "model": "relevance-gate",
                     "status": "ungrounded_rejected"
                 }
             }
@@ -232,7 +232,7 @@ class GenerationService:
                 "event": "done",
                 "data": {
                     "sources": sources,
-                    "model": "chronicle-offline-dev-mode",
+                    "model": "offline-dev-mode",
                     "status": "success"
                 }
             }
@@ -249,7 +249,7 @@ class GenerationService:
                 "event": "done",
                 "data": {
                     "sources": [],
-                    "model": "chronicle-rest",
+                    "model": "rest",
                     "status": "missing_credentials"
                 }
             }
@@ -308,7 +308,7 @@ class GenerationService:
                 "event": "done",
                 "data": {
                     "sources": [],
-                    "model": "chronicle-rest",
+                    "model": "rest",
                     "status": "resting"
                 }
             }

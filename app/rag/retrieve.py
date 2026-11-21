@@ -1,5 +1,5 @@
 """
-Chronicle - Hybrid Retrieval Module
+RAG Engine - Hybrid Retrieval Module
 Combines dense FAISS cosine search with sparse BM25 keyword search,
 merging candidates via Reciprocal Rank Fusion (RRF) and supporting
 era and region metadata filtering.

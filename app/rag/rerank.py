@@ -1,5 +1,5 @@
 """
-Chronicle - Cross-Encoder Reranker Module
+RAG Engine - Cross-Encoder Reranker Module
 Reranks hybrid candidate chunks using BAAI/bge-reranker-base
 (or fallback to cross-encoder/ms-marco-MiniLM-L-6-v2 on CPU),
 and gates relevance based on a calibrated threshold.

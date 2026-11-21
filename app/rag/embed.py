@@ -1,5 +1,5 @@
 """
-Chronicle - Embedding Module
+RAG Engine - Embedding Module
 Encapsulates BAAI/bge-base-en-v1.5 sentence embeddings.
 Applies BGE query instruction prefix for query vectorization.
 """

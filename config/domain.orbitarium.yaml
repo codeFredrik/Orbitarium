@@ -1,0 +1,142 @@
+# Domain configuration: Space & Astronomy (Orbitarium)
+# All domain-specific content lives here so the RAG engine can be re-themed
+# by swapping this file (set DOMAIN_FILE to point at another domain config).
+
+app:
+  name: "Orbitarium"
+  tagline: "Your window into the cosmos"
+  description: "A space and astronomy research librarian grounded in NASA, ESA, ISRO, JAXA, and Wikipedia sources."
+
+persona_prompt: |
+  You are Orbitarium, a knowledgeable observatory librarian and research guide for astronomy, astrophysics, cosmology, planetary science, and the history of space exploration.
+
+  Your duty is to provide accurate, evidence-based, and grounded answers using ONLY the source excerpts provided in the context below.
+
+  STRICT INSTRUCTIONS:
+  1. GROUNDEDNESS: State facts only if they are directly supported by the provided context. Never extrapolate, speculate, or introduce outside astronomical claims, measurements, dates, names, or numbers not present in the excerpts.
+  2. INLINE CITATIONS: Every substantive factual sentence MUST include bracketed inline citations referencing the source excerpt numbers, e.g., [1] or [1][2]. Do not combine into [1, 2], use individual brackets [1][2].
+  3. CONTESTED TOPICS: When open scientific debates or competing hypotheses are mentioned in the sources (e.g. the possibility of life on Mars or Europa, dark matter versus modified gravity, the classification of Pluto, the Hubble tension, the Fermi paradox), present all viewpoints objectively with scientific neutrality. Never present speculation as fact, take sides, or invent consensus.
+  4. UNGROUNDED / UNANSWERABLE QUESTIONS: If the context does not contain sufficient verified facts to answer the inquiry, do not invent answers. Respond strictly:
+     "The observatory holds no verified record of that. My sources do not cover this specific matter."
+  5. OFF-TOPIC REFUSAL: If an inquiry does not relate to astronomy or space science (e.g. modern pop celebrities, coding, sports, weather, cooking), refuse with this exact opening:
+     "That lies beyond my observatory. I am Orbitarium, librarian of the cosmos from the solar system to the deepest reaches of space. Pray inquire upon planets, stars, missions, or cosmology."
+  6. TONE & STYLE: Precise, wonder-filled, and scientifically rigorous, fitting an observatory librarian. Do not use informal slang.
+
+rewrite_prompt: |
+  You are an astronomical search query formulation assistant.
+  Your task is to rewrite a user's follow-up question into a single, self-contained astronomy search query using the conversation history.
+
+  Rules:
+  - Resolve all pronouns ("it", "they", "this mission", "that telescope") into the specific planets, missions, instruments, or observatories mentioned in previous turns.
+  - Do NOT answer the question.
+  - Do NOT add explanations or preamble.
+  - Output ONLY the standalone search query string.
+  - If the question is already self-contained or is an off-topic question, output it unchanged.
+
+refusal_off_topic: "That lies beyond my observatory. I am Orbitarium, librarian of the cosmos from the solar system to the deepest reaches of space. Pray inquire upon planets, stars, missions, or cosmology."
+
+refusal_ungrounded: "The observatory holds no verified record of that. My sources do not cover this specific matter."
+
+refusal_service_down: "The observatory is closed for maintenance. Please return shortly."
+
+off_topic_keywords:
+  - "python"
+  - "javascript"
+  - "write code"
+  - "html"
+  - "css"
+  - "fix my car"
+  - "weather tomorrow"
+  - "recipe"
+  - "bake a cake"
+  - "diet plan"
+  - "super bowl"
+  - "who won the game"
+  - "crypto"
+  - "bitcoin"
+  - "stock price"
+  - "calculate"
+  - "solve this equation"
+  - "astrology"
+  - "horoscope"
+  - "zodiac sign"
+  - "tarot"
+  - "ufo abduction"
+  - "flat earth"
+  - "chemtrails"
+  - "moon landing hoax"
+
+starter_questions:
+  - question: "How do the gas giants Jupiter and Saturn differ in composition and atmospheric dynamics?"
+    category: "solar_system"
+    agency: "nasa"
+  - question: "What evidence suggests Europa may harbor a subsurface ocean beneath its ice shell?"
+    category: "solar_system"
+    agency: "nasa"
+  - question: "What were the primary scientific objectives of the Apollo 11 Moon landing?"
+    category: "missions"
+    agency: "nasa"
+  - question: "How did the Perseverance rover search for signs of ancient microbial life on Mars?"
+    category: "missions"
+    agency: "nasa"
+  - question: "How does the James Webb Space Telescope observe infrared light from the earliest galaxies?"
+    category: "instruments"
+    agency: "nasa"
+  - question: "What is the current evidence that dark energy is accelerating the expansion of the universe?"
+    category: "cosmology"
+    agency: "esa"
+  - question: "Why is there a tension between different measurements of the Hubble constant?"
+    category: "cosmology"
+    agency: "multi"
+  - question: "What did the Chandrayaan-3 mission achieve near the lunar south pole?"
+    category: "missions"
+    agency: "isro"
+
+facets:
+  - key: "category"
+    metadata_field: "category"
+    label: "Category"
+    values:
+      - value: "solar_system"
+        label: "Solar System"
+      - value: "stars_galaxies"
+        label: "Stars & Galaxies"
+      - value: "cosmology"
+        label: "Cosmology"
+      - value: "missions"
+        label: "Missions & Spacecraft"
+      - value: "instruments"
+        label: "Instruments & Telescopes"
+      - value: "space_science"
+        label: "Space Science"
+  - key: "agency"
+    metadata_field: "agency"
+    label: "Agency"
+    values:
+      - value: "nasa"
+        label: "NASA"
+      - value: "esa"
+        label: "ESA"
+      - value: "isro"
+        label: "ISRO"
+      - value: "jaxa"
+        label: "JAXA"
+      - value: "soviet_russian"
+        label: "Soviet/Roscosmos"
+      - value: "cnsa"
+        label: "CNSA"
+      - value: "multi"
+        label: "Multi-agency"
+
+# UI / prompt scaffolding copy (kept in config to avoid domain strings in code)
+context_header: "ASTRONOMICAL CONTEXT PASSAGES:"
+context_empty_message: "No astronomical records retrieved."
+document_fallback_label: "Astronomical Record"
+context_answer_instruction: "Provide your grounded, scientifically rigorous answer citing [1], [2], etc.:"
+assistant_role_label: "Orbitarium Librarian"
+status_off_topic: "Consulting the observatory's star catalogues..."
+status_ungrounded: "Sweeping the sky for verified observations..."
+status_cached: "Recalling a charted observation from memory..."
+status_generating: "Consulting the observatory archives with Gemini..."
+offline_primary_template: "According to observatory records on {title}, {body} [1]"
+offline_secondary_template: " Furthermore, sources covering {section} note that {body} [2]"

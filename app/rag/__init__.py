@@ -1,1 +1,1 @@
-"""Chronicle RAG Engine Package"""
+"""RAG Engine Package"""

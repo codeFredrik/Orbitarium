@@ -1,1 +1,1 @@
-"""Chronicle RAG Application Package"""
+"""RAG Application Package"""
