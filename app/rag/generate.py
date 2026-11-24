@@ -44,6 +44,33 @@ def is_clearly_off_topic(query: str) -> bool:
     return False
 
 
+def build_sources_payload(chunks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Builds the structured source list emitted by the SSE ``sources`` event.
+
+    Keys are stable for the Orbitarium corpus (category/agency/year/image_url).
+    ``id`` is the 1-indexed citation marker used in the answer body while
+    ``chunk_id`` identifies the underlying metadata row.
+    """
+    payload: List[Dict[str, Any]] = []
+    for idx, chunk in enumerate(chunks):
+        payload.append(
+            {
+                "id": chunk.get("citation_id", idx + 1),
+                "chunk_id": chunk.get("id"),
+                "title": chunk.get("title", ""),
+                "section": chunk.get("section", ""),
+                "url": chunk.get("url", ""),
+                "category": chunk.get("category", ""),
+                "agency": chunk.get("agency", ""),
+                "year": chunk.get("year"),
+                "image_url": chunk.get("image_url", ""),
+                "score": round(float(chunk.get("rerank_score", 0.0)), 3),
+            }
+        )
+    return payload
+
+
 class QueryLRUCache:
     """Thread-safe in-memory LRU cache for identical inquiries to protect API quota."""
     def __init__(self, capacity: int = settings.QUERY_CACHE_CAPACITY):
@@ -134,8 +161,9 @@ class GenerationService:
         chat_history: List[Dict[str, str]],
         is_grounded: bool = True,
         rewritten_query: Optional[str] = None,
-        era: Optional[str] = "All",
-        region: Optional[str] = "All",
+        filters: Optional[Dict[str, str]] = None,
+        year_min: Optional[int] = None,
+        year_max: Optional[int] = None,
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """
         Streams response chunks with quota protection, LRU caching,
@@ -182,10 +210,26 @@ class GenerationService:
             }
             return
 
-        # 4. Check LRU cache for identical queries
-        cache_key = f"{user_query.strip().lower()}|{era or 'All'}|{region or 'All'}"
+        # 4. Build the structured source payload once per grounded response
+        sources_payload = build_sources_payload(
+            context_chunks[: settings.TOP_K_RERANK]
+        )
+
+        # 5. Check LRU cache for identical queries (scope includes filters/years)
+        filter_signature = ",".join(
+            f"{key}={value}" for key, value in sorted((filters or {}).items())
+        )
+        cache_key = (
+            f"{user_query.strip().lower()}|{filter_signature}"
+            f"|{year_min}|{year_max}"
+        )
         cached_result = await query_cache.get(cache_key)
         if cached_result:
+            # Cache hits must still announce their sources before any token.
+            yield {
+                "event": "sources",
+                "data": cached_result.get("source_payload", sources_payload),
+            }
             yield {"event": "status", "data": {"text": _domain.status_cached}}
             await asyncio.sleep(0.03)
             # Stream cached tokens smoothly
@@ -203,7 +247,10 @@ class GenerationService:
             }
             return
 
-        # 5. Format sources (top 4 chunks)
+        # 6. Announce sources before the first token of a fresh response
+        yield {"event": "sources", "data": sources_payload}
+
+        # 7. Format the legacy `done` source list (unchanged event shape)
         sources = [
             {
                 "citation_id": c.get("citation_id", idx + 1),
@@ -215,10 +262,10 @@ class GenerationService:
                 "approx_years": c.get("approx_years", ""),
                 "score": round(float(c.get("rerank_score", 0.0)), 3),
             }
-            for idx, c in enumerate(context_chunks[:settings.TOP_K_RERANK])
+            for idx, c in enumerate(context_chunks[: settings.TOP_K_RERANK])
         ]
 
-        # 6. Check if offline dev mode applies
+        # 8. Check if offline dev mode applies
         if settings.is_offline_mode:
             yield {
                 "event": "status",
@@ -238,7 +285,7 @@ class GenerationService:
             }
             return
 
-        # 7. Live Gemini Generation with 1 retry on 429/5xx/timeout
+        # 9. Live Gemini Generation with 1 retry on 429/5xx/timeout
         client = self.get_client()
         if not client:
             # In Space or production with missing key
@@ -299,7 +346,7 @@ class GenerationService:
                 # Retry loop falls through without emitting raw stack traces
                 continue
 
-        # 8. If all attempts failed (quota exhausted / 5xx / timeout)
+        # 10. If all attempts failed (quota exhausted / 5xx / timeout)
         if not generation_success:
             for word in RESTING_ARCHIVES_MESSAGE.split(" "):
                 yield {"event": "token", "data": {"text": word + " "}}
@@ -316,14 +363,15 @@ class GenerationService:
 
         full_answer = "".join(accumulated_tokens)
 
-        # 9. Store in LRU cache
+        # 11. Store in LRU cache (answer, legacy source list, structured sources)
         await query_cache.put(cache_key, {
             "text": full_answer,
             "sources": sources,
+            "source_payload": sources_payload,
             "model": active_model,
         })
 
-        # 10. Emit done event
+        # 12. Emit done event
         yield {
             "event": "done",
             "data": {

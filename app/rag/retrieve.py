@@ -24,6 +24,42 @@ def tokenize(text: str) -> List[str]:
     return re.findall(r"\b[a-zA-Z0-9]{2,}\b", text.lower())
 
 
+def coerce_year(value: Any) -> Optional[int]:
+    """Return an integer year from metadata, or None when absent/invalid."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value)
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def year_passes(
+    chunk: Dict[str, Any],
+    year_field: str,
+    year_min: Optional[int] = None,
+    year_max: Optional[int] = None,
+) -> bool:
+    """
+    Year filter rule: a chunk passes when its year is null (unknown date) or
+    when it falls inside the inclusive [year_min, year_max] range.
+    """
+    if year_min is None and year_max is None:
+        return True
+    year = coerce_year(chunk.get(year_field))
+    if year is None:
+        return True
+    if year_min is not None and year < year_min:
+        return False
+    if year_max is not None and year > year_max:
+        return False
+    return True
+
+
 class HybridRetriever:
     _instance = None
 
@@ -79,23 +115,65 @@ class HybridRetriever:
         top_indices = np.argsort(scores)[::-1][:top_k]
         return [int(idx) for idx in top_indices if scores[idx] > 0]
 
+    def _passes_filters(
+        self,
+        chunk: Dict[str, Any],
+        active_filters: Dict[str, str],
+        year_min: Optional[int],
+        year_max: Optional[int],
+    ) -> bool:
+        """Apply facet value filters and the inclusive year-range rule."""
+        for field, wanted in active_filters.items():
+            if str(chunk.get(field, "")).lower() != str(wanted).lower():
+                return False
+        return year_passes(chunk, settings.YEAR_FIELD, year_min, year_max)
+
     def retrieve(
         self,
         query: str,
         filters: Optional[Dict[str, Optional[str]]] = None,
         top_k: int = settings.TOP_K_RETRIEVAL,
         rrf_k: int = settings.RRF_K,
+        year_min: Optional[int] = None,
+        year_max: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
         """
         Executes hybrid retrieval:
         1. Dense FAISS search (DENSE_TOP_K candidates)
         2. Sparse BM25 search (SPARSE_TOP_K candidates)
-        3. Reciprocal Rank Fusion (RRF)
-        4. Optional metadata filtering keyed by facet metadata_field
+        3. Optional facet/year filtering of both candidate lists
+        4. Reciprocal Rank Fusion (RRF) over the surviving candidates
         5. Return top_k fused candidate chunks
+
+        Filters are applied before RRF so excluded chunks cannot occupy ranks
+        that the surviving candidates should compete for. Unknown dates (null
+        year) always pass the year rule.
         """
         dense_candidates = self.search_dense(query, top_k=settings.DENSE_TOP_K)
         sparse_candidates = self.search_sparse(query, top_k=settings.SPARSE_TOP_K)
+
+        active_filters = {
+            field: value
+            for field, value in (filters or {}).items()
+            if value and str(value).lower() != "all"
+        }
+        has_filters = bool(active_filters) or year_min is not None or year_max is not None
+
+        if has_filters:
+            dense_candidates = [
+                doc_id
+                for doc_id in dense_candidates
+                if self._passes_filters(
+                    self.metadata[doc_id], active_filters, year_min, year_max
+                )
+            ]
+            sparse_candidates = [
+                doc_id
+                for doc_id in sparse_candidates
+                if self._passes_filters(
+                    self.metadata[doc_id], active_filters, year_min, year_max
+                )
+            ]
 
         rrf_scores: Dict[int, float] = {}
 
@@ -110,35 +188,10 @@ class HybridRetriever:
         # Sort all candidates by RRF score descending
         sorted_ids = sorted(rrf_scores.keys(), key=lambda doc_id: rrf_scores[doc_id], reverse=True)
 
-        active_filters = {
-            field: value
-            for field, value in (filters or {}).items()
-            if value and value.lower() != "all"
-        }
-
         results = []
-        for doc_id in sorted_ids:
-            chunk = self.metadata[doc_id]
-
-            # Filter on each facet's configured metadata_field (never literals).
-            if any(
-                str(chunk.get(field, "")).lower() != str(wanted).lower()
-                for field, wanted in active_filters.items()
-            ):
-                continue
-
-            chunk_copy = dict(chunk)
+        for doc_id in sorted_ids[:top_k]:
+            chunk_copy = dict(self.metadata[doc_id])
             chunk_copy["rrf_score"] = rrf_scores[doc_id]
             results.append(chunk_copy)
-
-            if len(results) >= top_k:
-                break
-
-        # Fallback if strict filter eliminated too many results
-        if not results and active_filters:
-            for doc_id in sorted_ids[:top_k]:
-                chunk_copy = dict(self.metadata[doc_id])
-                chunk_copy["rrf_score"] = rrf_scores[doc_id]
-                results.append(chunk_copy)
 
         return results

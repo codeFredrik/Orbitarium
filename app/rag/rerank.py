@@ -51,13 +51,21 @@ class RerankerService:
         candidates: List[Dict[str, Any]],
         top_k: int = settings.TOP_K_RERANK,
         threshold: float = settings.RELEVANCE_THRESHOLD,
+        max_chunks_per_article: int = settings.MAX_CHUNKS_PER_ARTICLE,
     ) -> Tuple[List[Dict[str, Any]], bool, float]:
         """
         Reranks candidate chunks with cross-encoder.
+
+        After scoring, at most ``max_chunks_per_article`` chunks are kept per
+        article title (the highest-scored ones) before the final ``top_k`` cut.
+        The relevance gate is evaluated on the best raw score across ALL
+        candidates, before the per-article cap, so a strong match is never
+        hidden by the diversity rule.
+
         Returns:
             - top_chunks: list of top_k reranked chunks with citation indices [1..k]
-            - is_relevant: bool indicating whether top rerank score >= threshold
-            - top_score: float score of the best chunk
+            - is_relevant: bool indicating whether best raw score >= threshold
+            - top_score: float best raw score across all candidates
         """
         if not candidates:
             return [], False, 0.0
@@ -87,8 +95,21 @@ class RerankerService:
         # Sort by rerank score descending
         scored_candidates.sort(key=lambda x: x["raw_rerank_score"], reverse=True)
 
+        # Relevance gate uses the best raw score before any per-article cap.
         top_score = scored_candidates[0]["raw_rerank_score"] if scored_candidates else -999.0
         is_relevant = bool(top_score >= threshold)
+
+        # Keep at most N chunks per article title, highest-scored first.
+        if max_chunks_per_article and max_chunks_per_article > 0:
+            capped: List[Dict[str, Any]] = []
+            per_title: Dict[str, int] = {}
+            for chunk in scored_candidates:
+                title_key = str(chunk.get("title", "")).strip().lower()
+                if per_title.get(title_key, 0) >= max_chunks_per_article:
+                    continue
+                per_title[title_key] = per_title.get(title_key, 0) + 1
+                capped.append(chunk)
+            scored_candidates = capped
 
         # Assign 1-indexed citation numbers [1..top_k]
         top_chunks = scored_candidates[:top_k]

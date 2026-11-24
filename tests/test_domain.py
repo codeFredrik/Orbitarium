@@ -90,8 +90,12 @@ def test_history_config_content():
     assert len(domain.off_topic_keywords) == 17
     assert len(domain.starter_questions) >= 5
     assert [facet.metadata_field for facet in domain.facets] == ["era", "region"]
-    # Default resolution points at the bundled history domain.
-    assert resolve_domain_path() == HISTORY_CONFIG
+
+
+def test_default_domain_is_orbitarium():
+    # The project defaults to Orbitarium; history stays selectable via DOMAIN_FILE.
+    assert resolve_domain_path() == ORBITARIUM_CONFIG
+    assert load_domain(HISTORY_CONFIG).app.name == "Chronicle"
 
 
 def test_orbitarium_persona_mandates_inline_citations():

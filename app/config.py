@@ -27,17 +27,21 @@ class Settings(BaseSettings):
     SPARSE_TOP_K: int = 40  # Candidates taken from the BM25 sparse search
     RRF_K: int = 60
     MAX_TOKENS: int = 600  # Strict quota cap on generation length
+    MAX_CHUNKS_PER_ARTICLE: int = 2  # Cap chunks sharing a title after reranking
 
     # Quota protection
     QUERY_CACHE_CAPACITY: int = 200  # In-memory LRU cache entries for repeated queries
 
     # Paths
-    DATA_DIR: Path = ROOT_DIR / "data"
+    DATA_DIR: Path = ROOT_DIR / "data" / "orbitarium"
     CONFIG_DIR: Path = ROOT_DIR / "config"
     STATIC_DIR: Path = ROOT_DIR / "static"
 
-    # Domain configuration (e.g. config/domain.history.yaml)
-    DOMAIN_FILE: str = ""
+    # Domain configuration (defaults to the bundled Orbitarium domain)
+    DOMAIN_FILE: str = "config/domain.orbitarium.yaml"
+
+    # Metadata field used for optional year-range filtering
+    YEAR_FIELD: str = "year"
 
     # API Server & Quota Protection Settings
     HOST: str = "0.0.0.0"

@@ -13,7 +13,7 @@ from fastapi import FastAPI, Request, HTTPException, status
 from fastapi.responses import StreamingResponse, FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -21,7 +21,7 @@ from slowapi.errors import RateLimitExceeded
 from app.config import settings
 from app.domain import get_domain
 from app.rag.embed import EmbeddingService
-from app.rag.retrieve import HybridRetriever
+from app.rag.retrieve import HybridRetriever, coerce_year
 from app.rag.rerank import RerankerService
 from app.rag.generate import GenerationService
 
@@ -70,8 +70,10 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=settings.MAX_INPUT_LENGTH)
     history: List[ChatMessage] = Field(default_factory=list)
-    era: Optional[str] = "All"
-    region: Optional[str] = "All"
+    # Facet filters keyed by the domain facet key (e.g. category, agency).
+    filters: Dict[str, str] = Field(default_factory=dict)
+    year_min: Optional[int] = None
+    year_max: Optional[int] = None
 
     @field_validator("message")
     @classmethod
@@ -83,6 +85,48 @@ class ChatRequest(BaseModel):
         if not clean:
             raise ValueError("Inquiry must not be empty after sanitization.")
         return clean
+
+    @field_validator("filters")
+    @classmethod
+    def validate_filters(cls, v: Dict[str, str]) -> Dict[str, str]:
+        """Reject unknown facet keys/values and normalize to canonical values."""
+        facet_by_key = {facet.key: facet for facet in domain.facets}
+        valid_keys = ", ".join(facet_by_key)
+
+        cleaned: Dict[str, str] = {}
+        for raw_key, raw_value in (v or {}).items():
+            key = str(raw_key).strip()
+            if key not in facet_by_key:
+                raise ValueError(
+                    f"Unknown filter '{key}'. Valid filter keys: {valid_keys}."
+                )
+
+            value = "" if raw_value is None else str(raw_value).strip()
+            if not value or value.lower() == "all":
+                continue
+
+            allowed = {
+                facet_value.value.lower(): facet_value.value
+                for facet_value in facet_by_key[key].values
+            }
+            if value.lower() not in allowed:
+                raise ValueError(
+                    f"Unknown value '{value}' for filter '{key}'. "
+                    f"Valid values: {', '.join(sorted(allowed.values()))}."
+                )
+            cleaned[key] = allowed[value.lower()]
+
+        return cleaned
+
+    @model_validator(mode="after")
+    def validate_year_range(self) -> "ChatRequest":
+        if (
+            self.year_min is not None
+            and self.year_max is not None
+            and self.year_min > self.year_max
+        ):
+            raise ValueError("year_min must be less than or equal to year_max.")
+        return self
 
 
 STARTER_QUESTIONS = domain.starter_questions_as_dicts()
@@ -109,18 +153,48 @@ async def health_check():
 
 @app.get("/api/topics")
 async def get_topics():
-    """Returns available eras, regions, starter questions, and mode flags."""
+    """
+    Returns available starters, facets, and mode flags.
+
+    ``eras``/``regions`` are retained for backwards compatibility but are always
+    lists (possibly empty) even when the active domain does not use them. Each
+    facet value is annotated with its chunk ``count`` and ``year_range`` spans
+    the non-null years present in the corpus.
+    """
     retriever = HybridRetriever.get_instance()
-    eras = sorted(list({c.get("era", "") for c in retriever.metadata if c.get("era")}))
-    regions = sorted(list({c.get("region", "") for c in retriever.metadata if c.get("region")}))
+    metadata = retriever.metadata
+
+    eras = sorted({c.get("era") for c in metadata if c.get("era")})
+    regions = sorted({c.get("region") for c in metadata if c.get("region")})
+
+    facets: List[Dict[str, Any]] = []
+    for facet in domain.facets:
+        facet_dict = facet.model_dump()
+        counts: Dict[str, int] = {}
+        for chunk in metadata:
+            value = chunk.get(facet.metadata_field)
+            if value:
+                key = str(value).lower()
+                counts[key] = counts.get(key, 0) + 1
+        for facet_value in facet_dict.get("values", []):
+            facet_value["count"] = counts.get(str(facet_value["value"]).lower(), 0)
+        facets.append(facet_dict)
+
+    years = [
+        year
+        for year in (coerce_year(c.get(settings.YEAR_FIELD)) for c in metadata)
+        if year is not None
+    ]
+    year_range = [min(years), max(years)] if years else [None, None]
 
     return {
         "eras": ["All"] + eras,
         "regions": ["All"] + regions,
         "starter_questions": STARTER_QUESTIONS,
         "app": domain.app.model_dump(),
-        "facets": domain.facets_as_dicts(),
-        "total_chunks": len(retriever.metadata),
+        "facets": facets,
+        "year_range": year_range,
+        "total_chunks": len(metadata),
         "is_space": settings.is_space,
         "offline_dev_mode": settings.is_offline_mode,
     }
@@ -137,15 +211,13 @@ async def chat_endpoint(request: Request, body: ChatRequest):
     """
     user_query = body.message
 
-    # Bind request filter values to the configured facets by facet key, then key
-    # the retrieval filters by each facet's metadata_field (never a literal name).
-    request_facet_values = {"era": body.era, "region": body.region}
-    facet_filters: Dict[str, Optional[str]] = {}
-    for facet in domain.facets:
-        value = request_facet_values.get(facet.key)
-        facet_filters[facet.metadata_field] = (
-            value if value and value.lower() != "all" else None
-        )
+    # Bind validated request filters by facet key to each facet's
+    # metadata_field for retrieval (never a literal field name).
+    facet_by_key = {facet.key: facet for facet in domain.facets}
+    facet_filters: Dict[str, str] = {
+        facet_by_key[key].metadata_field: value
+        for key, value in body.filters.items()
+    }
 
     gen_service = GenerationService()
     retriever = HybridRetriever.get_instance()
@@ -165,6 +237,8 @@ async def chat_endpoint(request: Request, body: ChatRequest):
                 query=search_query,
                 filters=facet_filters,
                 top_k=settings.TOP_K_RETRIEVAL,
+                year_min=body.year_min,
+                year_max=body.year_max,
             )
 
             # 3. Cross-encoder reranking & relevance gating
@@ -173,15 +247,19 @@ async def chat_endpoint(request: Request, body: ChatRequest):
                 candidates=candidates,
                 top_k=settings.TOP_K_RERANK,
                 threshold=settings.RELEVANCE_THRESHOLD,
+                max_chunks_per_article=settings.MAX_CHUNKS_PER_ARTICLE,
             )
 
-            # 4. Stream response tokens via LLM generator
+            # 4. Stream sources first, then the response tokens via LLM generator
             async for event in gen_service.stream_chat(
                 user_query=user_query,
                 context_chunks=top_chunks,
                 chat_history=history_dicts,
                 is_grounded=is_relevant,
                 rewritten_query=rewritten_query,
+                filters=facet_filters,
+                year_min=body.year_min,
+                year_max=body.year_max,
             ):
                 event_name = event.get("event", "message")
                 data_json = json.dumps(event.get("data", {}))

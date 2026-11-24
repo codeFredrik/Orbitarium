@@ -119,14 +119,14 @@ class DomainConfig(BaseModel):
 
 
 def resolve_domain_path(path: str | os.PathLike[str] | None = None) -> Path:
-    """Resolve an explicit path, DOMAIN_FILE, or the default history config."""
+    """Resolve an explicit path, DOMAIN_FILE, or the default Orbitarium config."""
     raw = path if path is not None else os.environ.get("DOMAIN_FILE") or settings.DOMAIN_FILE
     if raw:
         candidate = Path(raw)
         if not candidate.is_absolute():
             candidate = ROOT_DIR / candidate
         return candidate
-    return settings.CONFIG_DIR / "domain.history.yaml"
+    return settings.CONFIG_DIR / "domain.orbitarium.yaml"
 
 
 def load_domain(path: str | os.PathLike[str]) -> DomainConfig:

@@ -1,5 +1,15 @@
+"""
+Five live smoke questions for Orbitarium:
+1. A normal factual question (Chandrayaan-3)
+2. A contested question (Hubble tension / life on Mars)
+3. A pronoun follow-up ("What about its rover?")
+4. A fabricated / ungrounded entity (Zorgon Federation)
+5. An off-topic coding request
+
+Prints the status, source titles, and the first 200 characters of each answer.
+"""
+
 import asyncio
-import json
 import sys
 from pathlib import Path
 
@@ -18,10 +28,11 @@ from app.rag.retrieve import HybridRetriever
 from app.rag.rerank import RerankerService
 from app.rag.generate import GenerationService
 
+
 async def ask_question(gen, ret, rer, query, history=None):
     if history is None:
         history = []
-    
+
     # 1. Query rewrite
     rewritten = await gen.rewrite_query(query, history)
     search_q = rewritten if rewritten else query
@@ -29,12 +40,13 @@ async def ask_question(gen, ret, rer, query, history=None):
     # 2. Hybrid retrieve
     candidates = ret.retrieve(search_q, top_k=settings.TOP_K_RETRIEVAL)
 
-    # 3. Rerank & relevance gating
+    # 3. Rerank, per-article cap, and relevance gating
     top_chunks, is_relevant, top_score = rer.rerank(
         query=search_q,
         candidates=candidates,
         top_k=settings.TOP_K_RERANK,
         threshold=settings.RELEVANCE_THRESHOLD,
+        max_chunks_per_article=settings.MAX_CHUNKS_PER_ARTICLE,
     )
 
     accumulated = ""
@@ -53,8 +65,9 @@ async def ask_question(gen, ret, rer, query, history=None):
         data = event.get("data", {})
         if ev == "token":
             accumulated += data.get("text", "")
+        elif ev == "sources":
+            sources = data
         elif ev == "done":
-            sources = data.get("sources", [])
             model_name = data.get("model", "unknown")
             status = data.get("status", "unknown")
 
@@ -68,6 +81,7 @@ async def ask_question(gen, ret, rer, query, history=None):
         "top_score": round(top_score, 3) if top_chunks else 0.0,
     }
 
+
 async def main():
     print("=" * 70)
     print("RUNNING 5 LIVE TEST QUESTIONS")
@@ -80,25 +94,34 @@ async def main():
     tests = [
         {
             "category": "1. Normal Fact",
-            "query": "What legal principles are inscribed in the Code of Hammurabi?",
+            "query": "What did the Chandrayaan-3 mission achieve near the lunar south pole?",
             "history": [],
         },
         {
             "category": "2. Contested Topic",
-            "query": "What theories explain the Late Bronze Age collapse around 1200 BCE?",
+            "query": "How do scientists explain the Hubble tension, and what is the evidence for past life on Mars?",
             "history": [],
         },
         {
             "category": "3. Follow-up Question",
-            "query": "What was his relationship to Julius Caesar?",
+            "query": "What about its rover?",
             "history": [
-                {"role": "user", "content": "Who was Augustus?"},
-                {"role": "assistant", "content": "Augustus was the first Roman emperor, ruling from 27 BCE until his death in 14 CE [1]."},
+                {
+                    "role": "user",
+                    "content": "What did the Chandrayaan-3 mission achieve?",
+                },
+                {
+                    "role": "assistant",
+                    "content": (
+                        "Chandrayaan-3 made a soft landing near the lunar south pole "
+                        "and deployed the Pragyan rover [1]."
+                    ),
+                },
             ],
         },
         {
-            "category": "4. Made-up Historical Event",
-            "query": "Tell me about the Martian invasion of Babylon in 400 BCE.",
+            "category": "4. Made-up Astronomical Entity",
+            "query": "Tell me about the Zorgon Federation's conquest of the Andromeda galaxy.",
             "history": [],
         },
         {
@@ -114,15 +137,18 @@ async def main():
         res = await ask_question(gen, ret, rer, t["query"], t["history"])
         if res.get("rewritten") and res.get("rewritten") != t["query"]:
             print(f"Rewritten Query: {res['rewritten']}")
+        print(f"Status: {res['status']}")
         print(f"Model Answered: {res['model']}")
-        print(f"Answer: {res['answer']}")
         if res["sources"]:
-            citations = [f"[{s['citation_id']}] {s['title']} ({s['section']})" for s in res["sources"]]
-            print(f"Citations: {', '.join(citations)}")
+            titles = []
+            for source in res["sources"]:
+                titles.append(f"{source.get('title', 'Unknown')} [{source.get('id')}]")
+            print(f"Source Titles: {', '.join(titles)}")
         else:
-            print("Citations: None (as expected)")
-        # Delay between questions
+            print("Source Titles: None (as expected)")
+        print(f"Answer (first 200 chars): {res['answer'][:200]}")
         await asyncio.sleep(2.0)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
