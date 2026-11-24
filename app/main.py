@@ -6,10 +6,11 @@ health check, input sanitization, rate limiting, and static UI delivery.
 
 import re
 import json
+import hashlib
 from contextlib import asynccontextmanager
 from typing import List, Dict, Any, Optional
 
-from fastapi import FastAPI, Request, HTTPException, status
+from fastapi import FastAPI, Request, HTTPException, status, Response
 from fastapi.responses import StreamingResponse, FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -29,6 +30,45 @@ domain = get_domain()
 
 limiter = Limiter(key_func=get_remote_address)
 
+# Precomputed 3D star map (scripts/build_map.py). Loaded once, kept in memory.
+MAP_FILENAME = "map.json"
+_MAP_CACHE: Dict[str, Any] = {"data": None, "etag": None, "loaded": False}
+
+
+def _load_map() -> tuple[Optional[Dict[str, Any]], Optional[str]]:
+    """Load map.json once, caching its parsed payload and file-hash ETag."""
+    if _MAP_CACHE["loaded"]:
+        return _MAP_CACHE["data"], _MAP_CACHE["etag"]
+
+    map_path = settings.DATA_DIR / MAP_FILENAME
+    if not map_path.exists():
+        return None, None
+
+    raw = map_path.read_bytes()
+    etag = f'"{hashlib.sha256(raw).hexdigest()}"'
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Invalid map file {map_path}: {exc}") from exc
+
+    _MAP_CACHE.update({"data": data, "etag": etag, "loaded": True})
+    return data, etag
+
+
+def _etag_matches(if_none_match: Optional[str], etag: str) -> bool:
+    """Return True when an If-None-Match header matches the current ETag."""
+    if not if_none_match:
+        return False
+    for candidate in if_none_match.split(","):
+        candidate = candidate.strip()
+        if candidate == "*":
+            return True
+        if candidate.startswith("W/"):
+            candidate = candidate[2:].strip()
+        if candidate == etag:
+            return True
+    return False
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -37,6 +77,7 @@ async def lifespan(app: FastAPI):
     EmbeddingService.get_instance()
     HybridRetriever.get_instance()
     RerankerService.get_instance()
+    _load_map()
     print(f"[{domain.app.name}] Cold start complete. Archives are open.")
     yield
     print(f"[{domain.app.name}] Shutting down.")
@@ -137,10 +178,12 @@ async def health_check():
     """Health and diagnostic endpoint reporting index status and model configuration."""
     retriever = HybridRetriever.get_instance()
     reranker = RerankerService.get_instance()
+    map_data, _ = _load_map()
     return {
         "status": "healthy",
         "app": domain.app.name,
         "total_chunks": len(retriever.metadata),
+        "map": map_data is not None,
         "embedding_model": settings.EMBEDDING_MODEL_NAME,
         "reranker_model": reranker.model_name,
         "gemini_model": settings.GEMINI_MODEL,
@@ -198,6 +241,35 @@ async def get_topics():
         "is_space": settings.is_space,
         "offline_dev_mode": settings.is_offline_mode,
     }
+
+
+@app.get("/api/map")
+async def get_map(request: Request):
+    """
+    Returns the precomputed 3D chunk map.
+
+    The payload is loaded once at startup and served with a one-hour public
+    cache and a strong ETag derived from the file hash; If-None-Match is honored
+    with a 304 response.
+    """
+    map_data, etag = _load_map()
+    if map_data is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=(
+                "Map data is not available. Generate it first with "
+                "`python scripts/build_map.py`."
+            ),
+        )
+
+    headers = {
+        "Cache-Control": "public, max-age=3600",
+        "ETag": etag,
+    }
+    if _etag_matches(request.headers.get("if-none-match"), etag):
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers=headers)
+
+    return JSONResponse(content=map_data, headers=headers)
 
 
 @app.post("/api/chat")
