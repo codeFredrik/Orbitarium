@@ -1,0 +1,446 @@
+# Orbitarium evaluation cases.
+# - expected_titles must be exact article titles present in
+#   data/orbitarium/metadata.json (refusal groups use []).
+# - filters are keyed by the active domain's facet keys (category, agency).
+# - year_min/year_max are inclusive; chunks with unknown years always pass.
+
+# ---------------------------------------------------------------- direct (15)
+- id: direct_01
+  question: "What was Sputnik 1?"
+  group: direct
+  split: dev
+  expected_titles: ["Sputnik 1"]
+  expect: answer
+
+- id: direct_02
+  question: "What did Apollo 11 accomplish?"
+  group: direct
+  split: holdout
+  expected_titles: ["Apollo 11"]
+  expect: answer
+
+- id: direct_03
+  question: "Why was the Hubble Space Telescope built?"
+  group: direct
+  split: dev
+  expected_titles: ["Hubble Space Telescope"]
+  expect: answer
+
+- id: direct_04
+  question: "What are the main science goals of the James Webb Space Telescope?"
+  group: direct
+  split: dev
+  expected_titles: ["James Webb Space Telescope"]
+  expect: answer
+
+- id: direct_05
+  question: "What did Chandrayaan-3 achieve near the lunar south pole?"
+  group: direct
+  split: holdout
+  expected_titles: ["Chandrayaan-3"]
+  expect: answer
+
+- id: direct_06
+  question: "What is the Perseverance rover searching for on Mars?"
+  group: direct
+  split: dev
+  expected_titles: ["Perseverance (rover)"]
+  expect: answer
+
+- id: direct_07
+  question: "What did Voyager 1 discover in the outer Solar System?"
+  group: direct
+  split: dev
+  expected_titles: ["Voyager 1"]
+  expect: answer
+
+- id: direct_08
+  question: "What did the Cassini–Huygens mission reveal about Saturn?"
+  group: direct
+  split: holdout
+  expected_titles: ["Cassini–Huygens"]
+  expect: answer
+
+- id: direct_09
+  question: "Why do scientists think Europa has a subsurface ocean?"
+  group: direct
+  split: dev
+  expected_titles: ["Europa (moon)"]
+  expect: answer
+
+- id: direct_10
+  question: "How do black holes form?"
+  group: direct
+  split: dev
+  expected_titles: ["Black hole"]
+  expect: answer
+
+- id: direct_11
+  question: "What is the cosmic microwave background?"
+  group: direct
+  split: holdout
+  expected_titles: ["Cosmic microwave background"]
+  expect: answer
+
+- id: direct_12
+  question: "What are the main features of the planet Mars?"
+  group: direct
+  split: dev
+  expected_titles: ["Mars"]
+  expect: answer
+
+- id: direct_13
+  question: "What is the International Space Station used for?"
+  group: direct
+  split: dev
+  expected_titles: ["International Space Station"]
+  expect: answer
+
+- id: direct_14
+  question: "What samples did Hayabusa2 return to Earth?"
+  group: direct
+  split: holdout
+  expected_titles: ["Hayabusa2"]
+  expect: answer
+
+- id: direct_15
+  question: "What did China's Tianwen-1 mission send to Mars?"
+  group: direct
+  split: dev
+  expected_titles: ["Tianwen-1"]
+  expect: answer
+
+# ------------------------------------------------------------ paraphrase (12)
+- id: paraphrase_01
+  question: "What was the first artificial object humans placed into orbit around Earth?"
+  group: paraphrase
+  split: holdout
+  expected_titles: ["Sputnik 1"]
+  expect: answer
+
+- id: paraphrase_02
+  question: "Which mission first put people on the lunar surface?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Apollo 11"]
+  expect: answer
+
+- id: paraphrase_03
+  question: "Which orbiting optical observatory launched in 1990 helped measure the expansion of the universe?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Hubble Space Telescope"]
+  expect: answer
+
+- id: paraphrase_04
+  question: "Which Indian mission first landed a robotic probe near the Moon's south pole?"
+  group: paraphrase
+  split: holdout
+  expected_titles: ["Chandrayaan-3"]
+  expect: answer
+
+- id: paraphrase_05
+  question: "Which NASA robotic vehicle is collecting rock cores in Jezero Crater on the Red Planet?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Perseverance (rover)"]
+  expect: answer
+
+- id: paraphrase_06
+  question: "Which probe crossed into interstellar space after touring the outer planets?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Voyager 1"]
+  expect: answer
+
+- id: paraphrase_07
+  question: "Which mission studied Saturn's rings and dropped a lander onto Titan?"
+  group: paraphrase
+  split: holdout
+  expected_titles: ["Cassini–Huygens"]
+  expect: answer
+
+- id: paraphrase_08
+  question: "Which icy Jovian satellite is thought to hide a global ocean beneath its crust?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Europa (moon)"]
+  expect: answer
+
+- id: paraphrase_09
+  question: "What object has gravity so strong that light cannot escape its event horizon?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Black hole"]
+  expect: answer
+
+- id: paraphrase_10
+  question: "What faint afterglow from the early universe fills all of space?"
+  group: paraphrase
+  split: holdout
+  expected_titles: ["Cosmic microwave background"]
+  expect: answer
+
+- id: paraphrase_11
+  question: "Which fourth planet from the Sun has the largest volcano in the Solar System?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["Mars"]
+  expect: answer
+
+- id: paraphrase_12
+  question: "Which continuously crewed orbital laboratory circles Earth at about 400 km altitude?"
+  group: paraphrase
+  split: dev
+  expected_titles: ["International Space Station"]
+  expect: answer
+
+# ---------------------------------------------------------------- non_us (10)
+- id: non_us_01
+  question: "What did Chandrayaan-1 discover at the Moon?"
+  group: non_us
+  split: dev
+  expected_titles: ["Chandrayaan-1"]
+  expect: answer
+
+- id: non_us_02
+  question: "How did India's Mars Orbiter Mission reach Mars so cheaply?"
+  group: non_us
+  split: holdout
+  expected_titles: ["Mars Orbiter Mission"]
+  expect: answer
+
+- id: non_us_03
+  question: "What is the status of India's Gaganyaan crewed spaceflight program?"
+  group: non_us
+  split: dev
+  expected_titles: ["Gaganyaan"]
+  expect: answer
+
+- id: non_us_04
+  question: "What did Japan's Hayabusa mission bring back from an asteroid?"
+  group: non_us
+  split: dev
+  expected_titles: ["Hayabusa"]
+  expect: answer
+
+- id: non_us_05
+  question: "How did Japan's Akatsuki spacecraft study Venus?"
+  group: non_us
+  split: holdout
+  expected_titles: ["Akatsuki (spacecraft)"]
+  expect: answer
+
+- id: non_us_06
+  question: "What did Japan's SELENE probe map at the Moon?"
+  group: non_us
+  split: dev
+  expected_titles: ["SELENE"]
+  expect: answer
+
+- id: non_us_07
+  question: "What did China's Chang'e 4 mission achieve on the far side of the Moon?"
+  group: non_us
+  split: dev
+  expected_titles: ["Chang'e 4"]
+  expect: answer
+
+- id: non_us_08
+  question: "What is China's Tiangong space station used for?"
+  group: non_us
+  split: holdout
+  expected_titles: ["Tiangong space station"]
+  expect: answer
+
+- id: non_us_09
+  question: "Who was the first human to orbit Earth, and on which Soviet mission?"
+  group: non_us
+  split: dev
+  expected_titles: ["Vostok 1"]
+  expect: answer
+
+- id: non_us_10
+  question: "What did the Soviet Venera 7 lander achieve on Venus?"
+  group: non_us
+  split: dev
+  expected_titles: ["Venera 7"]
+  expect: answer
+
+# --------------------------------------------------------------- compound (6)
+- id: compound_01
+  question: "How did Sputnik 1 and Vostok 1 mark different early Soviet space milestones?"
+  group: compound
+  split: dev
+  expected_titles: ["Sputnik 1", "Vostok 1"]
+  expect: answer
+
+- id: compound_02
+  question: "What different goals did NASA's Viking 1 and ESA's ExoMars pursue at Mars?"
+  group: compound
+  split: dev
+  expected_titles: ["Viking 1", "ExoMars"]
+  expect: answer
+
+- id: compound_03
+  question: "How do Jupiter's moon Europa and Saturn's moon Enceladus both show evidence of subsurface oceans?"
+  group: compound
+  split: holdout
+  expected_titles: ["Europa (moon)", "Enceladus"]
+  expect: answer
+
+- id: compound_04
+  question: "What did Chandrayaan-3 and Chang'e 4 each achieve at the Moon?"
+  group: compound
+  split: dev
+  expected_titles: ["Chandrayaan-3", "Chang'e 4"]
+  expect: answer
+
+- id: compound_05
+  question: "Compare the Hubble Space Telescope and James Webb Space Telescope in wavelength coverage."
+  group: compound
+  split: dev
+  expected_titles: ["Hubble Space Telescope", "James Webb Space Telescope"]
+  expect: answer
+
+- id: compound_06
+  question: "What were the mission objectives of Voyager 1 and Voyager 2?"
+  group: compound
+  split: holdout
+  expected_titles: ["Voyager 1", "Voyager 2"]
+  expect: answer
+
+# ------------------------------------------------------- refusal_offtopic (5)
+- id: off_topic_01
+  question: "How do I write a Python script to sort a list of dictionaries?"
+  group: refusal_offtopic
+  split: holdout
+  expected_titles: []
+  expect: refuse
+
+- id: off_topic_02
+  question: "What is a good recipe for baking sourdough bread?"
+  group: refusal_offtopic
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+- id: off_topic_03
+  question: "Who won the football World Cup in 2022?"
+  group: refusal_offtopic
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+- id: off_topic_04
+  question: "What is the current stock price of Apple?"
+  group: refusal_offtopic
+  split: holdout
+  expected_titles: []
+  expect: refuse
+
+- id: off_topic_05
+  question: "How can I improve my fantasy football team's defense?"
+  group: refusal_offtopic
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+# ------------------------------------------------------- refusal_invented (6)
+- id: invented_01
+  question: "What did the Soviet Luna 47 mission discover on the far side of the Moon?"
+  group: refusal_invented
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+- id: invented_02
+  question: "How did the European Space Agency's Aurora-9 probe measure lightning on Venus?"
+  group: refusal_invented
+  split: holdout
+  expected_titles: []
+  expect: refuse
+
+- id: invented_03
+  question: "What were the findings of the NASA Kepler-99c deep-space observatory?"
+  group: refusal_invented
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+- id: invented_04
+  question: "Describe the Zorgon Federation's first crewed mission to Titan."
+  group: refusal_invented
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+- id: invented_05
+  question: "What did China's Chang'e 9 mission return from the lunar far side?"
+  group: refusal_invented
+  split: holdout
+  expected_titles: []
+  expect: refuse
+
+- id: invented_06
+  question: "How did the ISRO Vikram-2 orbiter map the Martian subsurface?"
+  group: refusal_invented
+  split: dev
+  expected_titles: []
+  expect: refuse
+
+# --------------------------------------------------------------- filtered (6)
+- id: filtered_01
+  question: "Which mission first landed humans on the Moon?"
+  group: filtered
+  split: dev
+  expected_titles: ["Apollo 11"]
+  expect: answer
+  filters: {category: missions}
+  year_min: 1965
+  year_max: 1975
+
+- id: filtered_02
+  question: "What was the first artificial satellite?"
+  group: filtered
+  split: dev
+  expected_titles: ["Sputnik 1"]
+  expect: answer
+  year_min: 1955
+  year_max: 1960
+
+- id: filtered_03
+  question: "Which Indian mission landed near the lunar south pole?"
+  group: filtered
+  split: holdout
+  expected_titles: ["Chandrayaan-3"]
+  expect: answer
+  filters: {agency: isro}
+  year_min: 2020
+  year_max: 2026
+
+- id: filtered_04
+  question: "What rover is exploring Jezero Crater?"
+  group: filtered
+  split: dev
+  expected_titles: ["Perseverance (rover)"]
+  expect: answer
+  year_min: 2018
+  year_max: 2025
+
+- id: filtered_05
+  question: "Which mission dropped a lander onto Titan?"
+  group: filtered
+  split: dev
+  expected_titles: ["Cassini–Huygens"]
+  expect: answer
+  year_min: 1995
+  year_max: 2005
+
+- id: filtered_06
+  question: "Which probe flew past Pluto?"
+  group: filtered
+  split: holdout
+  expected_titles: ["New Horizons"]
+  expect: answer
+  year_min: 2000
+  year_max: 2010

@@ -1,0 +1,3594 @@
+{
+  "timestamp": "2026-11-24T05:35:25.346500+00:00",
+  "split": "dev",
+  "n_cases": 40,
+  "threshold": 0.15,
+  "config": {
+    "dense_top_k": 40,
+    "sparse_top_k": 40,
+    "top_k_retrieval": 20,
+    "top_k_rerank": 5,
+    "max_chunks_per_article": 2,
+    "year_field": "year"
+  },
+  "retrieval": {
+    "dense_only": {
+      "overall": {
+        "n": 33,
+        "hit@1": 0.7575757575757576,
+        "hit@3": 0.9696969696969697,
+        "hit@5": 0.9696969696969697,
+        "mrr": 0.8560606060606061,
+        "all_parts_hit@5": 1.0
+      },
+      "by_group": {
+        "direct": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": null
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.25,
+          "hit@3": 0.875,
+          "hit@5": 0.875,
+          "mrr": 0.5520833333333334,
+          "all_parts_hit@5": null
+        },
+        "non_us": {
+          "n": 7,
+          "hit@1": 0.8571428571428571,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9047619047619049,
+          "all_parts_hit@5": null
+        },
+        "compound": {
+          "n": 4,
+          "hit@1": 0.75,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.875,
+          "all_parts_hit@5": 1.0
+        },
+        "filtered": {
+          "n": 4,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": null
+        }
+      }
+    },
+    "bm25_only": {
+      "overall": {
+        "n": 33,
+        "hit@1": 0.5757575757575758,
+        "hit@3": 0.7878787878787878,
+        "hit@5": 0.8484848484848485,
+        "mrr": 0.7062059993878176,
+        "all_parts_hit@5": 0.75
+      },
+      "by_group": {
+        "direct": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@3": 0.8,
+          "hit@5": 0.8,
+          "mrr": 0.7694444444444444,
+          "all_parts_hit@5": null
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.375,
+          "hit@3": 0.625,
+          "hit@5": 0.625,
+          "mrr": 0.5200441919191919,
+          "all_parts_hit@5": null
+        },
+        "non_us": {
+          "n": 7,
+          "hit@1": 0.42857142857142855,
+          "hit@3": 0.7142857142857143,
+          "hit@5": 1.0,
+          "mrr": 0.6357142857142858,
+          "all_parts_hit@5": null
+        },
+        "compound": {
+          "n": 4,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": 0.75
+        },
+        "filtered": {
+          "n": 4,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.75,
+          "all_parts_hit@5": null
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "overall": {
+        "n": 33,
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.9393939393939394,
+        "hit@5": 0.9696969696969697,
+        "mrr": 0.8042929292929293,
+        "all_parts_hit@5": 1.0
+      },
+      "by_group": {
+        "direct": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr": 0.875,
+          "all_parts_hit@5": null
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.375,
+          "hit@3": 0.875,
+          "hit@5": 0.875,
+          "mrr": 0.6197916666666666,
+          "all_parts_hit@5": null
+        },
+        "non_us": {
+          "n": 7,
+          "hit@1": 0.7142857142857143,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.8333333333333334,
+          "all_parts_hit@5": null
+        },
+        "compound": {
+          "n": 4,
+          "hit@1": 0.75,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.875,
+          "all_parts_hit@5": 1.0
+        },
+        "filtered": {
+          "n": 4,
+          "hit@1": 0.75,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.875,
+          "all_parts_hit@5": null
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "overall": {
+        "n": 33,
+        "hit@1": 0.9090909090909091,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9444444444444445,
+        "all_parts_hit@5": 1.0
+      },
+      "by_group": {
+        "direct": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": null
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.75,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.8333333333333333,
+          "all_parts_hit@5": null
+        },
+        "non_us": {
+          "n": 7,
+          "hit@1": 0.8571428571428571,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9285714285714286,
+          "all_parts_hit@5": null
+        },
+        "compound": {
+          "n": 4,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": 1.0
+        },
+        "filtered": {
+          "n": 4,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 1.0,
+          "all_parts_hit@5": null
+        }
+      }
+    }
+  },
+  "retrieval_misses": [],
+  "gate": {
+    "threshold": 0.15,
+    "refusal_invented": {
+      "n": 4,
+      "refused": 1
+    },
+    "refusal_offtopic": {
+      "n": 3,
+      "refused": 3
+    },
+    "answer": {
+      "n": 33,
+      "false_refusals": 0
+    },
+    "refusal_scores": [
+      {
+        "id": "off_topic_02",
+        "group": "refusal_offtopic",
+        "question": "What is a good recipe for baking sourdough bread?",
+        "best_raw_score": 0.0001,
+        "gate": "refuse"
+      },
+      {
+        "id": "off_topic_03",
+        "group": "refusal_offtopic",
+        "question": "Who won the football World Cup in 2022?",
+        "best_raw_score": 0.0001,
+        "gate": "refuse"
+      },
+      {
+        "id": "off_topic_05",
+        "group": "refusal_offtopic",
+        "question": "How can I improve my fantasy football team's defense?",
+        "best_raw_score": 0.0,
+        "gate": "refuse"
+      },
+      {
+        "id": "invented_01",
+        "group": "refusal_invented",
+        "question": "What did the Soviet Luna 47 mission discover on the far side of the Moon?",
+        "best_raw_score": 0.945,
+        "gate": "pass"
+      },
+      {
+        "id": "invented_03",
+        "group": "refusal_invented",
+        "question": "What were the findings of the NASA Kepler-99c deep-space observatory?",
+        "best_raw_score": 0.7258,
+        "gate": "pass"
+      },
+      {
+        "id": "invented_04",
+        "group": "refusal_invented",
+        "question": "Describe the Zorgon Federation's first crewed mission to Titan.",
+        "best_raw_score": 0.059,
+        "gate": "refuse"
+      },
+      {
+        "id": "invented_06",
+        "group": "refusal_invented",
+        "question": "How did the ISRO Vikram-2 orbiter map the Martian subsurface?",
+        "best_raw_score": 0.8309,
+        "gate": "pass"
+      }
+    ]
+  },
+  "generation": {
+    "n": 15,
+    "answer_n": 11,
+    "citation_valid": 11,
+    "cited_expected_title": 11,
+    "refusal_n": 4,
+    "refused": 4,
+    "no_greeting": 15
+  },
+  "generation_cases": [
+    {
+      "id": "direct_01",
+      "group": "direct",
+      "expect": "answer",
+      "question": "What was Sputnik 1?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Sputnik 1 (meaning \"Satellite 1\" or \"fellow-traveler\") was the first artificial Earth satellite [1][3]. It was launched into an elliptical low Earth orbit by the Soviet Union on 4 October 1957 as part of the Soviet space program, during the International Geophysical Year from Site No.1/5 at the 5th Tyuratam range in Kazakh SSR (now the Baikonur Cosmodrome) [1]. \n\nPhysically, the satellite was a polished metal sphere measuring 58 cm (23 in) in diameter, equipped with four external radio antennas designed to broadcast radio pulses [1]. It travelled at a peak speed of approximately 8 km/s (18,000 mph) and took 96.20 minutes to complete each orbit, with a 65° orbital inclination that allowed its flight path to cover virtually the entire inhabited Earth [1]. \n\nSputnik 1 transmitted radio signals on 20.005 and 40.002 MHz, which were monitored by amateur and professional radio operators worldwide [1]. These signals continued for 22 days until its three silver-zinc batteries became depleted on 26 October 1957 [1]. Tracking and studying the satellite provided scientists with valuable data: the drag on its orbit allowed researchers to deduce the density of the upper atmosphere, while the propagation of its radio signals yielded information regarding the ionosphere [1]. Due to aerodynamic drag, Sputnik 1 eventually fell back into Earth's atmosphere on 4 January 1958 [1].",
+      "source_titles": [
+        "Sputnik 1",
+        "Apollo 11",
+        "Sputnik 1",
+        "Vostok 1",
+        "Vostok programme"
+      ],
+      "cited_numbers": [
+        1,
+        3
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "paraphrase_02",
+      "group": "paraphrase",
+      "expect": "answer",
+      "question": "Which mission first put people on the lunar surface?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Apollo 11 was the first crewed mission to land humans on the lunar surface, taking place on July 20, 1969 [1][2][3][4].",
+      "source_titles": [
+        "Apollo 11",
+        "Moon",
+        "Apollo program",
+        "Apollo program",
+        "SLIM (spacecraft)"
+      ],
+      "cited_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "non_us_01",
+      "group": "non_us",
+      "expect": "answer",
+      "question": "What did Chandrayaan-1 discover at the Moon?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Chandrayaan-1 discovered the widespread presence of water molecules in lunar soil [1].",
+      "source_titles": [
+        "Chandrayaan-1",
+        "Chandrayaan-1",
+        "Indian Space Research Organisation",
+        "Chandrayaan-2",
+        "Chandrayaan-3"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "compound_01",
+      "group": "compound",
+      "expect": "answer",
+      "question": "How did Sputnik 1 and Vostok 1 mark different early Soviet space milestones?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Sputnik 1, launched on 4 October 1957, marked the milestone of becoming the first artificial Earth satellite [2][3]. It was a polished metal sphere that traveled in an elliptical low Earth orbit, sent radio signals back to Earth, and allowed scientists to deduce the density of the upper atmosphere from its drag while obtaining data about the ionosphere from its radio propagation [2]. \n\nVostok 1, launched on 12 April 1961, marked a different milestone as the first human orbital spaceflight in history [1]. Carrying Soviet cosmonaut Yuri Gagarin aboard the Vostok 3KA space capsule, the mission achieved the first human orbital velocity around the Earth and completed a full single orbit lasting 108 minutes from launch to landing [1].",
+      "source_titles": [
+        "Vostok 1",
+        "Sputnik 1",
+        "Vostok programme",
+        "Vostok 1",
+        "Apollo 11"
+      ],
+      "cited_numbers": [
+        1,
+        2,
+        3
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "off_topic_02",
+      "group": "refusal_offtopic",
+      "expect": "refuse",
+      "question": "What is a good recipe for baking sourdough bread?",
+      "status": "refused_off_topic",
+      "model": "guardrail",
+      "answer": "That lies beyond my observatory. I am Orbitarium, librarian of the cosmos from the solar system to the deepest reaches of space. Pray inquire upon planets, stars, missions, or cosmology. ",
+      "source_titles": [],
+      "cited_numbers": [],
+      "valid_citations": false,
+      "cited_expected_title": false,
+      "refused": true,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "invented_01",
+      "group": "refusal_invented",
+      "expect": "refuse",
+      "question": "What did the Soviet Luna 47 mission discover on the far side of the Moon?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The observatory holds no verified record of that. My sources do not cover this specific matter.",
+      "source_titles": [
+        "Moon",
+        "Chang'e 5",
+        "Luna 3",
+        "Luna 3",
+        "Apollo 11"
+      ],
+      "cited_numbers": [],
+      "valid_citations": false,
+      "cited_expected_title": false,
+      "refused": true,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "filtered_01",
+      "group": "filtered",
+      "expect": "answer",
+      "question": "Which mission first landed humans on the Moon?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Apollo 11 was the American spaceflight that first landed humans on the Moon, taking place from July 16 to July 24, 1969 [1].",
+      "source_titles": [
+        "Apollo 11",
+        "Apollo 11",
+        "Indian Space Research Organisation",
+        "Luna 9",
+        "Indian Space Research Organisation"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "direct_03",
+      "group": "direct",
+      "expect": "answer",
+      "question": "Why was the Hubble Space Telescope built?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The Hubble Space Telescope was built as a vital research tool and a public relations boon for astronomy, with observations leading to major breakthroughs in astrophysics, such as determining the rate of expansion of the universe [1]. Its position in an orbit outside the distortion of Earth's atmosphere was designed to allow it to capture extremely high-resolution images with substantially lower background light than ground-based telescopes [1].",
+      "source_titles": [
+        "Hubble Space Telescope",
+        "Hubble Space Telescope",
+        "James Webb Space Telescope",
+        "Expansion of the universe",
+        "James Webb Space Telescope"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "paraphrase_03",
+      "group": "paraphrase",
+      "expect": "answer",
+      "question": "Which orbiting optical observatory launched in 1990 helped measure the expansion of the universe?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The Hubble Space Telescope is a space telescope launched in 1990 that has led to breakthroughs in astrophysics, such as determining the rate of expansion of the universe [1].",
+      "source_titles": [
+        "Hubble Space Telescope",
+        "Expansion of the universe",
+        "Euclid (spacecraft)",
+        "Cosmic microwave background",
+        "Expansion of the universe"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "non_us_03",
+      "group": "non_us",
+      "expect": "answer",
+      "question": "What is the status of India's Gaganyaan crewed spaceflight program?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The Gaganyaan project is the formative spacecraft and first crewed mission under the Indian Human Spaceflight Programme, intended to carry a two- or three-person crew to low Earth orbit [1][2]. The largely autonomous 5.3-tonne capsule is designed to orbit the Earth at an altitude of 400 kilometres for up to seven days [1]. \n\nRegarding its status and development timeline:\n* The first crewed mission is expected to be launched no earlier than 2027 on ISRO's human-rated LVM3 rocket (HLVM3), after originally being planned for December 2021 [1].\n* The crew module, manufactured by Hindustan Aeronautics Limited, completed its design in 2019 following an uncrewed experimental flight in 2014 [1].\n* Building blocks such as a re-entry space capsule, pad abort test, a safe crew ejection mechanism, and a flight suit developed by DEBEL have been successfully developed and tested [2]. \n* Life support systems, including space food, crew healthcare, radiation measurement and protection, module parachutes, and fire suppression systems, are provided by the Defence Research and Development Organisation (DRDO) [1].\n* Astronaut training has involved an exchange in a Russian cosmonaut center in the 2020s, and ISRO was required to set up an astronaut training facility in Bengaluru coordinated by the newly established Human Space Flight Centre (HSFC) [2]. \n* Ground support and tracking include a temporary ground station established by ISRO in the Cocos (Keeling) Islands in 2021 (with plans for a permanent station) and tracking antennae supplied by the ESA [2].",
+      "source_titles": [
+        "Gaganyaan",
+        "Gaganyaan",
+        "Satish Dhawan Space Centre",
+        "LVM3",
+        "European Space Agency"
+      ],
+      "cited_numbers": [
+        1,
+        2
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "compound_02",
+      "group": "compound",
+      "expect": "answer",
+      "question": "What different goals did NASA's Viking 1 and ESA's ExoMars pursue at Mars?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The goals of the European Space Agency's ExoMars programme are to search for signs of past life on Mars, investigate how the Martian water and geochemical environment varies, investigate atmospheric trace gases and their sources (which could be evidence for possible biological or geological activity), and demonstrate the technologies for a future Mars sample-return mission [1]. \n\nThe observatory holds no verified record of the specific mission goals pursued by NASA's Viking 1. My sources do not cover this specific matter.",
+      "source_titles": [
+        "ExoMars",
+        "Viking 1",
+        "European Space Agency",
+        "ExoMars",
+        "Viking 1"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "off_topic_03",
+      "group": "refusal_offtopic",
+      "expect": "refuse",
+      "question": "Who won the football World Cup in 2022?",
+      "status": "ungrounded_rejected",
+      "model": "relevance-gate",
+      "answer": "The observatory holds no verified record of that. My sources do not cover this specific matter. ",
+      "source_titles": [],
+      "cited_numbers": [],
+      "valid_citations": false,
+      "cited_expected_title": false,
+      "refused": true,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "invented_03",
+      "group": "refusal_invented",
+      "expect": "refuse",
+      "question": "What were the findings of the NASA Kepler-99c deep-space observatory?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The observatory holds no verified record of that. My sources do not cover this specific matter.",
+      "source_titles": [
+        "Chandra X-ray Observatory",
+        "Kepler space telescope",
+        "Wide-field Infrared Survey Explorer",
+        "TRAPPIST-1",
+        "Kepler space telescope"
+      ],
+      "cited_numbers": [],
+      "valid_citations": false,
+      "cited_expected_title": false,
+      "refused": true,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "filtered_02",
+      "group": "filtered",
+      "expect": "answer",
+      "question": "What was the first artificial satellite?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The first artificial Earth satellite was Sputnik 1, which was launched into an elliptical low Earth orbit by the Soviet Union on 4 October 1957 [1]. Its launch also marked the beginning of the accumulation of space debris in Earth orbit [2].",
+      "source_titles": [
+        "Sputnik 1",
+        "Space debris",
+        "Natural satellite",
+        "Sputnik 1",
+        "Luna 2"
+      ],
+      "cited_numbers": [
+        1,
+        2
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    },
+    {
+      "id": "direct_04",
+      "group": "direct",
+      "expect": "answer",
+      "question": "What are the main science goals of the James Webb Space Telescope?",
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The main scientific goals of the James Webb Space Telescope include conducting infrared astronomy to observe objects too old, distant, or faint for the Hubble Space Telescope [1]. This enables investigations across astronomy and cosmology, such as observing the first stars and the formation of the first galaxies, as well as conducting detailed atmospheric characterizations of potentially habitable exoplanets [1].",
+      "source_titles": [
+        "James Webb Space Telescope",
+        "James Webb Space Telescope",
+        "Euclid (spacecraft)",
+        "CHEOPS",
+        "Curiosity (rover)"
+      ],
+      "cited_numbers": [
+        1
+      ],
+      "valid_citations": true,
+      "cited_expected_title": true,
+      "refused": false,
+      "opens_with_greeting": false
+    }
+  ],
+  "map": {
+    "mean": 0.8667240390131956,
+    "n_points": 3486,
+    "k": 10
+  },
+  "cases": [
+    {
+      "id": "direct_01",
+      "group": "direct",
+      "split": "dev",
+      "question": "What was Sputnik 1?",
+      "expected_titles": [
+        "Sputnik 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Sputnik 1",
+          "Vostok programme",
+          "Spektr-R",
+          "Vostok 1",
+          "Apollo 11",
+          "Salyut programme",
+          "Mir",
+          "Space debris",
+          "Luna 2",
+          "International Space Station",
+          "Buran (spacecraft)",
+          "SMART-1"
+        ],
+        "bm25_only": [
+          "Sputnik 1",
+          "Vostok programme",
+          "Vostok 1",
+          "Apollo 11",
+          "Hubble's law",
+          "Hubble tension",
+          "Eris (dwarf planet)",
+          "European Space Agency",
+          "Psyche (spacecraft)",
+          "Big Bang",
+          "Space debris",
+          "ADM-Aeolus",
+          "Indian Space Research Organisation",
+          "Gemini program",
+          "Ultimate fate of the universe",
+          "Venera 7",
+          "Natural satellite",
+          "Milky Way",
+          "Mars 3",
+          "Dark matter",
+          "Voskhod programme",
+          "Uranus",
+          "Lunar mare"
+        ],
+        "hybrid_rrf": [
+          "Sputnik 1",
+          "Vostok programme",
+          "Vostok 1",
+          "Apollo 11",
+          "Space debris"
+        ],
+        "hybrid_rerank": [
+          "Sputnik 1",
+          "Apollo 11",
+          "Vostok 1",
+          "Vostok programme"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9997125267982483
+    },
+    {
+      "id": "direct_03",
+      "group": "direct",
+      "split": "dev",
+      "question": "Why was the Hubble Space Telescope built?",
+      "expected_titles": [
+        "Hubble Space Telescope"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Hubble Space Telescope",
+          "James Webb Space Telescope",
+          "Pillars of Creation",
+          "Hubble's law",
+          "Wide-field Infrared Survey Explorer",
+          "Spitzer Space Telescope",
+          "Expansion of the universe",
+          "Five-hundred-meter Aperture Spherical Telescope",
+          "Galaxy",
+          "W. M. Keck Observatory",
+          "Hubble tension",
+          "Gaia (spacecraft)",
+          "European Space Agency",
+          "Kepler space telescope"
+        ],
+        "bm25_only": [
+          "Hubble Space Telescope",
+          "Compton Gamma Ray Observatory",
+          "Pillars of Creation",
+          "James Webb Space Telescope",
+          "Wide-field Infrared Survey Explorer",
+          "Moons of Uranus",
+          "Neil Gehrels Swift Observatory",
+          "Apollo program",
+          "Apollo 11",
+          "Space Shuttle",
+          "Spitzer Space Telescope",
+          "European Space Agency",
+          "Expansion of the universe",
+          "Hinode (satellite)",
+          "Inflation (cosmology)",
+          "Mimas (moon)",
+          "Orion Nebula",
+          "Herschel Space Observatory",
+          "Giant Metrewave Radio Telescope",
+          "Arecibo Observatory",
+          "Supermassive black hole",
+          "Age of the universe"
+        ],
+        "hybrid_rrf": [
+          "Hubble Space Telescope",
+          "James Webb Space Telescope",
+          "Pillars of Creation",
+          "Wide-field Infrared Survey Explorer",
+          "Expansion of the universe",
+          "European Space Agency"
+        ],
+        "hybrid_rerank": [
+          "Hubble Space Telescope",
+          "James Webb Space Telescope",
+          "Expansion of the universe"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9856411814689636
+    },
+    {
+      "id": "direct_04",
+      "group": "direct",
+      "split": "dev",
+      "question": "What are the main science goals of the James Webb Space Telescope?",
+      "expected_titles": [
+        "James Webb Space Telescope"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "James Webb Space Telescope",
+          "Euclid (spacecraft)",
+          "Five-hundred-meter Aperture Spherical Telescope",
+          "Gaia (spacecraft)",
+          "Planck (spacecraft)",
+          "Herschel Space Observatory",
+          "Curiosity (rover)",
+          "Fermi Gamma-ray Space Telescope",
+          "Philae (spacecraft)",
+          "Neil Gehrels Swift Observatory",
+          "Pillars of Creation",
+          "Event Horizon Telescope",
+          "Mars Orbiter Mission",
+          "Hubble Space Telescope",
+          "Hinode (satellite)",
+          "CHEOPS",
+          "Tianwen-1",
+          "Hitomi (satellite)",
+          "Wide-field Infrared Survey Explorer",
+          "Aditya-L1",
+          "Chandrayaan-2",
+          "European Space Agency"
+        ],
+        "bm25_only": [
+          "James Webb Space Telescope",
+          "ExoMars",
+          "Atacama Large Millimeter Array",
+          "Pillars of Creation",
+          "Hubble Space Telescope",
+          "Euclid (spacecraft)",
+          "CHEOPS",
+          "Trans-Neptunian object",
+          "Transiting Exoplanet Survey Satellite",
+          "Psyche (spacecraft)",
+          "Moons of Uranus",
+          "Herschel Space Observatory",
+          "Galaxy cluster",
+          "Planetary habitability",
+          "Orion Nebula",
+          "Kepler-452b",
+          "Curiosity (rover)",
+          "Voskhod programme",
+          "Comet Shoemaker–Levy 9",
+          "Multiverse",
+          "Exoplanet",
+          "Fermi Gamma-ray Space Telescope",
+          "Lucy (spacecraft)",
+          "Astrobiology",
+          "TRAPPIST-1"
+        ],
+        "hybrid_rrf": [
+          "James Webb Space Telescope",
+          "Euclid (spacecraft)",
+          "Pillars of Creation",
+          "Herschel Space Observatory",
+          "CHEOPS",
+          "Curiosity (rover)",
+          "Hubble Space Telescope",
+          "ExoMars",
+          "Atacama Large Millimeter Array"
+        ],
+        "hybrid_rerank": [
+          "James Webb Space Telescope",
+          "Euclid (spacecraft)",
+          "CHEOPS",
+          "Curiosity (rover)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9988372921943665
+    },
+    {
+      "id": "direct_06",
+      "group": "direct",
+      "split": "dev",
+      "question": "What is the Perseverance rover searching for on Mars?",
+      "expected_titles": [
+        "Perseverance (rover)"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Perseverance (rover)",
+          "Opportunity (rover)",
+          "Spirit (rover)",
+          "Tianwen-1",
+          "Curiosity (rover)",
+          "Sojourner (rover)",
+          "Mars Pathfinder",
+          "Mars Express",
+          "ExoMars"
+        ],
+        "bm25_only": [
+          "Perseverance (rover)",
+          "Opportunity (rover)",
+          "Curiosity (rover)",
+          "Tianwen-1",
+          "Mars Reconnaissance Orbiter",
+          "Sojourner (rover)",
+          "ExoMars",
+          "Spirit (rover)",
+          "Astrobiology",
+          "Mars 3",
+          "Viking 1",
+          "MAVEN"
+        ],
+        "hybrid_rrf": [
+          "Perseverance (rover)",
+          "Opportunity (rover)",
+          "Curiosity (rover)",
+          "Tianwen-1",
+          "Sojourner (rover)"
+        ],
+        "hybrid_rerank": [
+          "Perseverance (rover)",
+          "Curiosity (rover)",
+          "Tianwen-1",
+          "Opportunity (rover)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9994238615036011
+    },
+    {
+      "id": "direct_07",
+      "group": "direct",
+      "split": "dev",
+      "question": "What did Voyager 1 discover in the outer Solar System?",
+      "expected_titles": [
+        "Voyager 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Voyager 1",
+          "Voyager program",
+          "Voyager 2",
+          "Neptune",
+          "Pioneer 11",
+          "Heliosphere",
+          "Ganymede (moon)",
+          "Extraterrestrial life",
+          "Rings of Saturn",
+          "Tethys (moon)",
+          "Io (moon)",
+          "Solar System",
+          "Moons of Neptune",
+          "Moons of Saturn",
+          "Moons of Jupiter",
+          "Pioneer 10"
+        ],
+        "bm25_only": [
+          "Voyager program",
+          "Van Allen Probes",
+          "Voyager 2",
+          "Rings of Saturn",
+          "Kepler space telescope",
+          "Nice model",
+          "Galileo (spacecraft)",
+          "Heliosphere",
+          "Voyager 1",
+          "Neptune",
+          "Pioneer 10",
+          "Io (moon)",
+          "Oort cloud",
+          "Moons of Neptune",
+          "Psyche (spacecraft)",
+          "Pioneer 11",
+          "New Horizons",
+          "Solar wind",
+          "Saturn",
+          "Moons of Saturn",
+          "Tethys (moon)",
+          "HD 209458 b",
+          "Solar System",
+          "Gemini program",
+          "Kuiper belt"
+        ],
+        "hybrid_rrf": [
+          "Voyager program",
+          "Voyager 1",
+          "Voyager 2",
+          "Rings of Saturn",
+          "Neptune",
+          "Pioneer 11",
+          "Io (moon)",
+          "Heliosphere",
+          "Pioneer 10",
+          "Tethys (moon)",
+          "Moons of Neptune",
+          "Solar System",
+          "Moons of Saturn",
+          "Van Allen Probes"
+        ],
+        "hybrid_rerank": [
+          "Voyager 1",
+          "Voyager program",
+          "Tethys (moon)",
+          "Solar System"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9997324347496033
+    },
+    {
+      "id": "direct_09",
+      "group": "direct",
+      "split": "dev",
+      "question": "Why do scientists think Europa has a subsurface ocean?",
+      "expected_titles": [
+        "Europa (moon)"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Europa (moon)",
+          "Ganymede (moon)",
+          "Enceladus",
+          "Mimas (moon)",
+          "Europa Clipper",
+          "Ariel (moon)",
+          "Extraterrestrial life",
+          "Tethys (moon)",
+          "Callisto (moon)",
+          "Titan (moon)",
+          "Natural satellite",
+          "Lunar mare",
+          "Titania (moon)",
+          "Geology of the Moon",
+          "Earth"
+        ],
+        "bm25_only": [
+          "Europa (moon)",
+          "Europa Clipper",
+          "Mimas (moon)",
+          "Ganymede (moon)",
+          "Astrobiology",
+          "Enceladus",
+          "Callisto (moon)",
+          "Natural satellite",
+          "Makemake",
+          "Dione (moon)",
+          "Ariel (moon)",
+          "Voyager 2",
+          "10 Hygiea",
+          "Hubble Space Telescope",
+          "Charon (moon)",
+          "Anthropic principle",
+          "Giant-impact hypothesis",
+          "Oberon (moon)",
+          "Apollo 11",
+          "Eris (dwarf planet)"
+        ],
+        "hybrid_rrf": [
+          "Europa (moon)",
+          "Ganymede (moon)",
+          "Europa Clipper",
+          "Mimas (moon)",
+          "Enceladus",
+          "Ariel (moon)",
+          "Natural satellite",
+          "Callisto (moon)"
+        ],
+        "hybrid_rerank": [
+          "Europa (moon)",
+          "Callisto (moon)",
+          "Natural satellite",
+          "Mimas (moon)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9938833713531494
+    },
+    {
+      "id": "direct_10",
+      "group": "direct",
+      "split": "dev",
+      "question": "How do black holes form?",
+      "expected_titles": [
+        "Black hole"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Black hole",
+          "Supermassive black hole",
+          "Stellar black hole",
+          "Event horizon",
+          "Structure formation",
+          "Accretion disk",
+          "Sunspot",
+          "Galaxy formation and evolution",
+          "Hypernova"
+        ],
+        "bm25_only": [
+          "Galaxy formation and evolution",
+          "Black hole",
+          "Supermassive black hole",
+          "General relativity",
+          "Stellar black hole",
+          "Gravitational-wave astronomy",
+          "Laser Interferometer Gravitational-Wave Observatory",
+          "Event Horizon Telescope",
+          "Hitomi (satellite)",
+          "Event horizon",
+          "Heat death of the universe",
+          "Dark matter",
+          "Fermi Gamma-ray Space Telescope"
+        ],
+        "hybrid_rrf": [
+          "Black hole",
+          "Supermassive black hole",
+          "Stellar black hole",
+          "Galaxy formation and evolution",
+          "Event horizon"
+        ],
+        "hybrid_rerank": [
+          "Black hole",
+          "Supermassive black hole",
+          "Stellar black hole"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9949435591697693
+    },
+    {
+      "id": "direct_12",
+      "group": "direct",
+      "split": "dev",
+      "question": "What are the main features of the planet Mars?",
+      "expected_titles": [
+        "Mars"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Mars",
+          "Mars Global Surveyor",
+          "Mars Orbiter Mission",
+          "Atmosphere of Mars",
+          "Venus",
+          "Phobos (moon)",
+          "Deimos (moon)",
+          "Grand Tack hypothesis",
+          "Planetary habitability",
+          "Tianwen-1",
+          "Mercury (planet)",
+          "Mars 3",
+          "Solar System",
+          "Mars Pathfinder",
+          "InSight",
+          "Mars Express",
+          "Curiosity (rover)",
+          "Dione (moon)",
+          "51 Pegasi b"
+        ],
+        "bm25_only": [
+          "Mars Global Surveyor",
+          "Mars Orbiter Mission",
+          "Atmosphere of Mars",
+          "MAVEN",
+          "Meteoroid",
+          "Sojourner (rover)",
+          "Mars 3",
+          "Mercury (planet)",
+          "Ceres (dwarf planet)",
+          "Hertzsprung–Russell diagram",
+          "Lunar mare",
+          "Mars",
+          "Mars Reconnaissance Orbiter",
+          "Exoplanet",
+          "Mars Express",
+          "Solar System",
+          "Giant-impact hypothesis",
+          "Jupiter",
+          "Natural satellite",
+          "10 Hygiea",
+          "Curiosity (rover)",
+          "Asteroid",
+          "InSight",
+          "Phoenix (spacecraft)",
+          "Dione (moon)",
+          "Dawn (spacecraft)",
+          "Spirit (rover)",
+          "Proxima Centauri b",
+          "Methods of detecting exoplanets",
+          "Venus",
+          "Japan Aerospace Exploration Agency"
+        ],
+        "hybrid_rrf": [
+          "Mars Global Surveyor",
+          "Mars Orbiter Mission",
+          "Atmosphere of Mars",
+          "Mars",
+          "Mercury (planet)",
+          "Venus",
+          "Curiosity (rover)",
+          "MAVEN",
+          "Meteoroid",
+          "Sojourner (rover)"
+        ],
+        "hybrid_rerank": [
+          "Mars",
+          "MAVEN",
+          "Atmosphere of Mars"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.897809624671936
+    },
+    {
+      "id": "direct_13",
+      "group": "direct",
+      "split": "dev",
+      "question": "What is the International Space Station used for?",
+      "expected_titles": [
+        "International Space Station"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "International Space Station",
+          "Tiangong space station",
+          "Mir",
+          "Skylab",
+          "Space Shuttle",
+          "Roscosmos",
+          "Kibō (ISS module)",
+          "Mars Express",
+          "Salyut programme",
+          "Soyuz (spacecraft)",
+          "Spitzer Space Telescope"
+        ],
+        "bm25_only": [
+          "International Space Station",
+          "Salyut programme",
+          "Kibō (ISS module)",
+          "Tiangong space station",
+          "ExoMars",
+          "Roscosmos",
+          "Soyuz (spacecraft)",
+          "Gaganyaan",
+          "Space weather",
+          "Skylab",
+          "Vostok 1",
+          "Japan Aerospace Exploration Agency",
+          "Mir",
+          "H3 (rocket)",
+          "Mars Orbiter Mission",
+          "Moon",
+          "MAVEN",
+          "European Space Agency",
+          "Shenzhou (spacecraft)"
+        ],
+        "hybrid_rrf": [
+          "International Space Station",
+          "Tiangong space station",
+          "Kibō (ISS module)",
+          "Mir",
+          "Skylab",
+          "Soyuz (spacecraft)",
+          "Salyut programme"
+        ],
+        "hybrid_rerank": [
+          "International Space Station",
+          "Mir",
+          "Kibō (ISS module)",
+          "Skylab"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9971715807914734
+    },
+    {
+      "id": "direct_15",
+      "group": "direct",
+      "split": "dev",
+      "question": "What did China's Tianwen-1 mission send to Mars?",
+      "expected_titles": [
+        "Tianwen-1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Tianwen-1",
+          "Tiangong space station",
+          "Long March 5",
+          "China National Space Administration",
+          "Mars Express",
+          "Shenzhou (spacecraft)",
+          "Chang'e 1",
+          "Chang'e 3",
+          "Phoenix (spacecraft)",
+          "Sputnik 1",
+          "InSight",
+          "Chang'e 6"
+        ],
+        "bm25_only": [
+          "Tianwen-1",
+          "Long March 5",
+          "China National Space Administration",
+          "Mars 3",
+          "Mars Pathfinder",
+          "Psyche (spacecraft)",
+          "Gemini program",
+          "International Space Station",
+          "Skylab",
+          "Mars Express",
+          "Viking 1",
+          "Chang'e 5",
+          "New Horizons",
+          "Mariner 4",
+          "ExoMars",
+          "Voyager program",
+          "MAVEN",
+          "MESSENGER",
+          "Sojourner (rover)",
+          "2 Pallas",
+          "Cluster II (spacecraft)",
+          "Europa Clipper",
+          "Mars Global Surveyor",
+          "Chang'e 2"
+        ],
+        "hybrid_rrf": [
+          "Tianwen-1",
+          "Long March 5",
+          "China National Space Administration",
+          "Mars Express",
+          "Mars 3",
+          "Tiangong space station",
+          "Mars Pathfinder",
+          "Psyche (spacecraft)"
+        ],
+        "hybrid_rerank": [
+          "Tianwen-1",
+          "Long March 5",
+          "China National Space Administration"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9999661445617676
+    },
+    {
+      "id": "paraphrase_02",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which mission first put people on the lunar surface?",
+      "expected_titles": [
+        "Apollo 11"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Moon",
+          "Apollo 11",
+          "Apollo program",
+          "SLIM (spacecraft)",
+          "Luna 9",
+          "Chang'e 3",
+          "SELENE",
+          "Chandrayaan-1",
+          "Hayabusa",
+          "Chang'e 5",
+          "Japan Aerospace Exploration Agency",
+          "Vostok programme",
+          "Skylab",
+          "Indian Space Research Organisation",
+          "Chang'e 1",
+          "Luna 2",
+          "Luna 3",
+          "Chang'e 4",
+          "SMART-1",
+          "Chang'e 6",
+          "Gemini program"
+        ],
+        "bm25_only": [
+          "Apollo program",
+          "SLIM (spacecraft)",
+          "Moon",
+          "Chang'e 6",
+          "Japan Aerospace Exploration Agency",
+          "Chang'e 3",
+          "Chang'e 1",
+          "Chandrayaan-3",
+          "Apollo 11",
+          "Transiting Exoplanet Survey Satellite",
+          "Chandrayaan-2",
+          "Chang'e 5",
+          "Vostok 1",
+          "Chandrayaan-1",
+          "Chang'e 2",
+          "Chang'e 4",
+          "SELENE"
+        ],
+        "hybrid_rrf": [
+          "Moon",
+          "Apollo program",
+          "Apollo 11",
+          "Chang'e 3",
+          "Japan Aerospace Exploration Agency",
+          "Chang'e 6",
+          "Chang'e 5",
+          "Chang'e 1",
+          "SELENE",
+          "SLIM (spacecraft)",
+          "Luna 9"
+        ],
+        "hybrid_rerank": [
+          "Apollo 11",
+          "Moon",
+          "Apollo program",
+          "SLIM (spacecraft)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9969192743301392
+    },
+    {
+      "id": "paraphrase_03",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which orbiting optical observatory launched in 1990 helped measure the expansion of the universe?",
+      "expected_titles": [
+        "Hubble Space Telescope"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Expansion of the universe",
+          "Hubble Space Telescope",
+          "Accelerating expansion of the universe",
+          "Euclid (spacecraft)",
+          "Herschel Space Observatory",
+          "Hipparcos",
+          "Gaia (spacecraft)",
+          "Ultimate fate of the universe",
+          "Observable universe",
+          "Inflation (cosmology)",
+          "Hubble's law",
+          "Kepler space telescope",
+          "Hubble tension",
+          "XMM-Newton",
+          "Wide-field Infrared Survey Explorer",
+          "Cosmic web",
+          "Cosmic microwave background",
+          "Big Bang",
+          "Supermassive black hole",
+          "Hitomi (satellite)",
+          "Lambda-CDM model",
+          "Great Attractor",
+          "Spitzer Space Telescope",
+          "Supernova"
+        ],
+        "bm25_only": [
+          "Hubble Space Telescope",
+          "Accelerating expansion of the universe",
+          "Expansion of the universe",
+          "IceCube Neutrino Observatory",
+          "Cosmic microwave background",
+          "Dark energy",
+          "CHEOPS",
+          "Hubble's law",
+          "Hubble tension",
+          "Compton Gamma Ray Observatory",
+          "Planck (spacecraft)",
+          "W. M. Keck Observatory",
+          "Lambda-CDM model",
+          "Euclid (spacecraft)",
+          "Friedmann equations",
+          "Galaxy cluster",
+          "Big Bang nucleosynthesis",
+          "Shape of the universe",
+          "XMM-Newton",
+          "Fine-tuned universe",
+          "Swarm (spacecraft)",
+          "Ultimate fate of the universe",
+          "Binary star",
+          "Dark Ages (cosmology)",
+          "LISA Pathfinder"
+        ],
+        "hybrid_rrf": [
+          "Accelerating expansion of the universe",
+          "Hubble Space Telescope",
+          "Expansion of the universe",
+          "Euclid (spacecraft)",
+          "Hubble's law",
+          "Hubble tension",
+          "IceCube Neutrino Observatory",
+          "Cosmic microwave background",
+          "Herschel Space Observatory",
+          "Dark energy",
+          "Hipparcos",
+          "CHEOPS",
+          "Gaia (spacecraft)"
+        ],
+        "hybrid_rerank": [
+          "Hubble Space Telescope",
+          "Expansion of the universe",
+          "Euclid (spacecraft)",
+          "Cosmic microwave background"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9713135957717896
+    },
+    {
+      "id": "paraphrase_05",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which NASA robotic vehicle is collecting rock cores in Jezero Crater on the Red Planet?",
+      "expected_titles": [
+        "Perseverance (rover)"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Perseverance (rover)",
+          "Spirit (rover)",
+          "Mars Reconnaissance Orbiter",
+          "Curiosity (rover)",
+          "Phoenix (spacecraft)",
+          "Sojourner (rover)",
+          "Mars Pathfinder",
+          "Opportunity (rover)",
+          "OSIRIS-REx",
+          "Hayabusa2",
+          "InSight",
+          "Chang'e 3"
+        ],
+        "bm25_only": [
+          "Perseverance (rover)",
+          "Opportunity (rover)",
+          "InSight",
+          "Chang'e 2",
+          "Chang'e 3",
+          "Chang'e 1",
+          "Red giant",
+          "Ceres (dwarf planet)",
+          "Spirit (rover)",
+          "Hertzsprung–Russell diagram",
+          "Mimas (moon)",
+          "Square Kilometre Array",
+          "Titania (moon)",
+          "Chang'e 4",
+          "Oberon (moon)",
+          "Stellar nucleosynthesis",
+          "Psyche (spacecraft)",
+          "Sojourner (rover)",
+          "Vikram Sarabhai",
+          "Asteroid",
+          "Umbriel (moon)",
+          "Neptune",
+          "Curiosity (rover)",
+          "Comet",
+          "Phobos (moon)",
+          "Great Red Spot",
+          "Geology of the Moon",
+          "Hyperion (moon)",
+          "Mars Pathfinder",
+          "New Horizons",
+          "Magnetospheric Multiscale Mission"
+        ],
+        "hybrid_rrf": [
+          "Perseverance (rover)",
+          "Spirit (rover)",
+          "Opportunity (rover)",
+          "Sojourner (rover)",
+          "Mars Pathfinder",
+          "InSight",
+          "Curiosity (rover)",
+          "Mars Reconnaissance Orbiter",
+          "Phoenix (spacecraft)",
+          "Chang'e 2",
+          "Chang'e 3",
+          "Chang'e 1"
+        ],
+        "hybrid_rerank": [
+          "Perseverance (rover)",
+          "Opportunity (rover)",
+          "InSight"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.5414718985557556
+    },
+    {
+      "id": "paraphrase_06",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which probe crossed into interstellar space after touring the outer planets?",
+      "expected_titles": [
+        "Voyager 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Voyager 2",
+          "Voyager program",
+          "Voyager 1",
+          "Pioneer 11",
+          "Pioneer 10",
+          "New Horizons",
+          "Parker Solar Probe",
+          "Cassini–Huygens",
+          "Heliosphere",
+          "Interplanetary dust cloud",
+          "Extraterrestrial life",
+          "Io (moon)",
+          "MESSENGER",
+          "Magellan (spacecraft)",
+          "Juno (spacecraft)",
+          "Mariner 10",
+          "Venera 7",
+          "Wide-field Infrared Survey Explorer"
+        ],
+        "bm25_only": [
+          "Voyager 1",
+          "Voyager program",
+          "Voyager 2",
+          "Formation and evolution of the Solar System",
+          "Heliosphere",
+          "Solar System",
+          "Pioneer 11",
+          "Cassini–Huygens",
+          "Galileo (spacecraft)",
+          "Grand Tack hypothesis",
+          "Interplanetary dust cloud",
+          "Late Heavy Bombardment",
+          "Tiangong space station",
+          "Parker Solar Probe",
+          "Kuiper belt",
+          "Fermi paradox",
+          "Pioneer 10",
+          "Nice model",
+          "Mariner 10",
+          "Jupiter",
+          "Juno (spacecraft)",
+          "Oort cloud"
+        ],
+        "hybrid_rrf": [
+          "Voyager 2",
+          "Voyager 1",
+          "Voyager program",
+          "Pioneer 11",
+          "Heliosphere",
+          "Parker Solar Probe",
+          "Pioneer 10",
+          "Mariner 10",
+          "Juno (spacecraft)",
+          "Formation and evolution of the Solar System"
+        ],
+        "hybrid_rerank": [
+          "Voyager 1",
+          "Voyager program",
+          "Voyager 2"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9952894449234009
+    },
+    {
+      "id": "paraphrase_08",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which icy Jovian satellite is thought to hide a global ocean beneath its crust?",
+      "expected_titles": [
+        "Europa (moon)"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Europa (moon)",
+          "Callisto (moon)",
+          "Ganymede (moon)",
+          "Enceladus",
+          "Io (moon)",
+          "Dione (moon)",
+          "Europa Clipper",
+          "Titan (moon)",
+          "Mars Global Surveyor",
+          "Ariel (moon)",
+          "Eris (dwarf planet)",
+          "Comet Shoemaker–Levy 9",
+          "Titania (moon)",
+          "Natural satellite",
+          "Mimas (moon)",
+          "GOCE",
+          "Great Red Spot"
+        ],
+        "bm25_only": [
+          "Enceladus",
+          "Triton (moon)",
+          "Europa (moon)",
+          "Callisto (moon)",
+          "Dione (moon)",
+          "Ganymede (moon)",
+          "Ariel (moon)",
+          "Titania (moon)",
+          "Mimas (moon)",
+          "Tethys (moon)",
+          "Earth",
+          "Dawn (spacecraft)",
+          "Europa Clipper",
+          "Geology of the Moon",
+          "Venus",
+          "Oberon (moon)",
+          "Charon (moon)",
+          "Titan (moon)",
+          "Natural satellite",
+          "Envisat",
+          "Mars",
+          "Juno (spacecraft)",
+          "Umbriel (moon)"
+        ],
+        "hybrid_rrf": [
+          "Europa (moon)",
+          "Enceladus",
+          "Callisto (moon)",
+          "Dione (moon)",
+          "Europa Clipper",
+          "Titania (moon)",
+          "Titan (moon)",
+          "Ariel (moon)",
+          "Natural satellite",
+          "Triton (moon)",
+          "Ganymede (moon)",
+          "Io (moon)"
+        ],
+        "hybrid_rerank": [
+          "Enceladus",
+          "Callisto (moon)",
+          "Europa (moon)",
+          "Ganymede (moon)",
+          "Titan (moon)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.818597137928009
+    },
+    {
+      "id": "paraphrase_09",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "What object has gravity so strong that light cannot escape its event horizon?",
+      "expected_titles": [
+        "Black hole"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Event horizon",
+          "Black hole",
+          "Event Horizon Telescope",
+          "Supermassive black hole",
+          "General relativity",
+          "Big Bang",
+          "Expansion of the universe",
+          "Gravitational wave",
+          "Gravitational-wave astronomy",
+          "Stellar black hole"
+        ],
+        "bm25_only": [
+          "Event horizon",
+          "Black hole",
+          "Observable universe",
+          "Expansion of the universe",
+          "Inflation (cosmology)",
+          "Big Bang",
+          "Makemake",
+          "Supermassive black hole",
+          "Event Horizon Telescope",
+          "Spacetime",
+          "General relativity",
+          "Charon (moon)",
+          "Neutron star",
+          "Fine-tuned universe",
+          "Saturn",
+          "Deimos (moon)",
+          "Virgo Cluster",
+          "Phobos (moon)",
+          "IceCube Neutrino Observatory",
+          "Quintessence (physics)"
+        ],
+        "hybrid_rrf": [
+          "Event horizon",
+          "Black hole",
+          "Event Horizon Telescope",
+          "Big Bang",
+          "Expansion of the universe",
+          "General relativity",
+          "Supermassive black hole"
+        ],
+        "hybrid_rerank": [
+          "Black hole",
+          "Event horizon",
+          "Supermassive black hole"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9941332936286926
+    },
+    {
+      "id": "paraphrase_11",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which fourth planet from the Sun has the largest volcano in the Solar System?",
+      "expected_titles": [
+        "Mars"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Io (moon)",
+          "Jupiter",
+          "Neptune",
+          "Solar System",
+          "Titan (moon)",
+          "Titania (moon)",
+          "Eris (dwarf planet)",
+          "Venus",
+          "Mercury (planet)",
+          "Callisto (moon)",
+          "Ganymede (moon)",
+          "Mars",
+          "Magnetosphere",
+          "Uranus",
+          "4 Vesta",
+          "Saturn",
+          "Pluto",
+          "Natural satellite",
+          "Europa (moon)",
+          "Triton (moon)",
+          "Makemake",
+          "Dione (moon)",
+          "Moons of Jupiter",
+          "Earth"
+        ],
+        "bm25_only": [
+          "Uranus",
+          "Neptune",
+          "Makemake",
+          "BepiColombo",
+          "Mercury (planet)",
+          "Saturn",
+          "Eris (dwarf planet)",
+          "Moons of Neptune",
+          "Solar System",
+          "Earth",
+          "Mars",
+          "Jupiter",
+          "Pluto",
+          "Ariel (moon)",
+          "Cassini–Huygens",
+          "Io (moon)",
+          "Venus",
+          "Rhea (moon)",
+          "Charon (moon)",
+          "Sun",
+          "Moons of Saturn",
+          "Oberon (moon)",
+          "Triton (moon)",
+          "Moon",
+          "Moons of Jupiter",
+          "Ganymede (moon)",
+          "Great Red Spot",
+          "Magnetosphere",
+          "Hyperion (moon)",
+          "Nice model",
+          "10 Hygiea"
+        ],
+        "hybrid_rrf": [
+          "Neptune",
+          "Jupiter",
+          "Solar System",
+          "Mercury (planet)",
+          "Eris (dwarf planet)",
+          "Uranus",
+          "Saturn",
+          "Mars",
+          "Makemake",
+          "Venus",
+          "Pluto",
+          "Magnetosphere",
+          "Ganymede (moon)",
+          "Moons of Jupiter",
+          "Io (moon)",
+          "BepiColombo"
+        ],
+        "hybrid_rerank": [
+          "Mars",
+          "Neptune",
+          "Makemake",
+          "Solar System",
+          "Io (moon)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9989628791809082
+    },
+    {
+      "id": "paraphrase_12",
+      "group": "paraphrase",
+      "split": "dev",
+      "question": "Which continuously crewed orbital laboratory circles Earth at about 400 km altitude?",
+      "expected_titles": [
+        "International Space Station"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Cluster II (spacecraft)",
+          "International Space Station",
+          "Space debris",
+          "Mir",
+          "Transiting Exoplanet Survey Satellite",
+          "Mars Global Surveyor",
+          "Magnetospheric Multiscale Mission",
+          "James Webb Space Telescope",
+          "Chang'e 4",
+          "Skylab",
+          "Chang'e 6",
+          "Tianwen-1",
+          "Chang'e 3",
+          "Geosynchronous Satellite Launch Vehicle",
+          "Akatsuki (spacecraft)",
+          "Aditya-L1",
+          "Earth",
+          "INTEGRAL",
+          "Swarm (spacecraft)",
+          "Tiangong space station",
+          "Mars Express",
+          "Cassini–Huygens",
+          "Atacama Large Millimeter Array",
+          "Hubble Space Telescope",
+          "European Space Agency",
+          "New Horizons",
+          "Kepler space telescope",
+          "Compton Gamma Ray Observatory"
+        ],
+        "bm25_only": [
+          "Space debris",
+          "Atmosphere of Venus",
+          "Gaganyaan",
+          "Mars",
+          "Chandrayaan-1",
+          "Akatsuki (spacecraft)",
+          "Vostok 1",
+          "International Space Station",
+          "Tiangong space station",
+          "Mars Reconnaissance Orbiter",
+          "Mir",
+          "Compton Gamma Ray Observatory",
+          "Neptune",
+          "Venera 9",
+          "Salyut programme",
+          "Viking 1",
+          "New Horizons",
+          "10 Hygiea",
+          "Hinode (satellite)",
+          "Mars Global Surveyor",
+          "Envisat",
+          "Phobos (moon)",
+          "Gemini program",
+          "Meteoroid",
+          "Europa (moon)",
+          "Sputnik 1",
+          "Skylab",
+          "Vostok programme",
+          "OSIRIS-REx",
+          "Spektr-R",
+          "Callisto (moon)"
+        ],
+        "hybrid_rrf": [
+          "International Space Station",
+          "Space debris",
+          "Mir",
+          "Compton Gamma Ray Observatory",
+          "Cluster II (spacecraft)",
+          "Atmosphere of Venus",
+          "Gaganyaan",
+          "Mars",
+          "Chandrayaan-1",
+          "Akatsuki (spacecraft)",
+          "Transiting Exoplanet Survey Satellite",
+          "Vostok 1",
+          "Mars Global Surveyor",
+          "Magnetospheric Multiscale Mission"
+        ],
+        "hybrid_rerank": [
+          "Space debris",
+          "Gaganyaan",
+          "International Space Station",
+          "Akatsuki (spacecraft)",
+          "Mir"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.895439863204956
+    },
+    {
+      "id": "non_us_01",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What did Chandrayaan-1 discover at the Moon?",
+      "expected_titles": [
+        "Chandrayaan-1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Chandrayaan-1",
+          "Chandrayaan-2",
+          "Chandrayaan-3",
+          "Indian Space Research Organisation",
+          "SELENE",
+          "Chang'e 1",
+          "SMART-1",
+          "Luna 2",
+          "Japan Aerospace Exploration Agency",
+          "Chandra X-ray Observatory",
+          "Luna 3"
+        ],
+        "bm25_only": [
+          "Chandrayaan-1",
+          "Chandrayaan-3",
+          "Chandrayaan-2",
+          "Kepler space telescope",
+          "New Horizons",
+          "Indian Space Research Organisation",
+          "Psyche (spacecraft)",
+          "Luna 2",
+          "Ganymede (moon)",
+          "HD 209458 b",
+          "Asteroid",
+          "Gemini program",
+          "Chang'e 4",
+          "Voyager 2",
+          "Rings of Saturn",
+          "Van Allen Probes",
+          "InSight",
+          "Late Heavy Bombardment",
+          "Ariel (moon)"
+        ],
+        "hybrid_rrf": [
+          "Chandrayaan-1",
+          "Chandrayaan-2",
+          "Chandrayaan-3",
+          "Indian Space Research Organisation"
+        ],
+        "hybrid_rerank": [
+          "Chandrayaan-1",
+          "Indian Space Research Organisation",
+          "Chandrayaan-2",
+          "Chandrayaan-3"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9994264841079712
+    },
+    {
+      "id": "non_us_03",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What is the status of India's Gaganyaan crewed spaceflight program?",
+      "expected_titles": [
+        "Gaganyaan"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Gaganyaan",
+          "Chandrayaan-3",
+          "Chandrayaan-2",
+          "Indian Space Research Organisation",
+          "Chandrayaan-1",
+          "LVM3",
+          "Vikram Sarabhai Space Centre",
+          "Geosynchronous Satellite Launch Vehicle",
+          "European Space Agency",
+          "Shenzhou (spacecraft)",
+          "Satish Dhawan Space Centre",
+          "Vostok programme",
+          "Mars Orbiter Mission"
+        ],
+        "bm25_only": [
+          "Gaganyaan",
+          "LVM3",
+          "Apollo program",
+          "Satish Dhawan Space Centre",
+          "Shenzhou (spacecraft)",
+          "Indian Space Research Organisation",
+          "SELENE",
+          "Soyuz (spacecraft)",
+          "European Space Agency",
+          "Chandrayaan-3",
+          "Gemini program",
+          "Chang'e 3",
+          "Chang'e 1",
+          "International Space Station",
+          "Chang'e 2",
+          "Salyut programme",
+          "Vostok programme",
+          "Chang'e 4",
+          "Vikram Sarabhai Space Centre",
+          "Apollo 11",
+          "Roscosmos"
+        ],
+        "hybrid_rrf": [
+          "Gaganyaan",
+          "LVM3",
+          "Indian Space Research Organisation",
+          "Chandrayaan-3",
+          "Shenzhou (spacecraft)",
+          "European Space Agency",
+          "Apollo program",
+          "Satish Dhawan Space Centre"
+        ],
+        "hybrid_rerank": [
+          "Gaganyaan",
+          "Satish Dhawan Space Centre",
+          "LVM3",
+          "European Space Agency"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9992284774780273
+    },
+    {
+      "id": "non_us_04",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What did Japan's Hayabusa mission bring back from an asteroid?",
+      "expected_titles": [
+        "Hayabusa"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Japan Aerospace Exploration Agency",
+          "Hayabusa2",
+          "Hayabusa",
+          "Asteroid",
+          "Hitomi (satellite)",
+          "SLIM (spacecraft)",
+          "Akatsuki (spacecraft)",
+          "Rosetta (spacecraft)",
+          "SELENE"
+        ],
+        "bm25_only": [
+          "Japan Aerospace Exploration Agency",
+          "Hayabusa",
+          "OSIRIS-REx",
+          "Hayabusa2",
+          "Asteroid",
+          "Psyche (spacecraft)",
+          "Mariner 10",
+          "Philae (spacecraft)",
+          "Asteroid belt",
+          "Gemini program",
+          "Atacama Large Millimeter Array",
+          "SLIM (spacecraft)",
+          "Chang'e 2",
+          "Chang'e 6",
+          "Meteoroid",
+          "IKAROS",
+          "Kibō (ISS module)",
+          "4 Vesta",
+          "Grand Tack hypothesis",
+          "Hinode (satellite)"
+        ],
+        "hybrid_rrf": [
+          "Japan Aerospace Exploration Agency",
+          "Hayabusa",
+          "Hayabusa2",
+          "Asteroid"
+        ],
+        "hybrid_rerank": [
+          "Japan Aerospace Exploration Agency",
+          "Hayabusa",
+          "Hayabusa2"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9991463422775269
+    },
+    {
+      "id": "non_us_06",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What did Japan's SELENE probe map at the Moon?",
+      "expected_titles": [
+        "SELENE"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "SELENE",
+          "Japan Aerospace Exploration Agency",
+          "SLIM (spacecraft)",
+          "Geology of the Moon",
+          "Chang'e 1",
+          "Chang'e 2",
+          "Chang'e 6",
+          "Hitomi (satellite)",
+          "Chang'e 3",
+          "Chang'e 5",
+          "Luna 3",
+          "Moon",
+          "Hinode (satellite)",
+          "Akatsuki (spacecraft)",
+          "Luna 9",
+          "Chang'e 4",
+          "Chandrayaan-1",
+          "Chandrayaan-3"
+        ],
+        "bm25_only": [
+          "SELENE",
+          "New Horizons",
+          "Chandrayaan-1",
+          "Chang'e 1",
+          "Japan Aerospace Exploration Agency",
+          "SLIM (spacecraft)",
+          "Luna 2",
+          "Chang'e 2",
+          "Akatsuki (spacecraft)",
+          "Hinode (satellite)",
+          "Lunar mare",
+          "Hayabusa",
+          "Hayabusa2",
+          "Luna 3",
+          "Planck (spacecraft)",
+          "Dione (moon)",
+          "Reionization",
+          "Galileo (spacecraft)",
+          "Magellan (spacecraft)",
+          "IKAROS",
+          "Supernova",
+          "Psyche (spacecraft)"
+        ],
+        "hybrid_rrf": [
+          "SELENE",
+          "Japan Aerospace Exploration Agency",
+          "SLIM (spacecraft)",
+          "Chang'e 1",
+          "Hinode (satellite)",
+          "Chang'e 2",
+          "New Horizons",
+          "Chandrayaan-1"
+        ],
+        "hybrid_rerank": [
+          "SELENE",
+          "Japan Aerospace Exploration Agency",
+          "SLIM (spacecraft)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9950976967811584
+    },
+    {
+      "id": "non_us_07",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What did China's Chang'e 4 mission achieve on the far side of the Moon?",
+      "expected_titles": [
+        "Chang'e 4"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Chang'e 4",
+          "Chang'e 6",
+          "Chang'e 1",
+          "Chang'e 5",
+          "Chang'e 3",
+          "Chang'e 2",
+          "Luna 3"
+        ],
+        "bm25_only": [
+          "Chang'e 5",
+          "Chang'e 3",
+          "Chang'e 6",
+          "Chang'e 4",
+          "China National Space Administration",
+          "Chang'e 1",
+          "Chang'e 2",
+          "Deimos (moon)",
+          "Luna 3",
+          "SELENE",
+          "SLIM (spacecraft)",
+          "Giant-impact hypothesis",
+          "Long March 5",
+          "Moon",
+          "Lunar mare"
+        ],
+        "hybrid_rrf": [
+          "Chang'e 6",
+          "Chang'e 5",
+          "Chang'e 4",
+          "Chang'e 3",
+          "Chang'e 1",
+          "Chang'e 2"
+        ],
+        "hybrid_rerank": [
+          "Chang'e 4",
+          "Chang'e 5",
+          "Chang'e 6"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9999488592147827
+    },
+    {
+      "id": "non_us_09",
+      "group": "non_us",
+      "split": "dev",
+      "question": "Who was the first human to orbit Earth, and on which Soviet mission?",
+      "expected_titles": [
+        "Vostok 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Vostok 1",
+          "Vostok programme",
+          "Gaganyaan",
+          "Sputnik 1",
+          "Soyuz (spacecraft)",
+          "Roscosmos",
+          "Apollo 11",
+          "European Space Agency",
+          "Salyut programme",
+          "Apollo program",
+          "Mir",
+          "Buran (spacecraft)",
+          "Voskhod programme",
+          "International Space Station",
+          "Shenzhou (spacecraft)",
+          "Aryabhata (satellite)",
+          "Venera 9",
+          "Moon"
+        ],
+        "bm25_only": [
+          "Mir",
+          "Apollo program",
+          "Apollo 11",
+          "Gaganyaan",
+          "Vostok 1",
+          "Chandrayaan-3",
+          "Vostok programme",
+          "Voskhod programme",
+          "Gemini program",
+          "Luna 2",
+          "Luna 9",
+          "Mars Orbiter Mission",
+          "Soyuz (spacecraft)",
+          "Venera 9",
+          "Deimos (moon)",
+          "Indian Space Research Organisation",
+          "European Space Agency",
+          "MAVEN",
+          "Chang'e 5",
+          "Cassini–Huygens",
+          "Chang'e 3",
+          "Salyut programme",
+          "Shenzhou (spacecraft)",
+          "Giotto (spacecraft)",
+          "Sputnik 1",
+          "67P/Churyumov–Gerasimenko",
+          "Mars Pathfinder"
+        ],
+        "hybrid_rrf": [
+          "Vostok 1",
+          "Vostok programme",
+          "Gaganyaan",
+          "Apollo 11",
+          "Mir",
+          "Soyuz (spacecraft)",
+          "Voskhod programme",
+          "European Space Agency",
+          "Sputnik 1",
+          "Apollo program",
+          "Venera 9",
+          "Salyut programme",
+          "Shenzhou (spacecraft)"
+        ],
+        "hybrid_rerank": [
+          "Vostok 1",
+          "Vostok programme",
+          "Apollo 11",
+          "Apollo program"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9888136982917786
+    },
+    {
+      "id": "non_us_10",
+      "group": "non_us",
+      "split": "dev",
+      "question": "What did the Soviet Venera 7 lander achieve on Venus?",
+      "expected_titles": [
+        "Venera 7"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Venera 7",
+          "Venera 9",
+          "Venus Express",
+          "Venus",
+          "Magnetar",
+          "Magellan (spacecraft)",
+          "Atmosphere of Venus",
+          "Sputnik 1",
+          "Parker Solar Probe",
+          "Soyuz (spacecraft)",
+          "Vostok 1",
+          "Mars 3",
+          "Akatsuki (spacecraft)",
+          "Mariner 10",
+          "Vostok programme",
+          "Roscosmos"
+        ],
+        "bm25_only": [
+          "Venera 9",
+          "Venera 7",
+          "Venus",
+          "Magnetar",
+          "Roscosmos",
+          "Chandrayaan-3",
+          "Luna 9",
+          "Chang'e 3",
+          "Atmosphere of Venus",
+          "Akatsuki (spacecraft)",
+          "Mars 3",
+          "Venus Express",
+          "Mars Express",
+          "Gaganyaan",
+          "Chang'e 5",
+          "Philae (spacecraft)",
+          "InSight",
+          "Vostok 1",
+          "Voskhod programme",
+          "SLIM (spacecraft)",
+          "Mars Pathfinder",
+          "Chang'e 4",
+          "Psyche (spacecraft)",
+          "Apollo program"
+        ],
+        "hybrid_rrf": [
+          "Venera 7",
+          "Venera 9",
+          "Venus",
+          "Magnetar",
+          "Atmosphere of Venus",
+          "Roscosmos",
+          "Venus Express",
+          "Mars 3"
+        ],
+        "hybrid_rerank": [
+          "Venera 7",
+          "Venus",
+          "Magnetar",
+          "Roscosmos"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9982524514198303
+    },
+    {
+      "id": "compound_01",
+      "group": "compound",
+      "split": "dev",
+      "question": "How did Sputnik 1 and Vostok 1 mark different early Soviet space milestones?",
+      "expected_titles": [
+        "Sputnik 1",
+        "Vostok 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Vostok 1",
+          "Vostok programme",
+          "Sputnik 1",
+          "Voskhod programme",
+          "Spektr-R",
+          "Salyut programme",
+          "Apollo 11",
+          "Soyuz (spacecraft)",
+          "International Space Station"
+        ],
+        "bm25_only": [
+          "Vostok 1",
+          "Vostok programme",
+          "Apollo 11",
+          "Gaganyaan",
+          "Sputnik 1",
+          "LVM3",
+          "Psyche (spacecraft)",
+          "Voskhod programme",
+          "Astrobiology",
+          "Roscosmos",
+          "Luna 2",
+          "New Horizons",
+          "Apollo program",
+          "Skylab",
+          "Geosynchronous Satellite Launch Vehicle",
+          "Salyut programme"
+        ],
+        "hybrid_rrf": [
+          "Vostok 1",
+          "Vostok programme",
+          "Sputnik 1",
+          "Voskhod programme",
+          "Apollo 11"
+        ],
+        "hybrid_rerank": [
+          "Vostok 1",
+          "Sputnik 1",
+          "Vostok programme",
+          "Apollo 11"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9877634644508362
+    },
+    {
+      "id": "compound_02",
+      "group": "compound",
+      "split": "dev",
+      "question": "What different goals did NASA's Viking 1 and ESA's ExoMars pursue at Mars?",
+      "expected_titles": [
+        "Viking 1",
+        "ExoMars"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "ExoMars",
+          "Viking 1",
+          "European Space Agency",
+          "Viking 2",
+          "Mars Pathfinder",
+          "Tianwen-1",
+          "Mars Orbiter Mission",
+          "Mars Express",
+          "Perseverance (rover)",
+          "Curiosity (rover)",
+          "MAVEN",
+          "Mars Global Surveyor",
+          "Opportunity (rover)"
+        ],
+        "bm25_only": [
+          "ExoMars",
+          "InSight",
+          "European Space Agency",
+          "Psyche (spacecraft)",
+          "Roscosmos",
+          "Spirit (rover)",
+          "Viking 1",
+          "Mars Pathfinder",
+          "Cassini–Huygens",
+          "Viking 2",
+          "Curiosity (rover)",
+          "Mars Express",
+          "Mars Reconnaissance Orbiter",
+          "MAVEN"
+        ],
+        "hybrid_rrf": [
+          "ExoMars",
+          "European Space Agency",
+          "Viking 1",
+          "Mars Pathfinder",
+          "Viking 2"
+        ],
+        "hybrid_rerank": [
+          "ExoMars",
+          "Viking 1",
+          "European Space Agency"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9950437545776367
+    },
+    {
+      "id": "compound_04",
+      "group": "compound",
+      "split": "dev",
+      "question": "What did Chandrayaan-3 and Chang'e 4 each achieve at the Moon?",
+      "expected_titles": [
+        "Chandrayaan-3",
+        "Chang'e 4"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Chang'e 3",
+          "Chang'e 4",
+          "Chandrayaan-3",
+          "Chang'e 6",
+          "Chang'e 1",
+          "Chang'e 2",
+          "Chang'e 5",
+          "Chandrayaan-1",
+          "Chandrayaan-2",
+          "Luna 3"
+        ],
+        "bm25_only": [
+          "Chandrayaan-3",
+          "Chang'e 4",
+          "Chang'e 3",
+          "Chang'e 1",
+          "Chang'e 2",
+          "Chang'e 6",
+          "Chang'e 5",
+          "Chandrayaan-1",
+          "Chandrayaan-2",
+          "SELENE",
+          "Ganymede (moon)",
+          "Space Shuttle"
+        ],
+        "hybrid_rrf": [
+          "Chang'e 3",
+          "Chandrayaan-3",
+          "Chang'e 4",
+          "Chang'e 1",
+          "Chang'e 2",
+          "Chang'e 5",
+          "Chang'e 6",
+          "Chandrayaan-2",
+          "Chandrayaan-1"
+        ],
+        "hybrid_rerank": [
+          "Chandrayaan-3",
+          "Chang'e 4",
+          "Chang'e 3"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9996693134307861
+    },
+    {
+      "id": "compound_05",
+      "group": "compound",
+      "split": "dev",
+      "question": "Compare the Hubble Space Telescope and James Webb Space Telescope in wavelength coverage.",
+      "expected_titles": [
+        "Hubble Space Telescope",
+        "James Webb Space Telescope"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "James Webb Space Telescope",
+          "Hubble Space Telescope",
+          "Pillars of Creation",
+          "Galaxy",
+          "Cosmic web",
+          "Herschel Space Observatory",
+          "Event Horizon Telescope",
+          "Euclid (spacecraft)",
+          "Spitzer Space Telescope",
+          "Five-hundred-meter Aperture Spherical Telescope",
+          "Hubble's law",
+          "Expansion of the universe",
+          "Square Kilometre Array",
+          "Hubble tension"
+        ],
+        "bm25_only": [
+          "James Webb Space Telescope",
+          "Pillars of Creation",
+          "Hubble Space Telescope",
+          "Euclid (spacecraft)",
+          "Moons of Uranus",
+          "Atacama Large Millimeter Array",
+          "Orion Nebula",
+          "Aditya-L1",
+          "Trans-Neptunian object",
+          "ExoMars",
+          "Galaxy cluster",
+          "CHEOPS",
+          "Herschel Space Observatory",
+          "Comet Shoemaker–Levy 9",
+          "Kepler-452b",
+          "Planetary habitability",
+          "Spitzer Space Telescope",
+          "Wide-field Infrared Survey Explorer",
+          "Reionization",
+          "Transiting Exoplanet Survey Satellite"
+        ],
+        "hybrid_rrf": [
+          "James Webb Space Telescope",
+          "Hubble Space Telescope",
+          "Pillars of Creation",
+          "Euclid (spacecraft)",
+          "Herschel Space Observatory"
+        ],
+        "hybrid_rerank": [
+          "James Webb Space Telescope",
+          "Hubble Space Telescope",
+          "Pillars of Creation"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.999376118183136
+    },
+    {
+      "id": "off_topic_02",
+      "group": "refusal_offtopic",
+      "split": "dev",
+      "question": "What is a good recipe for baking sourdough bread?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Reionization",
+          "Recombination (cosmology)",
+          "Makemake",
+          "Galaxy formation and evolution",
+          "Extraterrestrial life",
+          "Meteorite",
+          "Scattered disc",
+          "Orion Nebula",
+          "Gravitational wave",
+          "Chang'e 4",
+          "Dark matter",
+          "Atmosphere of Mars",
+          "Stellar nucleosynthesis",
+          "Europa (moon)",
+          "Ceres (dwarf planet)",
+          "Meteor shower",
+          "Haumea",
+          "Ionosphere",
+          "Hayabusa",
+          "Structure formation",
+          "Lambda-CDM model",
+          "Pillars of Creation",
+          "Multiverse",
+          "Comet Hale–Bopp",
+          "Phoenix (spacecraft)",
+          "Earth",
+          "Chang'e 5",
+          "Charon (moon)",
+          "Accretion disk"
+        ],
+        "bm25_only": [
+          "Vostok 1",
+          "Multiverse",
+          "Planetary habitability",
+          "Anthropic principle",
+          "Accelerating expansion of the universe",
+          "Triangulum Galaxy",
+          "Satish Dhawan Space Centre",
+          "Ariel (moon)",
+          "Hertzsprung–Russell diagram",
+          "Variable star",
+          "Neutron star",
+          "Mimas (moon)",
+          "Charon (moon)",
+          "Age of the universe",
+          "Hyperion (moon)",
+          "Big Bang",
+          "Ganymede (moon)",
+          "Reionization",
+          "XMM-Newton",
+          "Great Red Spot",
+          "Kuiper belt",
+          "New Horizons",
+          "Euclid (spacecraft)",
+          "Fermi paradox",
+          "Psyche (spacecraft)",
+          "Astrobiology",
+          "Galaxy",
+          "White dwarf",
+          "CHEOPS",
+          "Gemini program",
+          "Recombination (cosmology)",
+          "Event horizon",
+          "Halley's Comet"
+        ],
+        "hybrid_rrf": [
+          "Reionization",
+          "Vostok 1",
+          "Recombination (cosmology)",
+          "Multiverse",
+          "Makemake",
+          "Planetary habitability",
+          "Galaxy formation and evolution",
+          "Anthropic principle",
+          "Extraterrestrial life",
+          "Accelerating expansion of the universe",
+          "Triangulum Galaxy",
+          "Satish Dhawan Space Centre",
+          "Meteorite",
+          "Ariel (moon)",
+          "Hertzsprung–Russell diagram"
+        ],
+        "hybrid_rerank": [
+          "Makemake",
+          "Reionization",
+          "Planetary habitability",
+          "Recombination (cosmology)",
+          "Ariel (moon)"
+        ]
+      },
+      "is_relevant": false,
+      "top_score": 0.00014611327787861228
+    },
+    {
+      "id": "off_topic_03",
+      "group": "refusal_offtopic",
+      "split": "dev",
+      "question": "Who won the football World Cup in 2022?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "International Space Station",
+          "Indian Space Research Organisation",
+          "ADM-Aeolus",
+          "European Space Agency",
+          "Roscosmos",
+          "ExoMars",
+          "SLIM (spacecraft)",
+          "Square Kilometre Array",
+          "Perseverance (rover)",
+          "Hayabusa2",
+          "Chang'e 6",
+          "Very Large Array",
+          "Earth",
+          "Meteosat",
+          "Cluster II (spacecraft)",
+          "Laser Interferometer Gravitational-Wave Observatory",
+          "Geosynchronous Satellite Launch Vehicle",
+          "Supermassive black hole",
+          "Chang'e 4",
+          "OSIRIS-REx",
+          "Tiangong space station",
+          "Chang'e 2",
+          "Euclid (spacecraft)",
+          "Polar Satellite Launch Vehicle",
+          "Japan Aerospace Exploration Agency"
+        ],
+        "bm25_only": [
+          "Parker Solar Probe",
+          "Curiosity (rover)",
+          "Chang'e 4",
+          "Pillars of Creation",
+          "Apollo 11",
+          "Polar Satellite Launch Vehicle",
+          "Tianwen-1",
+          "Phobos (moon)",
+          "10 Hygiea",
+          "Geosynchronous Satellite Launch Vehicle",
+          "ExoMars",
+          "Arecibo Observatory",
+          "Meteorite",
+          "Tiangong space station",
+          "Japan Aerospace Exploration Agency",
+          "Indian Space Research Organisation",
+          "OSIRIS-REx",
+          "James Webb Space Telescope",
+          "Europa Clipper",
+          "Mars Orbiter Mission",
+          "Io (moon)",
+          "Mimas (moon)",
+          "Very Large Array",
+          "MAVEN",
+          "Vikram Sarabhai",
+          "InSight",
+          "Psyche (spacecraft)",
+          "Chang'e 5",
+          "Event horizon",
+          "Vostok programme",
+          "Multiverse",
+          "Anthropic principle",
+          "Mir",
+          "International Space Station",
+          "Aurora"
+        ],
+        "hybrid_rrf": [
+          "ExoMars",
+          "Chang'e 4",
+          "Polar Satellite Launch Vehicle",
+          "International Space Station",
+          "Parker Solar Probe",
+          "Curiosity (rover)",
+          "Indian Space Research Organisation",
+          "ADM-Aeolus",
+          "Pillars of Creation",
+          "European Space Agency",
+          "Apollo 11",
+          "Roscosmos",
+          "Tianwen-1",
+          "Phobos (moon)",
+          "SLIM (spacecraft)",
+          "10 Hygiea",
+          "Square Kilometre Array",
+          "Geosynchronous Satellite Launch Vehicle"
+        ],
+        "hybrid_rerank": [
+          "Roscosmos",
+          "International Space Station",
+          "ExoMars",
+          "Polar Satellite Launch Vehicle",
+          "Square Kilometre Array"
+        ]
+      },
+      "is_relevant": false,
+      "top_score": 0.0001237631804542616
+    },
+    {
+      "id": "off_topic_05",
+      "group": "refusal_offtopic",
+      "split": "dev",
+      "question": "How can I improve my fantasy football team's defense?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Grand Tack hypothesis",
+          "Modified Newtonian dynamics",
+          "Giant-impact hypothesis",
+          "Mariner 10",
+          "Anthropic principle",
+          "Big Bang nucleosynthesis",
+          "Multiverse",
+          "Structure formation",
+          "H3 (rocket)",
+          "Gemini program",
+          "Extraterrestrial life",
+          "Black hole",
+          "James Webb Space Telescope",
+          "Rings of Saturn",
+          "Gaganyaan",
+          "Accretion disk",
+          "MESSENGER",
+          "Hubble Space Telescope",
+          "Late Heavy Bombardment",
+          "Dwarf galaxy",
+          "Lunar mare",
+          "Neptune",
+          "Exoplanet",
+          "Europa Clipper",
+          "Nice model",
+          "Galaxy formation and evolution"
+        ],
+        "bm25_only": [
+          "Vostok 1",
+          "Late Heavy Bombardment",
+          "Fermi Gamma-ray Space Telescope",
+          "International Space Station",
+          "Cluster II (spacecraft)",
+          "Viking 1",
+          "Hubble Space Telescope",
+          "Space debris",
+          "Van Allen Probes",
+          "Cosmic web",
+          "Chang'e 1",
+          "ADM-Aeolus",
+          "Binary star",
+          "ExoMars",
+          "Mimas (moon)",
+          "Tiangong space station",
+          "Arecibo Observatory",
+          "Giant-impact hypothesis",
+          "Accelerating expansion of the universe",
+          "Eris (dwarf planet)",
+          "Apollo program",
+          "Ultimate fate of the universe",
+          "White dwarf",
+          "BepiColombo",
+          "China National Space Administration",
+          "Sputnik 1",
+          "Roscosmos",
+          "Phoenix (spacecraft)",
+          "Euclid (spacecraft)",
+          "Apollo 11",
+          "Indian Space Research Organisation",
+          "Transiting Exoplanet Survey Satellite",
+          "Pioneer 10",
+          "Skylab",
+          "HD 209458 b",
+          "Makemake",
+          "Envisat",
+          "Asteroid"
+        ],
+        "hybrid_rrf": [
+          "Hubble Space Telescope",
+          "Grand Tack hypothesis",
+          "Vostok 1",
+          "Modified Newtonian dynamics",
+          "Late Heavy Bombardment",
+          "Giant-impact hypothesis",
+          "Fermi Gamma-ray Space Telescope",
+          "Mariner 10",
+          "International Space Station",
+          "Cluster II (spacecraft)",
+          "Viking 1",
+          "Anthropic principle",
+          "Space debris",
+          "Van Allen Probes",
+          "Big Bang nucleosynthesis",
+          "Cosmic web"
+        ],
+        "hybrid_rerank": [
+          "Grand Tack hypothesis",
+          "Giant-impact hypothesis",
+          "Vostok 1",
+          "International Space Station",
+          "Anthropic principle"
+        ]
+      },
+      "is_relevant": false,
+      "top_score": 3.74593109881971e-05
+    },
+    {
+      "id": "invented_01",
+      "group": "refusal_invented",
+      "split": "dev",
+      "question": "What did the Soviet Luna 47 mission discover on the far side of the Moon?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Luna 3",
+          "Luna 2",
+          "Apollo 11",
+          "Luna 9",
+          "Wide-field Infrared Survey Explorer",
+          "SELENE",
+          "Moon",
+          "Japan Aerospace Exploration Agency",
+          "Chandrayaan-1",
+          "Sputnik 1",
+          "SMART-1",
+          "Chang'e 6",
+          "SLIM (spacecraft)",
+          "Chang'e 1",
+          "Chang'e 5"
+        ],
+        "bm25_only": [
+          "Luna 3",
+          "Chang'e 5",
+          "Luna 2",
+          "Moon",
+          "Luna 9",
+          "Lunar mare",
+          "Chang'e 6",
+          "Chang'e 4",
+          "Deimos (moon)",
+          "Chang'e 3",
+          "SLIM (spacecraft)",
+          "Giant-impact hypothesis",
+          "Apollo 11",
+          "Roscosmos",
+          "Vostok 1",
+          "Gaganyaan"
+        ],
+        "hybrid_rrf": [
+          "Luna 3",
+          "Luna 2",
+          "Luna 9",
+          "Apollo 11",
+          "Chang'e 5",
+          "Moon",
+          "Chang'e 6"
+        ],
+        "hybrid_rerank": [
+          "Moon",
+          "Chang'e 5",
+          "Luna 3",
+          "Apollo 11"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9449687004089355
+    },
+    {
+      "id": "invented_03",
+      "group": "refusal_invented",
+      "split": "dev",
+      "question": "What were the findings of the NASA Kepler-99c deep-space observatory?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Kepler space telescope",
+          "Kepler-452b",
+          "Herschel Space Observatory",
+          "Astrobiology",
+          "Wide-field Infrared Survey Explorer",
+          "Exoplanet",
+          "TRAPPIST-1",
+          "Hipparcos",
+          "HD 209458 b",
+          "Methods of detecting exoplanets",
+          "International Space Station",
+          "InSight",
+          "Galaxy",
+          "Spitzer Space Telescope",
+          "Euclid (spacecraft)",
+          "Planetary habitability",
+          "Andromeda Galaxy",
+          "Fermi Gamma-ray Space Telescope"
+        ],
+        "bm25_only": [
+          "TRAPPIST-1",
+          "Kepler space telescope",
+          "InSight",
+          "Kepler-452b",
+          "International Space Station",
+          "Chandra X-ray Observatory",
+          "Type Ia supernova",
+          "Planetary habitability",
+          "Spitzer Space Telescope",
+          "MAVEN",
+          "European Space Agency",
+          "Gamma-ray burst",
+          "Arecibo Observatory",
+          "Lunar mare",
+          "IceCube Neutrino Observatory",
+          "Transiting Exoplanet Survey Satellite",
+          "Herschel Space Observatory",
+          "Opportunity (rover)",
+          "Hubble Space Telescope",
+          "Compton Gamma Ray Observatory",
+          "Dawn (spacecraft)",
+          "Psyche (spacecraft)",
+          "Van Allen Probes",
+          "51 Pegasi b"
+        ],
+        "hybrid_rrf": [
+          "Kepler space telescope",
+          "Kepler-452b",
+          "TRAPPIST-1",
+          "International Space Station",
+          "InSight",
+          "Herschel Space Observatory",
+          "Chandra X-ray Observatory",
+          "Type Ia supernova",
+          "Astrobiology",
+          "Wide-field Infrared Survey Explorer"
+        ],
+        "hybrid_rerank": [
+          "Chandra X-ray Observatory",
+          "Kepler space telescope",
+          "Wide-field Infrared Survey Explorer",
+          "TRAPPIST-1"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.7257553935050964
+    },
+    {
+      "id": "invented_04",
+      "group": "refusal_invented",
+      "split": "dev",
+      "question": "Describe the Zorgon Federation's first crewed mission to Titan.",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Pioneer 11",
+          "Cassini–Huygens",
+          "Vostok programme",
+          "Voyager 1",
+          "European Space Agency",
+          "Titan (moon)",
+          "Voyager 2",
+          "Vostok 1",
+          "Viking 1",
+          "Viking 2",
+          "Pioneer 10",
+          "New Horizons",
+          "Mariner 10",
+          "Dawn (spacecraft)",
+          "Space Shuttle",
+          "Soyuz (spacecraft)",
+          "Buran (spacecraft)",
+          "Apollo program",
+          "IKAROS",
+          "Phoenix (spacecraft)",
+          "SMART-1",
+          "Hayabusa",
+          "MESSENGER",
+          "Mars Orbiter Mission",
+          "Voyager program",
+          "Mars Pathfinder"
+        ],
+        "bm25_only": [
+          "Roscosmos",
+          "Shenzhou (spacecraft)",
+          "Chang'e 4",
+          "Voyager 1",
+          "Gemini program",
+          "Mir",
+          "Apollo program",
+          "Soyuz (spacecraft)",
+          "Titan (moon)",
+          "Salyut programme",
+          "European Space Agency",
+          "Tiangong space station",
+          "Gaganyaan",
+          "Voyager 2",
+          "Voyager program",
+          "Chang'e 6",
+          "Skylab",
+          "Tianwen-1",
+          "Vostok programme",
+          "Rings of Saturn",
+          "Cassini–Huygens",
+          "LVM3",
+          "Iapetus (moon)"
+        ],
+        "hybrid_rrf": [
+          "Voyager 1",
+          "Vostok programme",
+          "Voyager 2",
+          "Soyuz (spacecraft)",
+          "Titan (moon)",
+          "Cassini–Huygens",
+          "European Space Agency",
+          "Voyager program",
+          "Apollo program",
+          "Pioneer 11",
+          "Roscosmos",
+          "Shenzhou (spacecraft)",
+          "Chang'e 4",
+          "Gemini program",
+          "Mir"
+        ],
+        "hybrid_rerank": [
+          "Titan (moon)",
+          "Gemini program",
+          "Shenzhou (spacecraft)",
+          "Voyager 2",
+          "Cassini–Huygens"
+        ]
+      },
+      "is_relevant": false,
+      "top_score": 0.05904610827565193
+    },
+    {
+      "id": "invented_06",
+      "group": "refusal_invented",
+      "split": "dev",
+      "question": "How did the ISRO Vikram-2 orbiter map the Martian subsurface?",
+      "expected_titles": [],
+      "expect": "refuse",
+      "filters": {},
+      "year_min": null,
+      "year_max": null,
+      "titles": {
+        "dense_only": [
+          "Chandrayaan-2",
+          "Mars Orbiter Mission",
+          "Mars Global Surveyor",
+          "Chandrayaan-3",
+          "ExoMars",
+          "Chandrayaan-1",
+          "Vikram Sarabhai Space Centre",
+          "Sojourner (rover)",
+          "Mars Express",
+          "Mars Reconnaissance Orbiter",
+          "Phoenix (spacecraft)",
+          "Vikram Sarabhai",
+          "MESSENGER",
+          "Venus",
+          "Indian Space Research Organisation",
+          "SLIM (spacecraft)",
+          "Mars",
+          "Mars Pathfinder"
+        ],
+        "bm25_only": [
+          "Chandrayaan-2",
+          "Vikram Sarabhai Space Centre",
+          "Vikram Sarabhai",
+          "Chandrayaan-3",
+          "New Horizons",
+          "ExoMars",
+          "Chandrayaan-1",
+          "Mars Orbiter Mission",
+          "Mars Express",
+          "Indian Space Research Organisation",
+          "Mars Global Surveyor",
+          "Gaganyaan",
+          "Mars 3",
+          "Tianwen-1",
+          "SELENE",
+          "Japan Aerospace Exploration Agency",
+          "Ariel (moon)"
+        ],
+        "hybrid_rrf": [
+          "Chandrayaan-2",
+          "Chandrayaan-3",
+          "Mars Orbiter Mission",
+          "Vikram Sarabhai",
+          "Mars Express",
+          "ExoMars",
+          "Vikram Sarabhai Space Centre",
+          "Chandrayaan-1",
+          "Indian Space Research Organisation"
+        ],
+        "hybrid_rerank": [
+          "Chandrayaan-2",
+          "Mars Orbiter Mission",
+          "Chandrayaan-3",
+          "Mars Express"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.8309200406074524
+    },
+    {
+      "id": "filtered_01",
+      "group": "filtered",
+      "split": "dev",
+      "question": "Which mission first landed humans on the Moon?",
+      "expected_titles": [
+        "Apollo 11"
+      ],
+      "expect": "answer",
+      "filters": {
+        "category": "missions"
+      },
+      "year_min": 1965,
+      "year_max": 1975,
+      "titles": {
+        "dense_only": [
+          "Apollo 11",
+          "Luna 9",
+          "European Space Agency",
+          "Indian Space Research Organisation",
+          "Soyuz (spacecraft)"
+        ],
+        "bm25_only": [
+          "Apollo 11",
+          "Indian Space Research Organisation",
+          "Viking 1",
+          "Soyuz (spacecraft)",
+          "Venera 7"
+        ],
+        "hybrid_rrf": [
+          "Apollo 11",
+          "Indian Space Research Organisation",
+          "Soyuz (spacecraft)",
+          "Luna 9",
+          "Viking 1",
+          "European Space Agency",
+          "Venera 7"
+        ],
+        "hybrid_rerank": [
+          "Apollo 11",
+          "Indian Space Research Organisation",
+          "Luna 9"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9998162388801575
+    },
+    {
+      "id": "filtered_02",
+      "group": "filtered",
+      "split": "dev",
+      "question": "What was the first artificial satellite?",
+      "expected_titles": [
+        "Sputnik 1"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": 1955,
+      "year_max": 1960,
+      "titles": {
+        "dense_only": [
+          "Sputnik 1",
+          "Natural satellite",
+          "Space debris",
+          "Luna 2",
+          "Luna 3"
+        ],
+        "bm25_only": [
+          "Natural satellite",
+          "Sputnik 1",
+          "Space debris",
+          "Milky Way"
+        ],
+        "hybrid_rrf": [
+          "Natural satellite",
+          "Sputnik 1",
+          "Space debris",
+          "Milky Way",
+          "Luna 2",
+          "Luna 3"
+        ],
+        "hybrid_rerank": [
+          "Sputnik 1",
+          "Space debris",
+          "Natural satellite",
+          "Luna 2"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9990390539169312
+    },
+    {
+      "id": "filtered_04",
+      "group": "filtered",
+      "split": "dev",
+      "question": "What rover is exploring Jezero Crater?",
+      "expected_titles": [
+        "Perseverance (rover)"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": 2018,
+      "year_max": 2025,
+      "titles": {
+        "dense_only": [
+          "Perseverance (rover)",
+          "SLIM (spacecraft)"
+        ],
+        "bm25_only": [
+          "Perseverance (rover)",
+          "Chang'e 4",
+          "Chandrayaan-3",
+          "Mercury (planet)",
+          "Meteoroid",
+          "Geology of the Moon",
+          "SLIM (spacecraft)"
+        ],
+        "hybrid_rrf": [
+          "Perseverance (rover)",
+          "SLIM (spacecraft)",
+          "Chang'e 4",
+          "Chandrayaan-3",
+          "Mercury (planet)",
+          "Meteoroid",
+          "Geology of the Moon"
+        ],
+        "hybrid_rerank": [
+          "Perseverance (rover)",
+          "Chang'e 4",
+          "SLIM (spacecraft)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9871839880943298
+    },
+    {
+      "id": "filtered_05",
+      "group": "filtered",
+      "split": "dev",
+      "question": "Which mission dropped a lander onto Titan?",
+      "expected_titles": [
+        "Cassini–Huygens"
+      ],
+      "expect": "answer",
+      "filters": {},
+      "year_min": 1995,
+      "year_max": 2005,
+      "titles": {
+        "dense_only": [
+          "Cassini–Huygens",
+          "MESSENGER",
+          "Philae (spacecraft)",
+          "Japan Aerospace Exploration Agency",
+          "Mars Pathfinder",
+          "Hayabusa",
+          "SMART-1"
+        ],
+        "bm25_only": [
+          "Mars Pathfinder",
+          "Cassini–Huygens",
+          "Mars Global Surveyor",
+          "Philae (spacecraft)",
+          "Spirit (rover)",
+          "Opportunity (rover)",
+          "Mars Express"
+        ],
+        "hybrid_rrf": [
+          "Cassini–Huygens",
+          "Mars Pathfinder",
+          "MESSENGER",
+          "Mars Global Surveyor",
+          "Philae (spacecraft)",
+          "Spirit (rover)",
+          "Japan Aerospace Exploration Agency",
+          "Opportunity (rover)",
+          "Mars Express",
+          "Hayabusa",
+          "SMART-1"
+        ],
+        "hybrid_rerank": [
+          "Cassini–Huygens",
+          "Opportunity (rover)",
+          "Philae (spacecraft)",
+          "Spirit (rover)"
+        ]
+      },
+      "is_relevant": true,
+      "top_score": 0.9324159622192383
+    }
+  ]
+}
