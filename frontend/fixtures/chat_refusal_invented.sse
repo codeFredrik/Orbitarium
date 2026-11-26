@@ -1,0 +1,54 @@
+event: status
+data: {"text": "Sweeping the sky for verified observations..."}
+
+event: token
+data: {"text": "The "}
+
+event: token
+data: {"text": "observatory "}
+
+event: token
+data: {"text": "holds "}
+
+event: token
+data: {"text": "no "}
+
+event: token
+data: {"text": "verified "}
+
+event: token
+data: {"text": "record "}
+
+event: token
+data: {"text": "of "}
+
+event: token
+data: {"text": "that. "}
+
+event: token
+data: {"text": "My "}
+
+event: token
+data: {"text": "sources "}
+
+event: token
+data: {"text": "do "}
+
+event: token
+data: {"text": "not "}
+
+event: token
+data: {"text": "cover "}
+
+event: token
+data: {"text": "this "}
+
+event: token
+data: {"text": "specific "}
+
+event: token
+data: {"text": "matter. "}
+
+event: done
+data: {"sources": [], "model": "relevance-gate", "status": "ungrounded_rejected"}
+

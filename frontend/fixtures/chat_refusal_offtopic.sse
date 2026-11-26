@@ -1,0 +1,96 @@
+event: status
+data: {"text": "Consulting the observatory's star catalogues..."}
+
+event: token
+data: {"text": "That "}
+
+event: token
+data: {"text": "lies "}
+
+event: token
+data: {"text": "beyond "}
+
+event: token
+data: {"text": "my "}
+
+event: token
+data: {"text": "observatory. "}
+
+event: token
+data: {"text": "I "}
+
+event: token
+data: {"text": "am "}
+
+event: token
+data: {"text": "Orbitarium, "}
+
+event: token
+data: {"text": "librarian "}
+
+event: token
+data: {"text": "of "}
+
+event: token
+data: {"text": "the "}
+
+event: token
+data: {"text": "cosmos "}
+
+event: token
+data: {"text": "from "}
+
+event: token
+data: {"text": "the "}
+
+event: token
+data: {"text": "solar "}
+
+event: token
+data: {"text": "system "}
+
+event: token
+data: {"text": "to "}
+
+event: token
+data: {"text": "the "}
+
+event: token
+data: {"text": "deepest "}
+
+event: token
+data: {"text": "reaches "}
+
+event: token
+data: {"text": "of "}
+
+event: token
+data: {"text": "space. "}
+
+event: token
+data: {"text": "Pray "}
+
+event: token
+data: {"text": "inquire "}
+
+event: token
+data: {"text": "upon "}
+
+event: token
+data: {"text": "planets, "}
+
+event: token
+data: {"text": "stars, "}
+
+event: token
+data: {"text": "missions, "}
+
+event: token
+data: {"text": "or "}
+
+event: token
+data: {"text": "cosmology. "}
+
+event: done
+data: {"sources": [], "model": "guardrail", "status": "refused_off_topic"}
+

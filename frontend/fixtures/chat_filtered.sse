@@ -1,0 +1,30 @@
+event: sources
+data: [{"id": 1, "chunk_id": 2166, "title": "Sputnik 1", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "category": "missions", "agency": "soviet_russian", "year": 1957, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.731}, {"id": 2, "chunk_id": 2168, "title": "Sputnik 1", "section": "Etymology", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "category": "missions", "agency": "soviet_russian", "year": 1957, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.729}, {"id": 3, "chunk_id": 2227, "title": "Luna 2", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Luna_2", "category": "missions", "agency": "soviet_russian", "year": 1959, "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Luna_1_-_2_Spacecraft.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled", "score": 0.5}, {"id": 4, "chunk_id": 2230, "title": "Luna 2", "section": "Launch and trajectory", "url": "https://en.wikipedia.org/wiki/Luna_2", "category": "missions", "agency": "soviet_russian", "year": 1959, "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Luna_1_-_2_Spacecraft.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled", "score": 0.5}]
+
+event: status
+data: {"text": "Consulting the observatory archives with Gemini..."}
+
+event: token
+data: {"text": "Sputnik"}
+
+event: token
+data: {"text": " 1 was the first artificial Earth satellite [1]. It was launched into an elliptical low"}
+
+event: token
+data: {"text": " Earth orbit by the Soviet Union on 4 October 1957 as part of the Soviet space program [1]. Physically"}
+
+event: token
+data: {"text": ", it was a polished metal sphere 58 cm (23 in) in diameter equipped with four external radio antennas to broadcast radio pulses"}
+
+event: token
+data: {"text": " [1]. \n\nThe Russian word *sputnik* means \"satellite\" in an astronomical context, and was coined in the 18"}
+
+event: token
+data: {"text": "th century by combining the prefix *s-* (\"fellow\") and *putnik* (\"traveler\") to mean \"fellow-traveler\""}
+
+event: token
+data: {"text": " [1][2]."}
+
+event: done
+data: {"sources": [{"citation_id": 1, "title": "Sputnik 1", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "era": "", "region": "", "approx_years": "", "score": 0.731}, {"citation_id": 2, "title": "Sputnik 1", "section": "Etymology", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "era": "", "region": "", "approx_years": "", "score": 0.729}, {"citation_id": 3, "title": "Luna 2", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Luna_2", "era": "", "region": "", "approx_years": "", "score": 0.5}, {"citation_id": 4, "title": "Luna 2", "section": "Launch and trajectory", "url": "https://en.wikipedia.org/wiki/Luna_2", "era": "", "region": "", "approx_years": "", "score": 0.5}], "model": "gemini-3.5-flash-lite", "status": "success"}
+

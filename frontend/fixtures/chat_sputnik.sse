@@ -1,0 +1,36 @@
+event: sources
+data: [{"id": 1, "chunk_id": 2166, "title": "Sputnik 1", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "category": "missions", "agency": "soviet_russian", "year": 1957, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.731}, {"id": 2, "chunk_id": 2379, "title": "Apollo 11", "section": "Background", "url": "https://en.wikipedia.org/wiki/Apollo_11", "category": "missions", "agency": "nasa", "year": 1969, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.729}, {"id": 3, "chunk_id": 2168, "title": "Sputnik 1", "section": "Etymology", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "category": "missions", "agency": "soviet_russian", "year": 1957, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.729}, {"id": 4, "chunk_id": 2179, "title": "Vostok 1", "section": "Background", "url": "https://en.wikipedia.org/wiki/Vostok_1", "category": "missions", "agency": "soviet_russian", "year": 1961, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg/960px-%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.728}, {"id": 5, "chunk_id": 2191, "title": "Vostok programme", "section": "Background", "url": "https://en.wikipedia.org/wiki/Vostok_programme", "category": "missions", "agency": "soviet_russian", "year": 1961, "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Vostok_spacecraft.jpg/960px-Vostok_spacecraft.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail", "score": 0.724}]
+
+event: status
+data: {"text": "Consulting the observatory archives with Gemini..."}
+
+event: token
+data: {"text": "Sputnik"}
+
+event: token
+data: {"text": " 1 was the first artificial Earth satellite [1][2][5]. Launched"}
+
+event: token
+data: {"text": " into an elliptical low Earth orbit by the Soviet Union on October 4, 1957, as part of the Soviet space program,"}
+
+event: token
+data: {"text": " it was a polished metal sphere measuring 58 cm (23 in) in diameter, equipped with four external radio antennas"}
+
+event: token
+data: {"text": " to broadcast radio pulses [1]. Its name translates from Russian as 'Satellite-1' or 'fellow-traveler'"}
+
+event: token
+data: {"text": " [1][3]. \n\nThe satellite transmitted radio signals that were easily detectable by amateur radio operators and monitored worldwide until"}
+
+event: token
+data: {"text": " its three silver-zinc batteries became depleted [1]. Tracking and studying Sputnik 1 allowed scientists to deduce the density of"}
+
+event: token
+data: {"text": " the upper atmosphere from its orbital drag, while the propagation of its radio signals provided data about the ionosphere [1]. Aer"}
+
+event: token
+data: {"text": "odynamic drag ultimately caused the satellite to fall back into the atmosphere on January 4, 1958 [1]."}
+
+event: done
+data: {"sources": [{"citation_id": 1, "title": "Sputnik 1", "section": "Overview", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "era": "", "region": "", "approx_years": "", "score": 0.731}, {"citation_id": 2, "title": "Apollo 11", "section": "Background", "url": "https://en.wikipedia.org/wiki/Apollo_11", "era": "", "region": "", "approx_years": "", "score": 0.729}, {"citation_id": 3, "title": "Sputnik 1", "section": "Etymology", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "era": "", "region": "", "approx_years": "", "score": 0.729}, {"citation_id": 4, "title": "Vostok 1", "section": "Background", "url": "https://en.wikipedia.org/wiki/Vostok_1", "era": "", "region": "", "approx_years": "", "score": 0.728}, {"citation_id": 5, "title": "Vostok programme", "section": "Background", "url": "https://en.wikipedia.org/wiki/Vostok_programme", "era": "", "region": "", "approx_years": "", "score": 0.724}], "model": "gemini-3.5-flash-lite", "status": "success"}
+

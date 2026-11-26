@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "n": 3486,
+  "keys": [
+    "agency",
+    "article_centroids",
+    "category",
+    "n",
+    "title_idx",
+    "titles",
+    "version",
+    "x",
+    "y",
+    "year",
+    "z"
+  ],
+  "sample_rows": [
+    {
+      "index": 0,
+      "x": -0.3409999907016754,
+      "y": 0.6233999729156494,
+      "z": 0.3653999865055084,
+      "title_idx": 259,
+      "title": "Solar System",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": null
+    },
+    {
+      "index": 1,
+      "x": -0.4032000005245209,
+      "y": 0.6777999997138977,
+      "z": 0.35260000824928284,
+      "title_idx": 259,
+      "title": "Solar System",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": null
+    },
+    {
+      "index": 2,
+      "x": -0.3352000117301941,
+      "y": 0.6245999932289124,
+      "z": 0.373199999332428,
+      "title_idx": 259,
+      "title": "Solar System",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": null
+    }
+  ]
+}
