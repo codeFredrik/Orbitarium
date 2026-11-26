@@ -39,6 +39,8 @@ refusal_ungrounded: "I have searched my historical annals, but this lies beyond 
 
 refusal_service_down: "The archives are resting, return shortly."
 
+degraded_note: "The live chronicle link is unavailable; these are passages drawn directly from the archive."
+
 off_topic_keywords:
   - "python"
   - "javascript"

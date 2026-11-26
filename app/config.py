@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     # Quota protection
     QUERY_CACHE_CAPACITY: int = 200  # In-memory LRU cache entries for repeated queries
 
+    # Entity guard: refuse designators (e.g. "Luna 47") absent from the context
+    ENTITY_CHECK_ENABLED: bool = True
+
     # Paths
     DATA_DIR: Path = ROOT_DIR / "data" / "orbitarium"
     CONFIG_DIR: Path = ROOT_DIR / "config"

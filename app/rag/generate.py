@@ -28,6 +28,7 @@ from app.rag.prompts import (
     OFF_TOPIC_REFUSAL_TEXT,
     UNGROUNDED_REFUSAL_TEXT,
 )
+from app.rag.guard import designators_supported
 
 _domain = get_domain()
 
@@ -210,6 +211,33 @@ class GenerationService:
             }
             return
 
+        # 3b. Entity check: a high rerank score must not let an invented
+        # designator (e.g. "Luna 47") through. This runs before the cache
+        # lookup, so cached answers cannot bypass it either.
+        if settings.ENTITY_CHECK_ENABLED:
+            entities_ok, missing_designators = designators_supported(
+                user_query, context_chunks
+            )
+            if not entities_ok:
+                print(
+                    f"[Guard] Entity check refused query={user_query!r} "
+                    f"missing_designators={missing_designators}"
+                )
+                yield {"event": "status", "data": {"text": _domain.status_ungrounded}}
+                await asyncio.sleep(0.04)
+                for word in UNGROUNDED_REFUSAL_TEXT.split(" "):
+                    yield {"event": "token", "data": {"text": word + " "}}
+                    await asyncio.sleep(0.015)
+                yield {
+                    "event": "done",
+                    "data": {
+                        "sources": [],
+                        "model": "entity-check",
+                        "status": "ungrounded_rejected",
+                    },
+                }
+                return
+
         # 4. Build the structured source payload once per grounded response
         sources_payload = build_sources_payload(
             context_chunks[: settings.TOP_K_RERANK]
@@ -288,7 +316,23 @@ class GenerationService:
         # 9. Live Gemini Generation with 1 retry on 429/5xx/timeout
         client = self.get_client()
         if not client:
-            # In Space or production with missing key
+            if context_chunks:
+                # No live client, but the archive evidence is still usable.
+                yield {"event": "status", "data": {"text": _domain.degraded_note}}
+                async for event in self._stream_text(
+                    self._degraded_answer(user_query, context_chunks)
+                ):
+                    yield event
+                yield {
+                    "event": "done",
+                    "data": {
+                        "sources": sources,
+                        "model": "archive-fallback",
+                        "status": "degraded_offline",
+                    },
+                }
+                return
+            # Service-down refusal is reserved for an empty archive context.
             for word in RESTING_ARCHIVES_MESSAGE.split(" "):
                 yield {"event": "token", "data": {"text": word + " "}}
                 await asyncio.sleep(0.02)
@@ -348,6 +392,21 @@ class GenerationService:
 
         # 10. If all attempts failed (quota exhausted / 5xx / timeout)
         if not generation_success:
+            if context_chunks:
+                yield {"event": "status", "data": {"text": _domain.degraded_note}}
+                async for event in self._stream_text(
+                    self._degraded_answer(user_query, context_chunks)
+                ):
+                    yield event
+                yield {
+                    "event": "done",
+                    "data": {
+                        "sources": sources,
+                        "model": "archive-fallback",
+                        "status": "degraded_offline",
+                    },
+                }
+                return
             for word in RESTING_ARCHIVES_MESSAGE.split(" "):
                 yield {"event": "token", "data": {"text": word + " "}}
                 await asyncio.sleep(0.02)
@@ -380,6 +439,22 @@ class GenerationService:
                 "status": "success",
             }
         }
+
+    async def _stream_text(
+        self, text: str
+    ) -> AsyncGenerator[Dict[str, Any], None]:
+        """Yield a pre-built answer as token events (offline fallbacks)."""
+        for word in text.split(" "):
+            yield {"event": "token", "data": {"text": word + " "}}
+            await asyncio.sleep(0.015)
+
+    def _degraded_answer(
+        self, query: str, chunks: List[Dict[str, Any]]
+    ) -> str:
+        """Prefix extractive archive synthesis with the degraded-service note."""
+        note = _domain.degraded_note.strip()
+        synthesis = self._synthesize_grounded_answer(query, chunks)
+        return f"{note} {synthesis}"
 
     def _synthesize_grounded_answer(
         self,

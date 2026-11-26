@@ -40,6 +40,7 @@ from app.domain import get_domain
 from app.rag.retrieve import HybridRetriever
 from app.rag.rerank import RerankerService
 from app.rag.generate import GenerationService
+from app.rag.guard import designators_supported
 from app.rag.prompts import OFF_TOPIC_REFUSAL_TEXT, UNGROUNDED_REFUSAL_TEXT
 
 CASES_PATH = ROOT_DIR / "eval" / "cases.yaml"
@@ -164,6 +165,9 @@ def run_case(
     )
     rerank_titles = _dedupe_titles(c.get("title", "") for c in top_chunks)
 
+    # Production entity guard, evaluated on the same top-N chunks generation sees.
+    entity_ok, missing_designators = designators_supported(question, top_chunks)
+
     return {
         "id": case["id"],
         "group": case["group"],
@@ -182,6 +186,8 @@ def run_case(
         },
         "is_relevant": bool(is_relevant),
         "top_score": float(top_score),
+        "entity_ok": bool(entity_ok),
+        "missing_designators": missing_designators,
         "top_chunks": top_chunks,
     }
 
@@ -468,36 +474,54 @@ def render_markdown(
             "",
             "## Gate evaluation",
             "",
-            f"Threshold: `{gate['threshold']}`",
+            f"Threshold: `{gate['threshold']}` • "
+            f"entity check: `{'on' if gate.get('entity_check_enabled') else 'off'}`",
             "",
             "| Metric | Value | Count |",
             "|---|---:|---:|",
             (
-                "| refusal_invented recall | "
+                "| refusal_invented recall (gate only) | "
                 f"{_fmt(_ratio(gate['refusal_invented']['refused'], gate['refusal_invented']['n']))} | "
                 f"{gate['refusal_invented']['refused']}/{gate['refusal_invented']['n']} |"
             ),
             (
-                "| refusal_offtopic recall | "
+                "| refusal_invented recall (+ entity check) | "
+                f"{_fmt(_ratio(gate['refusal_invented']['refused_entity'], gate['refusal_invented']['n']))} | "
+                f"{gate['refusal_invented']['refused_entity']}/{gate['refusal_invented']['n']} |"
+            ),
+            (
+                "| refusal_offtopic recall (gate only) | "
                 f"{_fmt(_ratio(gate['refusal_offtopic']['refused'], gate['refusal_offtopic']['n']))} | "
                 f"{gate['refusal_offtopic']['refused']}/{gate['refusal_offtopic']['n']} |"
             ),
             (
-                "| answer false-refusal rate | "
+                "| refusal_offtopic recall (+ entity check) | "
+                f"{_fmt(_ratio(gate['refusal_offtopic']['refused_entity'], gate['refusal_offtopic']['n']))} | "
+                f"{gate['refusal_offtopic']['refused_entity']}/{gate['refusal_offtopic']['n']} |"
+            ),
+            (
+                "| answer false-refusal rate (gate only) | "
                 f"{_fmt(_ratio(gate['answer']['false_refusals'], gate['answer']['n']))} | "
                 f"{gate['answer']['false_refusals']}/{gate['answer']['n']} |"
+            ),
+            (
+                "| answer false-refusal rate (+ entity check) | "
+                f"{_fmt(_ratio(gate['answer']['false_refusals_entity'], gate['answer']['n']))} | "
+                f"{gate['answer']['false_refusals_entity']}/{gate['answer']['n']} |"
             ),
             "",
             "### Best raw score per refusal case",
             "",
-            "| ID | Group | Best raw score | Gate | Question |",
-            "|---|---|---:|---|---|",
+            "| ID | Group | Best raw score | Gate | Missing designators | With entity check | Question |",
+            "|---|---|---:|---|---|---|---|",
         ]
     )
     for row in gate["refusal_scores"]:
+        missing = ", ".join(row.get("missing_designators") or []) or "—"
         lines.append(
             f"| {row['id']} | {row['group']} | {row['best_raw_score']:.4f} | "
-            f"{row['gate']} | {_escape(row['question'])} |"
+            f"{row['gate']} | {_escape(missing)} | {row['with_entity_check']} | "
+            f"{_escape(row['question'])} |"
         )
 
     lines.extend(["", "### hybrid_rerank hit@5 misses", ""])
@@ -690,33 +714,45 @@ def main() -> int:
                 }
             )
 
-    # Gate evaluation
+    # Gate evaluation (raw relevance gate, then the same gate plus entity check)
     gate: Dict[str, Any] = {
         "threshold": settings.RELEVANCE_THRESHOLD,
-        "refusal_invented": {"n": 0, "refused": 0},
-        "refusal_offtopic": {"n": 0, "refused": 0},
-        "answer": {"n": 0, "false_refusals": 0},
+        "entity_check_enabled": settings.ENTITY_CHECK_ENABLED,
+        "refusal_invented": {"n": 0, "refused": 0, "refused_entity": 0},
+        "refusal_offtopic": {"n": 0, "refused": 0, "refused_entity": 0},
+        "answer": {"n": 0, "false_refusals": 0, "false_refusals_entity": 0},
         "refusal_scores": [],
     }
     for record in records:
+        gate_refuse = not record["is_relevant"]
+        entity_refuse = not record.get("entity_ok", True)
+        combined_refuse = gate_refuse or entity_refuse
+        with_entity = "refuse" if combined_refuse else "pass"
+
         if record["expect"] == "refuse":
             if record["group"] in REFUSAL_GROUPS:
                 gate[record["group"]]["n"] += 1
-                if not record["is_relevant"]:
+                if gate_refuse:
                     gate[record["group"]]["refused"] += 1
+                if combined_refuse:
+                    gate[record["group"]]["refused_entity"] += 1
             gate["refusal_scores"].append(
                 {
                     "id": record["id"],
                     "group": record["group"],
                     "question": record["question"],
                     "best_raw_score": round(record["top_score"], 4),
-                    "gate": "refuse" if not record["is_relevant"] else "pass",
+                    "gate": "refuse" if gate_refuse else "pass",
+                    "missing_designators": record.get("missing_designators", []),
+                    "with_entity_check": with_entity,
                 }
             )
         else:
             gate["answer"]["n"] += 1
-            if not record["is_relevant"]:
+            if gate_refuse:
                 gate["answer"]["false_refusals"] += 1
+            if combined_refuse:
+                gate["answer"]["false_refusals_entity"] += 1
 
     # Optional generation evaluation
     generation_summary: Optional[Dict[str, Any]] = None
@@ -798,6 +834,7 @@ def main() -> int:
             "top_k_rerank": settings.TOP_K_RERANK,
             "max_chunks_per_article": settings.MAX_CHUNKS_PER_ARTICLE,
             "year_field": settings.YEAR_FIELD,
+            "entity_check_enabled": settings.ENTITY_CHECK_ENABLED,
         },
         "retrieval": retrieval,
         "retrieval_misses": misses,

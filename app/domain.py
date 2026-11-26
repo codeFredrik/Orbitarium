@@ -73,6 +73,7 @@ class DomainConfig(BaseModel):
     refusal_off_topic: str
     refusal_ungrounded: str
     refusal_service_down: str
+    degraded_note: str
 
     off_topic_keywords: List[str]
 

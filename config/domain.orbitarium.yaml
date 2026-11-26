@@ -41,6 +41,8 @@ refusal_ungrounded: "The observatory holds no verified record of that. My source
 
 refusal_service_down: "The observatory is closed for maintenance. Please return shortly."
 
+degraded_note: "The live observatory link is unavailable; these are passages drawn directly from the archive."
+
 off_topic_keywords:
   - "python"
   - "javascript"
