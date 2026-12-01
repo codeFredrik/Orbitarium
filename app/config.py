@@ -53,6 +53,12 @@ class Settings(BaseSettings):
     RATE_LIMIT_DAILY: str = "30/day"     # Per-IP daily cap 30
     MAX_INPUT_LENGTH: int = 500
 
+    # CORS: comma-separated list of browser origins allowed to call the API
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "https://fredrikhirsch.github.io"
+    )
+
     # Hugging Face Space Detection
     SPACE_ID: str = ""
 
@@ -72,6 +78,11 @@ class Settings(BaseSettings):
             or os.environ.get("Gemini_API_KEY", "")
         )
         return key.strip()
+
+    @property
+    def cors_origins(self) -> List[str]:
+        """Parse CORS_ORIGINS (comma-separated) into a list of origins."""
+        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     @property
     def is_space(self) -> bool:

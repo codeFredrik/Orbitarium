@@ -19,7 +19,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-from app.config import settings
+from app.config import ROOT_DIR, settings
 from app.domain import get_domain
 from app.rag.embed import EmbeddingService
 from app.rag.retrieve import HybridRetriever, coerce_year
@@ -32,6 +32,7 @@ limiter = Limiter(key_func=get_remote_address)
 
 # Precomputed 3D star map (scripts/build_map.py). Loaded once, kept in memory.
 MAP_FILENAME = "map.json"
+FRONTEND_DIST_DIR = ROOT_DIR / "frontend" / "dist"
 _MAP_CACHE: Dict[str, Any] = {"data": None, "etag": None, "loaded": False}
 
 
@@ -93,13 +94,14 @@ app = FastAPI(
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-# CORS Middleware
+# CORS Middleware: only the configured browser origins may call the API.
+# Credentials are disabled because the API is stateless and key-less in the browser.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 
@@ -352,15 +354,35 @@ async def chat_endpoint(request: Request, body: ChatRequest):
     )
 
 
-# Serve root static index.html and static assets
+# Serve the built Vite app at / when available, otherwise retain the legacy UI.
 @app.get("/")
 async def serve_index():
-    index_file = settings.STATIC_DIR / "index.html"
-    if index_file.exists():
-        return FileResponse(index_file)
+    frontend_index = FRONTEND_DIST_DIR / "index.html"
+    if frontend_index.is_file():
+        return FileResponse(frontend_index)
+
+    static_index = settings.STATIC_DIR / "index.html"
+    if static_index.is_file():
+        return FileResponse(static_index)
     return JSONResponse({"status": f"{domain.app.name} API is running. UI not found."})
 
 
-# Mount static assets
+# Keep the old static UI available as a fallback. API routes are registered
+# above these mounts so they retain priority over the built frontend files.
 if settings.STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=settings.STATIC_DIR), name="static")
+
+if (FRONTEND_DIST_DIR / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIST_DIR / "assets"),
+        name="frontend-assets",
+    )
+
+if FRONTEND_DIST_DIR.is_dir():
+    # Serve top-level build files such as favicon.svg after API and asset routes.
+    app.mount(
+        "/",
+        StaticFiles(directory=FRONTEND_DIST_DIR),
+        name="frontend-files",
+    )

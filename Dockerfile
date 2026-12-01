@@ -1,3 +1,9 @@
+FROM node:20-alpine AS node-stage
+WORKDIR /app
+COPY frontend/ ./frontend/
+WORKDIR /app/frontend
+RUN npm ci && npm run build
+
 FROM python:3.11-slim
 
 # Set environment variables
@@ -36,6 +42,7 @@ COPY --chown=user:user app/ app/
 COPY --chown=user:user static/ static/
 COPY --chown=user:user config/ config/
 COPY --chown=user:user data/ data/
+COPY --from=node-stage /app/frontend/dist ./frontend/dist
 
 # Switch to non-root user
 USER user
