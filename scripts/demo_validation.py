@@ -50,7 +50,7 @@ DEGRADED_MODELS = frozenset(
 GREETING_PREFIXES = ("welcome", "greetings", "hello")
 
 MIN_SOURCES = 2
-MIN_ANSWER_CHARS = 200
+MIN_ANSWER_CHARS = 120
 
 _CITATION_RE = re.compile(r"\[(\d+)\]")
 _CACHED_SUFFIX = " (cached)"
