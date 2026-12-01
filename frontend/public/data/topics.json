@@ -1,0 +1,143 @@
+{
+  "eras": [
+    "All"
+  ],
+  "regions": [
+    "All"
+  ],
+  "starter_questions": [
+    {
+      "question": "How do the gas giants Jupiter and Saturn differ in composition and atmospheric dynamics?",
+      "category": "solar_system",
+      "agency": "nasa"
+    },
+    {
+      "question": "What evidence suggests Europa may harbor a subsurface ocean beneath its ice shell?",
+      "category": "solar_system",
+      "agency": "nasa"
+    },
+    {
+      "question": "What were the primary scientific objectives of the Apollo 11 Moon landing?",
+      "category": "missions",
+      "agency": "nasa"
+    },
+    {
+      "question": "How did the Perseverance rover search for signs of ancient microbial life on Mars?",
+      "category": "missions",
+      "agency": "nasa"
+    },
+    {
+      "question": "How does the James Webb Space Telescope observe infrared light from the earliest galaxies?",
+      "category": "instruments",
+      "agency": "nasa"
+    },
+    {
+      "question": "What is the current evidence that dark energy is accelerating the expansion of the universe?",
+      "category": "cosmology",
+      "agency": "esa"
+    },
+    {
+      "question": "Why is there a tension between different measurements of the Hubble constant?",
+      "category": "cosmology",
+      "agency": "multi"
+    },
+    {
+      "question": "What did the Chandrayaan-3 mission achieve near the lunar south pole?",
+      "category": "missions",
+      "agency": "isro"
+    }
+  ],
+  "app": {
+    "name": "Orbitarium",
+    "tagline": "Your window into the cosmos",
+    "description": "A space and astronomy research librarian grounded in NASA, ESA, ISRO, JAXA, and Wikipedia sources."
+  },
+  "facets": [
+    {
+      "key": "category",
+      "metadata_field": "category",
+      "label": "Category",
+      "values": [
+        {
+          "value": "solar_system",
+          "label": "Solar System",
+          "count": 914
+        },
+        {
+          "value": "stars_galaxies",
+          "label": "Stars & Galaxies",
+          "count": 513
+        },
+        {
+          "value": "cosmology",
+          "label": "Cosmology",
+          "count": 399
+        },
+        {
+          "value": "missions",
+          "label": "Missions & Spacecraft",
+          "count": 1010
+        },
+        {
+          "value": "instruments",
+          "label": "Instruments & Telescopes",
+          "count": 356
+        },
+        {
+          "value": "space_science",
+          "label": "Space Science",
+          "count": 294
+        }
+      ]
+    },
+    {
+      "key": "agency",
+      "metadata_field": "agency",
+      "label": "Agency",
+      "values": [
+        {
+          "value": "nasa",
+          "label": "NASA",
+          "count": 545
+        },
+        {
+          "value": "esa",
+          "label": "ESA",
+          "count": 274
+        },
+        {
+          "value": "isro",
+          "label": "ISRO",
+          "count": 171
+        },
+        {
+          "value": "jaxa",
+          "label": "JAXA",
+          "count": 115
+        },
+        {
+          "value": "soviet_russian",
+          "label": "Soviet/Roscosmos",
+          "count": 149
+        },
+        {
+          "value": "cnsa",
+          "label": "CNSA",
+          "count": 124
+        },
+        {
+          "value": "multi",
+          "label": "General / Joint",
+          "count": 2108
+        }
+      ]
+    }
+  ],
+  "year_range": [
+    964,
+    2024
+  ],
+  "total_chunks": 3486,
+  "is_space": false,
+  "offline_dev_mode": false
+}

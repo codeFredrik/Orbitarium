@@ -1,0 +1,270 @@
+{
+  "id": "q05",
+  "question": "How does the James Webb Space Telescope observe infrared light from the earliest galaxies?",
+  "kind": "answer",
+  "category": "instruments",
+  "agency": "nasa",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "The James Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments housed on a spacecraft whose design emphasizes the near to mid-infrared spectrum [1][2]. Because high-redshift, very early, and distant objects have their visible emissions shifted into the infrared, their light can be observed through infrared astronomy [2]. Furthermore, infrared light passes more easily through dust clouds than visible light does [2]. \n\nTo achieve the necessary resolution in the infrared spectrum, the telescope is equipped with a 6.5-meter-diameter gold-coated beryllium primary mirror made of 18 separate hexagonal mirrors, providing a total collecting area of 25.4 square meters [2]. This mirror features a gold coating to provide infrared reflectivity, which is covered by a thin layer of glass for durability [2]. Operating from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers from Earth, the telescope is able to detect objects much earlier in the history of the universe, reaching back to redshift $z \\approx 20$, which corresponds to about 180 million years of cosmic time after the Big Bang [1][2].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 2836,
+      "title": "James Webb Space Telescope",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "category": "missions",
+      "agency": "multi",
+      "year": 2021,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "score": 0.731
+    },
+    {
+      "id": 2,
+      "chunk_id": 2838,
+      "title": "James Webb Space Telescope",
+      "section": "Features",
+      "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "category": "missions",
+      "agency": "multi",
+      "year": 2021,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "score": 0.73
+    },
+    {
+      "id": 3,
+      "chunk_id": 1289,
+      "title": "Galaxy",
+      "section": "Multi-wavelength observation",
+      "url": "https://en.wikipedia.org/wiki/Galaxy",
+      "category": "stars_galaxies",
+      "agency": "multi",
+      "year": null,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/NGC_4414_%28NASA-med%29.jpg/960px-NGC_4414_%28NASA-med%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.601
+    },
+    {
+      "id": 4,
+      "chunk_id": 1426,
+      "title": "Pillars of Creation",
+      "section": "Revisits",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+      "category": "stars_galaxies",
+      "agency": "multi",
+      "year": 1995,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Eagle_nebula_pillars.jpg/960px-Eagle_nebula_pillars.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.565
+    },
+    {
+      "id": 5,
+      "chunk_id": 2848,
+      "title": "Herschel Space Observatory",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
+      "category": "instruments",
+      "agency": "esa",
+      "year": 2009,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Maquette_Herschel_salon_du_Bourget_2013_DSC_0217.JPG/960px-Maquette_Herschel_salon_du_Bourget_2013_DSC_0217.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.563
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 2836,
+          "title": "James Webb Space Telescope",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "category": "missions",
+          "agency": "multi",
+          "year": 2021,
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "score": 0.731
+        },
+        {
+          "id": 2,
+          "chunk_id": 2838,
+          "title": "James Webb Space Telescope",
+          "section": "Features",
+          "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "category": "missions",
+          "agency": "multi",
+          "year": 2021,
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "score": 0.73
+        },
+        {
+          "id": 3,
+          "chunk_id": 1289,
+          "title": "Galaxy",
+          "section": "Multi-wavelength observation",
+          "url": "https://en.wikipedia.org/wiki/Galaxy",
+          "category": "stars_galaxies",
+          "agency": "multi",
+          "year": null,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/NGC_4414_%28NASA-med%29.jpg/960px-NGC_4414_%28NASA-med%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.601
+        },
+        {
+          "id": 4,
+          "chunk_id": 1426,
+          "title": "Pillars of Creation",
+          "section": "Revisits",
+          "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+          "category": "stars_galaxies",
+          "agency": "multi",
+          "year": 1995,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Eagle_nebula_pillars.jpg/960px-Eagle_nebula_pillars.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.565
+        },
+        {
+          "id": 5,
+          "chunk_id": 2848,
+          "title": "Herschel Space Observatory",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
+          "category": "instruments",
+          "agency": "esa",
+          "year": 2009,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Maquette_Herschel_salon_du_Bourget_2013_DSC_0217.JPG/960px-Maquette_Herschel_salon_du_Bourget_2013_DSC_0217.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.563
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The James"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments housed"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " on a spacecraft whose design emphasizes the near to mid-infrared spectrum [1][2]. Because high-redshift, very"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " early, and distant objects have their visible emissions shifted into the infrared, their light can be observed through infrared astronomy [2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]. Furthermore, infrared light passes more easily through dust clouds than visible light does [2]. \n\nTo achieve the necessary"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " resolution in the infrared spectrum, the telescope is equipped with a 6.5-meter-diameter gold-coated beryllium primary mirror made"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of 18 separate hexagonal mirrors, providing a total collecting area of 25.4 square meters [2]. This mirror"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " features a gold coating to provide infrared reflectivity, which is covered by a thin layer of glass for durability [2]. Operating"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers from Earth, the telescope is"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " able to detect objects much earlier in the history of the universe, reaching back to redshift $z \\approx 20$,"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " which corresponds to about 180 million years of cosmic time after the Big Bang [1][2]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "James Webb Space Telescope",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 2,
+            "title": "James Webb Space Telescope",
+            "section": "Features",
+            "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.73
+          },
+          {
+            "citation_id": 3,
+            "title": "Galaxy",
+            "section": "Multi-wavelength observation",
+            "url": "https://en.wikipedia.org/wiki/Galaxy",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.601
+          },
+          {
+            "citation_id": 4,
+            "title": "Pillars of Creation",
+            "section": "Revisits",
+            "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.565
+          },
+          {
+            "citation_id": 5,
+            "title": "Herschel Space Observatory",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.563
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}

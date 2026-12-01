@@ -1,0 +1,282 @@
+{
+  "id": "q02",
+  "question": "What evidence suggests Europa may harbor a subsurface ocean beneath its ice shell?",
+  "kind": "answer",
+  "category": "solar_system",
+  "agency": "nasa",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "Scientific consensus and evidence supporting the existence of a subsurface ocean beneath Europa's ice shell include the following:\n\n* **Theoretical and Tidal Considerations:** The scientific consensus is that a layer of liquid water is maintained beneath Europa's surface by heat generated from tidal flexing, which is a consequence of Europa's slightly eccentric orbit and orbital resonance with other Galilean moons [1]. \n* **Imaging Analysis:** Galileo imaging team members argue for a subsurface ocean based on their analysis of Voyager and Galileo images [1]. A prime example cited by some is \"chaos terrain,\" which is interpreted by certain researchers as a region where the subsurface ocean has melted through the icy crust [1]. Additionally, the apparent youth and smoothness of Europa's surface—lack of large-scale features like mountains or craters—are attributed to a subsurface water ocean [2].\n* **Plumes and Gas Detection:** The Hubble Space Telescope detected water vapor plumes similar to those observed on Saturn's moon Enceladus, which are thought to result from erupting cryogeysers [2]. Supporting evidence of water plume activity was also provided by an updated analysis of data from the Galileo space probe [2].\n* **Surface Chemistry:** Sea salt from a subsurface ocean may coat certain geological features on the moon, suggesting that the ocean interacts with the sea floor [2]. Furthermore, the predominant model indicates that tidal flexing drives ice movement similar to plate tectonics, which absorbs chemicals from the surface down into the ocean below [2].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 173,
+      "title": "Europa (moon)",
+      "section": "Subsurface ocean",
+      "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": 1610,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Europa_-_Perijove_45_%28cropped%29.png/960px-Europa_-_Perijove_45_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.731
+    },
+    {
+      "id": 2,
+      "chunk_id": 165,
+      "title": "Europa (moon)",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": 1610,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Europa_-_Perijove_45_%28cropped%29.png/960px-Europa_-_Perijove_45_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.729
+    },
+    {
+      "id": 3,
+      "chunk_id": 231,
+      "title": "Mimas (moon)",
+      "section": "Anomalous libration and subsurface ocean",
+      "url": "https://en.wikipedia.org/wiki/Mimas",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": 1789,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mimas_Masked.jpg/960px-Mimas_Masked.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.673
+    },
+    {
+      "id": 4,
+      "chunk_id": 178,
+      "title": "Callisto (moon)",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": 1610,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Callisto_VGR2_C2060635_OGB.png/960px-Callisto_VGR2_C2060635_OGB.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.667
+    },
+    {
+      "id": 5,
+      "chunk_id": 2736,
+      "title": "Europa Clipper",
+      "section": "Objectives",
+      "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 2024,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Europa_Clipper_spacecraft_model.png/960px-Europa_Clipper_spacecraft_model.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.661
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 173,
+          "title": "Europa (moon)",
+          "section": "Subsurface ocean",
+          "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "category": "solar_system",
+          "agency": "multi",
+          "year": 1610,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Europa_-_Perijove_45_%28cropped%29.png/960px-Europa_-_Perijove_45_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.731
+        },
+        {
+          "id": 2,
+          "chunk_id": 165,
+          "title": "Europa (moon)",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "category": "solar_system",
+          "agency": "multi",
+          "year": 1610,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Europa_-_Perijove_45_%28cropped%29.png/960px-Europa_-_Perijove_45_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.729
+        },
+        {
+          "id": 3,
+          "chunk_id": 231,
+          "title": "Mimas (moon)",
+          "section": "Anomalous libration and subsurface ocean",
+          "url": "https://en.wikipedia.org/wiki/Mimas",
+          "category": "solar_system",
+          "agency": "multi",
+          "year": 1789,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mimas_Masked.jpg/960px-Mimas_Masked.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.673
+        },
+        {
+          "id": 4,
+          "chunk_id": 178,
+          "title": "Callisto (moon)",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
+          "category": "solar_system",
+          "agency": "multi",
+          "year": 1610,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Callisto_VGR2_C2060635_OGB.png/960px-Callisto_VGR2_C2060635_OGB.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.667
+        },
+        {
+          "id": 5,
+          "chunk_id": 2736,
+          "title": "Europa Clipper",
+          "section": "Objectives",
+          "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 2024,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Europa_Clipper_spacecraft_model.png/960px-Europa_Clipper_spacecraft_model.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.661
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Scientific consensus"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and evidence supporting the existence of a subsurface ocean beneath Europa's ice shell include the"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " following:\n\n* **Theoretical and Tidal Considerations:** The scientific consensus is that a layer of liquid water is maintained beneath Europa's surface"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " by heat generated from tidal flexing, which is a consequence of Europa's slightly eccentric orbit and orbital resonance with other Galilean moons [1]."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " \n* **Imaging Analysis:** Galileo imaging team members argue for a subsurface ocean based on their analysis of Voyager and Galileo images ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1]. A prime example cited by some is \"chaos terrain,\" which is interpreted by certain researchers as a region where the subsurface"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ocean has melted through the icy crust [1]. Additionally, the apparent youth and smoothness of Europa's surface—lack of"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " large-scale features like mountains or craters—are attributed to a subsurface water ocean [2].\n* **Plumes and Gas Detection"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":** The Hubble Space Telescope detected water vapor plumes similar to those observed on Saturn's moon Enceladus, which are thought to result"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " from erupting cryogeysers [2]. Supporting evidence of water plume activity was also provided by an updated analysis of data"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " from the Galileo space probe [2].\n* **Surface Chemistry:** Sea salt from a subsurface ocean may coat certain geological features on the moon"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ", suggesting that the ocean interacts with the sea floor [2]. Furthermore, the predominant model indicates that tidal flexing drives ice movement similar"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " to plate tectonics, which absorbs chemicals from the surface down into the ocean below [2]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "Europa (moon)",
+            "section": "Subsurface ocean",
+            "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 2,
+            "title": "Europa (moon)",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.729
+          },
+          {
+            "citation_id": 3,
+            "title": "Mimas (moon)",
+            "section": "Anomalous libration and subsurface ocean",
+            "url": "https://en.wikipedia.org/wiki/Mimas",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.673
+          },
+          {
+            "citation_id": 4,
+            "title": "Callisto (moon)",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.667
+          },
+          {
+            "citation_id": 5,
+            "title": "Europa Clipper",
+            "section": "Objectives",
+            "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.661
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}

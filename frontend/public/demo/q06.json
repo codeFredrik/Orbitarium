@@ -1,0 +1,264 @@
+{
+  "id": "q06",
+  "question": "What is the current evidence that dark energy is accelerating the expansion of the universe?",
+  "kind": "answer",
+  "category": "cosmology",
+  "agency": "esa",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "The evidence that dark energy is accelerating the expansion of the universe comes from several independent lines of observation:\n\n* **Type Ia Supernovae:** The first observational evidence came from measurements of Type Ia supernovae [2][3]. Because these supernovae have constant luminosity and act as standard candles, their observed brightness can be used to accurately measure distances [2][3]. Comparing these distances to their cosmological redshifts (which measure recession speed) revealed that distant galaxies are moving away from one another at an accelerating rate, contrary to the previous expectation that mutual gravitational attraction would cause expansion to slow [2][3]. \n* **Confirmatory Observations:** Additional confirmatory evidence supporting the existence of dark energy and its effect on expansion has been found through baryon acoustic oscillations (BAO) and analyses of the clustering of galaxies [3]. Furthermore, high-precision observations from the Planck spacecraft, the Supernova Legacy Survey (SNLS), and datasets combining BAO, the cosmic microwave background (CMB), weak lensing, and supernovae have provided consistent empirical support within the framework of the Lambda-CDM model [2][4].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 1479,
+      "title": "Expansion of the universe",
+      "section": "Dynamics of cosmic expansion",
+      "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1929,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.731
+    },
+    {
+      "id": 2,
+      "chunk_id": 1463,
+      "title": "Dark energy",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Dark_energy",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1998,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.73
+    },
+    {
+      "id": 3,
+      "chunk_id": 1511,
+      "title": "Accelerating expansion of the universe",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1998,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.729
+    },
+    {
+      "id": 4,
+      "chunk_id": 1471,
+      "title": "Dark energy",
+      "section": "Change in expansion over time",
+      "url": "https://en.wikipedia.org/wiki/Dark_energy",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1998,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.728
+    },
+    {
+      "id": 5,
+      "chunk_id": 1499,
+      "title": "Big Bang",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Big_Bang",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1927,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.725
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 1479,
+          "title": "Expansion of the universe",
+          "section": "Dynamics of cosmic expansion",
+          "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1929,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.731
+        },
+        {
+          "id": 2,
+          "chunk_id": 1463,
+          "title": "Dark energy",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Dark_energy",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1998,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.73
+        },
+        {
+          "id": 3,
+          "chunk_id": 1511,
+          "title": "Accelerating expansion of the universe",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1998,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.729
+        },
+        {
+          "id": 4,
+          "chunk_id": 1471,
+          "title": "Dark energy",
+          "section": "Change in expansion over time",
+          "url": "https://en.wikipedia.org/wiki/Dark_energy",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1998,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/960px-WMAP_2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.728
+        },
+        {
+          "id": 5,
+          "chunk_id": 1499,
+          "title": "Big Bang",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Big_Bang",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1927,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.725
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The evidence"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " that dark energy is accelerating the expansion of the universe comes from several independent lines of observation"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":\n\n* **Type Ia Supernovae:** The first observational evidence came from measurements of Type Ia supernovae [2][3]. Because these supernovae"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " have constant luminosity and act as standard candles, their observed brightness can be used to accurately measure distances [2][3]. Comparing these distances to"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " their cosmological redshifts (which measure recession speed) revealed that distant galaxies are moving away from one another at an accelerating rate,"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " contrary to the previous expectation that mutual gravitational attraction would cause expansion to slow [2][3]. \n* **Confirmatory Observations"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":** Additional confirmatory evidence supporting the existence of dark energy and its effect on expansion has been found through baryon acoustic oscillations (BAO)"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and analyses of the clustering of galaxies [3]. Furthermore, high-precision observations from the Planck spacecraft, the Supernova Legacy Survey ("
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "SNLS), and datasets combining BAO, the cosmic microwave background (CMB), weak lensing, and supernovae have provided consistent empirical"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " support within the framework of the Lambda-CDM model [2][4]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "Expansion of the universe",
+            "section": "Dynamics of cosmic expansion",
+            "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 2,
+            "title": "Dark energy",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Dark_energy",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.73
+          },
+          {
+            "citation_id": 3,
+            "title": "Accelerating expansion of the universe",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.729
+          },
+          {
+            "citation_id": 4,
+            "title": "Dark energy",
+            "section": "Change in expansion over time",
+            "url": "https://en.wikipedia.org/wiki/Dark_energy",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.728
+          },
+          {
+            "citation_id": 5,
+            "title": "Big Bang",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Big_Bang",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.725
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}

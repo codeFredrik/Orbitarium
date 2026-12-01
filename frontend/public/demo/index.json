@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-01T06:47:32+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How do the gas giants Jupiter and Saturn differ in composition and atmospheric dynamics?",
+      "kind": "answer",
+      "category": "solar_system",
+      "agency": "nasa"
+    },
+    {
+      "id": "q02",
+      "question": "What evidence suggests Europa may harbor a subsurface ocean beneath its ice shell?",
+      "kind": "answer",
+      "category": "solar_system",
+      "agency": "nasa"
+    },
+    {
+      "id": "q04",
+      "question": "How did the Perseverance rover search for signs of ancient microbial life on Mars?",
+      "kind": "answer",
+      "category": "missions",
+      "agency": "nasa"
+    },
+    {
+      "id": "q05",
+      "question": "How does the James Webb Space Telescope observe infrared light from the earliest galaxies?",
+      "kind": "answer",
+      "category": "instruments",
+      "agency": "nasa"
+    },
+    {
+      "id": "q06",
+      "question": "What is the current evidence that dark energy is accelerating the expansion of the universe?",
+      "kind": "answer",
+      "category": "cosmology",
+      "agency": "esa"
+    },
+    {
+      "id": "r01",
+      "question": "Who invented the iPhone?",
+      "kind": "refusal",
+      "category": "",
+      "agency": ""
+    },
+    {
+      "id": "r02",
+      "question": "What did the Soviet Luna 47 mission discover on the far side of the Moon?",
+      "kind": "refusal",
+      "category": "",
+      "agency": ""
+    }
+  ]
+}

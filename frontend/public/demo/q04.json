@@ -1,0 +1,288 @@
+{
+  "id": "q04",
+  "question": "How did the Perseverance rover search for signs of ancient microbial life on Mars?",
+  "kind": "answer",
+  "category": "missions",
+  "agency": "nasa",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "The Perseverance rover explores Mars, including landing in Jezero Crater—chosen for its ancient river delta that may preserve evidence of past microbial life—to search for signs of ancient life and study the planet's geology and climate [1]. Its specific science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking biosignatures by looking for signs of possible past microbial life in those habitable environments, particularly in specific rock types known to preserve signs over time [2]. \n\nTo accomplish its scientific goals, Perseverance carries seven primary scientific instruments, 19 cameras, and two microphones [1]. It has performed various science campaigns across different locations, such as the \"Crater Floor\" campaign where it took remote-sensing measurements of geologic targets in the Séítah unit and collected a core sample in the Crater Floor Fractured Rough [2]. Subsequent campaigns like \"Fan Front\" allowed the rover to access geologic locations at the base of the ancient delta of the Neretva river and ascend the delta, while the fifth campaign (\"Northern Rim\") explores the northern part of the southwestern section of Jezero's rim to study rocks thrown upward from deep down inside Mars after the impact that formed the crater [2].\n\nAdditionally, the rover collects rock and regolith samples for possible return to Earth, having drilled and cached samples for later retrieval [1][2]. It has identified rocks that may have been habitable and, in July 2024, discovered the Cheyava Falls rock containing a \"possible biosignature\" [1].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 2437,
+      "title": "Perseverance (rover)",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 2020,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Perseverance-Selfie-at-Rochette-Horizontal-V2.gif/960px-Perseverance-Selfie-at-Rochette-Horizontal-V2.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.731
+    },
+    {
+      "id": 2,
+      "chunk_id": 2439,
+      "title": "Perseverance (rover)",
+      "section": "Science objectives",
+      "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 2020,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Perseverance-Selfie-at-Rochette-Horizontal-V2.gif/960px-Perseverance-Selfie-at-Rochette-Horizontal-V2.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.731
+    },
+    {
+      "id": 3,
+      "chunk_id": 2484,
+      "title": "Curiosity (rover)",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 2011,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/960px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.67
+    },
+    {
+      "id": 4,
+      "chunk_id": 2461,
+      "title": "ExoMars",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/ExoMars",
+      "category": "missions",
+      "agency": "esa",
+      "year": 2016,
+      "image_url": null,
+      "score": 0.635
+    },
+    {
+      "id": 5,
+      "chunk_id": 3354,
+      "title": "Astrobiology",
+      "section": "Finding biosignatures on other worlds",
+      "url": "https://en.wikipedia.org/wiki/Astrobiology",
+      "category": "space_science",
+      "agency": "multi",
+      "year": null,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/MarsCuriosityRover-Drilling-Sol170%2B%2B-2.jpg/960px-MarsCuriosityRover-Drilling-Sol170%2B%2B-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.619
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 2437,
+          "title": "Perseverance (rover)",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 2020,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Perseverance-Selfie-at-Rochette-Horizontal-V2.gif/960px-Perseverance-Selfie-at-Rochette-Horizontal-V2.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.731
+        },
+        {
+          "id": 2,
+          "chunk_id": 2439,
+          "title": "Perseverance (rover)",
+          "section": "Science objectives",
+          "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 2020,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Perseverance-Selfie-at-Rochette-Horizontal-V2.gif/960px-Perseverance-Selfie-at-Rochette-Horizontal-V2.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.731
+        },
+        {
+          "id": 3,
+          "chunk_id": 2484,
+          "title": "Curiosity (rover)",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 2011,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/960px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.67
+        },
+        {
+          "id": 4,
+          "chunk_id": 2461,
+          "title": "ExoMars",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/ExoMars",
+          "category": "missions",
+          "agency": "esa",
+          "year": 2016,
+          "image_url": null,
+          "score": 0.635
+        },
+        {
+          "id": 5,
+          "chunk_id": 3354,
+          "title": "Astrobiology",
+          "section": "Finding biosignatures on other worlds",
+          "url": "https://en.wikipedia.org/wiki/Astrobiology",
+          "category": "space_science",
+          "agency": "multi",
+          "year": null,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/MarsCuriosityRover-Drilling-Sol170%2B%2B-2.jpg/960px-MarsCuriosityRover-Drilling-Sol170%2B%2B-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.619
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The Perseverance"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " rover explores Mars, including landing in Jezero Crater—chosen for its ancient river delta that"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " may preserve evidence of past microbial life—to search for signs of ancient life and study the planet's geology and climate"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " [1]. Its specific science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking bios"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ignatures by looking for signs of possible past microbial life in those habitable environments, particularly in specific rock types known to preserve"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " signs over time [2]. \n\nTo accomplish its scientific goals, Perseverance carries seven primary scientific instruments, 19 cameras,"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and two microphones [1]. It has performed various science campaigns across different locations, such as the \"Crater Floor\" campaign where"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " it took remote-sensing measurements of geologic targets in the Séítah unit and collected a core sample in the Crater Floor Fractured Rough"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " [2]. Subsequent campaigns like \"Fan Front\" allowed the rover to access geologic locations at the base of the ancient delta of the Ner"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "etva river and ascend the delta, while the fifth campaign (\"Northern Rim\") explores the northern part of the southwestern section of Jez"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ero's rim to study rocks thrown upward from deep down inside Mars after the impact that formed the crater [2].\n\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Additionally, the rover collects rock and regolith samples for possible return to Earth, having drilled and cached samples for later retrieval [1]["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2]. It has identified rocks that may have been habitable and, in July 2024, discovered the Cheyava"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Falls rock containing a \"possible biosignature\" [1]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "Perseverance (rover)",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 2,
+            "title": "Perseverance (rover)",
+            "section": "Science objectives",
+            "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 3,
+            "title": "Curiosity (rover)",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.67
+          },
+          {
+            "citation_id": 4,
+            "title": "ExoMars",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/ExoMars",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.635
+          },
+          {
+            "citation_id": 5,
+            "title": "Astrobiology",
+            "section": "Finding biosignatures on other worlds",
+            "url": "https://en.wikipedia.org/wiki/Astrobiology",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.619
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}
