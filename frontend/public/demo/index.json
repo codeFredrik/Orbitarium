@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T06:47:32+00:00",
+  "generated_at": "2026-12-01T07:12:55+00:00",
   "model": "gemini-3.5-flash-lite",
   "questions": [
     {
@@ -37,6 +37,13 @@
       "kind": "answer",
       "category": "cosmology",
       "agency": "esa"
+    },
+    {
+      "id": "q08",
+      "question": "What did the Chandrayaan-3 mission achieve near the lunar south pole?",
+      "kind": "answer",
+      "category": "missions",
+      "agency": "isro"
     },
     {
       "id": "r01",
