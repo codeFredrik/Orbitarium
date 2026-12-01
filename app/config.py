@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     # CORS: comma-separated list of browser origins allowed to call the API
     CORS_ORIGINS: str = (
         "http://localhost:5173,http://127.0.0.1:5173,"
-        "https://fredrikhirsch.github.io"
+        "https://codefredrik.github.io"
     )
 
     # Hugging Face Space Detection
