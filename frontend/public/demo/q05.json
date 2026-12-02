@@ -6,11 +6,11 @@
   "agency": "nasa",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "The James Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments housed on a spacecraft whose design emphasizes the near to mid-infrared spectrum [1][2]. Because high-redshift, very early, and distant objects have their visible emissions shifted into the infrared, their light can be observed through infrared astronomy [2]. Furthermore, infrared light passes more easily through dust clouds than visible light does [2]. \n\nTo achieve the necessary resolution in the infrared spectrum, the telescope is equipped with a 6.5-meter-diameter gold-coated beryllium primary mirror made of 18 separate hexagonal mirrors, providing a total collecting area of 25.4 square meters [2]. This mirror features a gold coating to provide infrared reflectivity, which is covered by a thin layer of glass for durability [2]. Operating from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers from Earth, the telescope is able to detect objects much earlier in the history of the universe, reaching back to redshift $z \\approx 20$, which corresponds to about 180 million years of cosmic time after the Big Bang [1][2].",
+  "answer": "The James Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments designed with a large information-gathering mirror surface, which is required because longer wavelengths demand larger mirrors to achieve the desired resolution [1][2]. Its primary mirror is a 6.5-meter-diameter (21-foot) gold-coated beryllium mirror composed of 18 separate hexagonal mirrors, featuring a gold coating specifically chosen to provide infrared reflectivity [2]. \n\nTo observe the earliest galaxies and stars, the telescope relies on the fact that high-redshift, very early, and distant objects have their visible emissions shifted into the infrared spectrum, allowing their light to be observed via infrared astronomy [2]. Furthermore, infrared light passes more easily through dust clouds than visible light [2]. Operating from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers (930,000 mi) from Earth, Webb can detect objects up to 100 times fainter than Hubble and peer back to the early universe, including the formation of the first galaxies around redshift $z \\approx 15$ and the earliest stars between $z \\approx 30$ and $z \\approx 20$ [1][2].",
   "sources": [
     {
       "id": 1,
-      "chunk_id": 2836,
+      "chunk_id": 2805,
       "title": "James Webb Space Telescope",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
@@ -22,7 +22,7 @@
     },
     {
       "id": 2,
-      "chunk_id": 2838,
+      "chunk_id": 2807,
       "title": "James Webb Space Telescope",
       "section": "Features",
       "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
@@ -34,7 +34,7 @@
     },
     {
       "id": 3,
-      "chunk_id": 1289,
+      "chunk_id": 1301,
       "title": "Galaxy",
       "section": "Multi-wavelength observation",
       "url": "https://en.wikipedia.org/wiki/Galaxy",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "chunk_id": 1426,
+      "chunk_id": 1414,
       "title": "Pillars of Creation",
       "section": "Revisits",
       "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 2848,
+      "chunk_id": 2853,
       "title": "Herschel Space Observatory",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
@@ -75,7 +75,7 @@
       "data": [
         {
           "id": 1,
-          "chunk_id": 2836,
+          "chunk_id": 2805,
           "title": "James Webb Space Telescope",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
@@ -87,7 +87,7 @@
         },
         {
           "id": 2,
-          "chunk_id": 2838,
+          "chunk_id": 2807,
           "title": "James Webb Space Telescope",
           "section": "Features",
           "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
@@ -99,7 +99,7 @@
         },
         {
           "id": 3,
-          "chunk_id": 1289,
+          "chunk_id": 1301,
           "title": "Galaxy",
           "section": "Multi-wavelength observation",
           "url": "https://en.wikipedia.org/wiki/Galaxy",
@@ -111,7 +111,7 @@
         },
         {
           "id": 4,
-          "chunk_id": 1426,
+          "chunk_id": 1414,
           "title": "Pillars of Creation",
           "section": "Revisits",
           "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 2848,
+          "chunk_id": 2853,
           "title": "Herschel Space Observatory",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory",
@@ -150,61 +150,67 @@
     {
       "event": "token",
       "data": {
-        "text": " Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments housed"
+        "text": " Webb Space Telescope conducts infrared astronomy using high-resolution and high-sensitivity instruments designed with"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " on a spacecraft whose design emphasizes the near to mid-infrared spectrum [1][2]. Because high-redshift, very"
+        "text": " a large information-gathering mirror surface, which is required because longer wavelengths demand larger mirrors to achieve the desired resolution [1][2]. Its"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " early, and distant objects have their visible emissions shifted into the infrared, their light can be observed through infrared astronomy [2"
+        "text": " primary mirror is a 6.5-meter-diameter (21-foot) gold-coated beryllium mirror composed"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "]. Furthermore, infrared light passes more easily through dust clouds than visible light does [2]. \n\nTo achieve the necessary"
+        "text": " of 18 separate hexagonal mirrors, featuring a gold coating specifically chosen to provide infrared reflectivity [2]. \n\nTo"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " resolution in the infrared spectrum, the telescope is equipped with a 6.5-meter-diameter gold-coated beryllium primary mirror made"
+        "text": " observe the earliest galaxies and stars, the telescope relies on the fact that high-redshift, very early, and distant objects have their visible"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " of 18 separate hexagonal mirrors, providing a total collecting area of 25.4 square meters [2]. This mirror"
+        "text": " emissions shifted into the infrared spectrum, allowing their light to be observed via infrared astronomy [2]. Furthermore, infrared light passes more easily through"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " features a gold coating to provide infrared reflectivity, which is covered by a thin layer of glass for durability [2]. Operating"
+        "text": " dust clouds than visible light [2]. Operating from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " from a solar orbit near the Sun–Earth L2 Lagrange point about 1.5 million kilometers from Earth, the telescope is"
+        "text": " (930,000 mi) from Earth, Webb can detect objects up to 100 times"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " able to detect objects much earlier in the history of the universe, reaching back to redshift $z \\approx 20$,"
+        "text": " fainter than Hubble and peer back to the early universe, including the formation of the first galaxies around redshift $z \\"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " which corresponds to about 180 million years of cosmic time after the Big Bang [1][2]."
+        "text": "approx 15$ and the earliest stars between $z \\approx 30$ and $z \\approx 20$ ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1][2]."
       }
     },
     {

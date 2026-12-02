@@ -7,25 +7,25 @@
     "topics_requested": 326,
     "topics_ingested": 326,
     "topics_skipped": 0,
-    "chunks_total": 3486
+    "chunks_total": 3479
   },
   "chunks_per_facet": {
     "category": {
       "solar_system": 914,
       "stars_galaxies": 513,
-      "cosmology": 399,
-      "missions": 1010,
+      "cosmology": 394,
+      "missions": 1008,
       "instruments": 356,
       "space_science": 294
     },
     "agency": {
-      "nasa": 545,
+      "nasa": 543,
       "esa": 274,
       "isro": 171,
       "jaxa": 115,
       "soviet_russian": 149,
       "cnsa": 124,
-      "multi": 2108
+      "multi": 2103
     }
   },
   "topics_skipped": [],
@@ -41,6 +41,1115 @@
     {
       "title": "Kalpana-1",
       "chunks": 2
+    }
+  ],
+  "duplicates_dropped": [
+    {
+      "title": "Observable universe",
+      "section": "Large-scale structure",
+      "kept_title": "Cosmic web"
+    },
+    {
+      "title": "Opportunity (rover)",
+      "section": "Objectives",
+      "kept_title": "Spirit (rover)"
+    },
+    {
+      "title": "Opportunity (rover)",
+      "section": "Mission timeline",
+      "kept_title": "Spirit (rover)"
+    }
+  ],
+  "truncated_articles": [
+    {
+      "title": "International Space Station",
+      "kept": 12,
+      "available": 106
+    },
+    {
+      "title": "Hubble Space Telescope",
+      "kept": 12,
+      "available": 68
+    },
+    {
+      "title": "Moon",
+      "kept": 12,
+      "available": 67
+    },
+    {
+      "title": "New Horizons",
+      "kept": 12,
+      "available": 62
+    },
+    {
+      "title": "Variable star",
+      "kept": 12,
+      "available": 62
+    },
+    {
+      "title": "Black hole",
+      "kept": 12,
+      "available": 61
+    },
+    {
+      "title": "Apollo 11",
+      "kept": 12,
+      "available": 60
+    },
+    {
+      "title": "Spacetime",
+      "kept": 12,
+      "available": 59
+    },
+    {
+      "title": "Indian Space Research Organisation",
+      "kept": 12,
+      "available": 55
+    },
+    {
+      "title": "Space debris",
+      "kept": 12,
+      "available": 55
+    },
+    {
+      "title": "Fermi paradox",
+      "kept": 12,
+      "available": 53
+    },
+    {
+      "title": "General relativity",
+      "kept": 12,
+      "available": 52
+    },
+    {
+      "title": "Mir",
+      "kept": 12,
+      "available": 51
+    },
+    {
+      "title": "Apollo program",
+      "kept": 12,
+      "available": 50
+    },
+    {
+      "title": "Kepler space telescope",
+      "kept": 12,
+      "available": 50
+    },
+    {
+      "title": "Skylab",
+      "kept": 12,
+      "available": 50
+    },
+    {
+      "title": "Asteroid",
+      "kept": 12,
+      "available": 49
+    },
+    {
+      "title": "Methods of detecting exoplanets",
+      "kept": 12,
+      "available": 49
+    },
+    {
+      "title": "Solar System",
+      "kept": 12,
+      "available": 49
+    },
+    {
+      "title": "Sun",
+      "kept": 12,
+      "available": 48
+    },
+    {
+      "title": "Supernova",
+      "kept": 12,
+      "available": 48
+    },
+    {
+      "title": "Star",
+      "kept": 12,
+      "available": 47
+    },
+    {
+      "title": "Venus",
+      "kept": 12,
+      "available": 47
+    },
+    {
+      "title": "Cassini–Huygens",
+      "kept": 12,
+      "available": 46
+    },
+    {
+      "title": "Earth",
+      "kept": 12,
+      "available": 46
+    },
+    {
+      "title": "James Webb Space Telescope",
+      "kept": 12,
+      "available": 46
+    },
+    {
+      "title": "Mars",
+      "kept": 12,
+      "available": 46
+    },
+    {
+      "title": "Space Shuttle",
+      "kept": 12,
+      "available": 46
+    },
+    {
+      "title": "Aurora",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "Dark matter",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "European Space Agency",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "Inflation (cosmology)",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "Neutron star",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "Planetary habitability",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "White dwarf",
+      "kept": 12,
+      "available": 44
+    },
+    {
+      "title": "Gaganyaan",
+      "kept": 12,
+      "available": 43
+    },
+    {
+      "title": "Gravitational wave",
+      "kept": 12,
+      "available": 43
+    },
+    {
+      "title": "Milky Way",
+      "kept": 12,
+      "available": 43
+    },
+    {
+      "title": "Big Bang",
+      "kept": 12,
+      "available": 42
+    },
+    {
+      "title": "Comet",
+      "kept": 12,
+      "available": 42
+    },
+    {
+      "title": "Exoplanet",
+      "kept": 12,
+      "available": 42
+    },
+    {
+      "title": "Galaxy",
+      "kept": 12,
+      "available": 42
+    },
+    {
+      "title": "Stellar classification",
+      "kept": 12,
+      "available": 42
+    },
+    {
+      "title": "Hubble's law",
+      "kept": 12,
+      "available": 40
+    },
+    {
+      "title": "Mars Express",
+      "kept": 12,
+      "available": 40
+    },
+    {
+      "title": "Atmosphere of Mars",
+      "kept": 12,
+      "available": 39
+    },
+    {
+      "title": "Extraterrestrial life",
+      "kept": 12,
+      "available": 39
+    },
+    {
+      "title": "Mercury (planet)",
+      "kept": 12,
+      "available": 39
+    },
+    {
+      "title": "Rings of Saturn",
+      "kept": 12,
+      "available": 39
+    },
+    {
+      "title": "Uranus",
+      "kept": 12,
+      "available": 39
+    },
+    {
+      "title": "Chandrayaan-1",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Cosmic microwave background",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Dark Ages (cosmology)",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Europa (moon)",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Japan Aerospace Exploration Agency",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Jupiter",
+      "kept": 12,
+      "available": 38
+    },
+    {
+      "title": "Enceladus",
+      "kept": 12,
+      "available": 37
+    },
+    {
+      "title": "Phoenix (spacecraft)",
+      "kept": 12,
+      "available": 37
+    },
+    {
+      "title": "TRAPPIST-1",
+      "kept": 12,
+      "available": 37
+    },
+    {
+      "title": "Formation and evolution of the Solar System",
+      "kept": 12,
+      "available": 36
+    },
+    {
+      "title": "Io (moon)",
+      "kept": 12,
+      "available": 35
+    },
+    {
+      "title": "Kuiper belt",
+      "kept": 12,
+      "available": 35
+    },
+    {
+      "title": "Moons of Saturn",
+      "kept": 12,
+      "available": 35
+    },
+    {
+      "title": "Tiangong space station",
+      "kept": 12,
+      "available": 35
+    },
+    {
+      "title": "Binary star",
+      "kept": 12,
+      "available": 34
+    },
+    {
+      "title": "Curiosity (rover)",
+      "kept": 12,
+      "available": 34
+    },
+    {
+      "title": "Titan (moon)",
+      "kept": 12,
+      "available": 34
+    },
+    {
+      "title": "Cluster II (spacecraft)",
+      "kept": 12,
+      "available": 33
+    },
+    {
+      "title": "Ionosphere",
+      "kept": 12,
+      "available": 33
+    },
+    {
+      "title": "Pluto",
+      "kept": 12,
+      "available": 33
+    },
+    {
+      "title": "Transiting Exoplanet Survey Satellite",
+      "kept": 12,
+      "available": 33
+    },
+    {
+      "title": "InSight",
+      "kept": 12,
+      "available": 32
+    },
+    {
+      "title": "Neptune",
+      "kept": 12,
+      "available": 32
+    },
+    {
+      "title": "Rosetta (spacecraft)",
+      "kept": 12,
+      "available": 32
+    },
+    {
+      "title": "Astrobiology",
+      "kept": 12,
+      "available": 31
+    },
+    {
+      "title": "Chandrayaan-2",
+      "kept": 12,
+      "available": 31
+    },
+    {
+      "title": "Chandrayaan-3",
+      "kept": 12,
+      "available": 31
+    },
+    {
+      "title": "Cosmic ray",
+      "kept": 12,
+      "available": 31
+    },
+    {
+      "title": "Ganymede (moon)",
+      "kept": 12,
+      "available": 31
+    },
+    {
+      "title": "Atmosphere of Venus",
+      "kept": 12,
+      "available": 30
+    },
+    {
+      "title": "Europa Clipper",
+      "kept": 12,
+      "available": 30
+    },
+    {
+      "title": "Juno (spacecraft)",
+      "kept": 12,
+      "available": 30
+    },
+    {
+      "title": "MESSENGER",
+      "kept": 12,
+      "available": 30
+    },
+    {
+      "title": "Anthropic principle",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Dark energy",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Gemini program",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Mars Orbiter Mission",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Mars Reconnaissance Orbiter",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Shenzhou (spacecraft)",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Space weather",
+      "kept": 12,
+      "available": 29
+    },
+    {
+      "title": "Halley's Comet",
+      "kept": 12,
+      "available": 28
+    },
+    {
+      "title": "Meteorite",
+      "kept": 12,
+      "available": 28
+    },
+    {
+      "title": "Sojourner (rover)",
+      "kept": 12,
+      "available": 28
+    },
+    {
+      "title": "Voyager 1",
+      "kept": 12,
+      "available": 28
+    },
+    {
+      "title": "Wide-field Infrared Survey Explorer",
+      "kept": 12,
+      "available": 28
+    },
+    {
+      "title": "4 Vesta",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Andromeda Galaxy",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Ceres (dwarf planet)",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Fermi Gamma-ray Space Telescope",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Lambda-CDM model",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "OSIRIS-REx",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Saturn",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Sputnik 1",
+      "kept": 12,
+      "available": 27
+    },
+    {
+      "title": "Expansion of the universe",
+      "kept": 12,
+      "available": 26
+    },
+    {
+      "title": "Laser Interferometer Gravitational-Wave Observatory",
+      "kept": 12,
+      "available": 26
+    },
+    {
+      "title": "Modified Newtonian dynamics",
+      "kept": 12,
+      "available": 26
+    },
+    {
+      "title": "Multiverse",
+      "kept": 12,
+      "available": 26
+    },
+    {
+      "title": "Copernicus Programme",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Gamma-ray burst",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Geology of the Moon",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Magellan (spacecraft)",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Supermassive black hole",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Virgo interferometer",
+      "kept": 12,
+      "available": 25
+    },
+    {
+      "title": "Asteroid belt",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Gaia (spacecraft)",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Hipparcos",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Mariner 10",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Perseverance (rover)",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Solar wind",
+      "kept": 12,
+      "available": 24
+    },
+    {
+      "title": "Galileo (spacecraft)",
+      "kept": 12,
+      "available": 23
+    },
+    {
+      "title": "Heliosphere",
+      "kept": 12,
+      "available": 23
+    },
+    {
+      "title": "Main sequence",
+      "kept": 12,
+      "available": 23
+    },
+    {
+      "title": "Makemake",
+      "kept": 12,
+      "available": 23
+    },
+    {
+      "title": "Square Kilometre Array",
+      "kept": 12,
+      "available": 23
+    },
+    {
+      "title": "Coronal mass ejection",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Dawn (spacecraft)",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Galaxy formation and evolution",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Miranda (moon)",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Pulsar",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Roscosmos",
+      "kept": 12,
+      "available": 22
+    },
+    {
+      "title": "Aditya-L1",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Callisto (moon)",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Crab Nebula",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Giant-impact hypothesis",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Hayabusa",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Philae (spacecraft)",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Tianwen-1",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Triton (moon)",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "Vostok 1",
+      "kept": 12,
+      "available": 21
+    },
+    {
+      "title": "10 Hygiea",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Geomagnetic storm",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Lucy (spacecraft)",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Polar Satellite Launch Vehicle",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Solar flare",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Soyuz (spacecraft)",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "Ultimate fate of the universe",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "XMM-Newton",
+      "kept": 12,
+      "available": 20
+    },
+    {
+      "title": "BepiColombo",
+      "kept": 12,
+      "available": 19
+    },
+    {
+      "title": "Hayabusa2",
+      "kept": 12,
+      "available": 19
+    },
+    {
+      "title": "Moons of Jupiter",
+      "kept": 12,
+      "available": 19
+    },
+    {
+      "title": "Voyager 2",
+      "kept": 12,
+      "available": 19
+    },
+    {
+      "title": "Voyager program",
+      "kept": 12,
+      "available": 19
+    },
+    {
+      "title": "67P/Churyumov–Gerasimenko",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Atacama Large Millimeter Array",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Chang'e 4",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Eris (dwarf planet)",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Haumea",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Nice model",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Phobos (moon)",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Planetary migration",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Proxima Centauri b",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Psyche (spacecraft)",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Spitzer Space Telescope",
+      "kept": 12,
+      "available": 18
+    },
+    {
+      "title": "Accelerating expansion of the universe",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Big Bang nucleosynthesis",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Chang'e 5",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Fine-tuned universe",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Mars Pathfinder",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Natural satellite",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Parker Solar Probe",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Pioneer 10",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "SMART-1",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Spirit (rover)",
+      "kept": 12,
+      "available": 17
+    },
+    {
+      "title": "Ariel (moon)",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Chang'e 3",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Comet Hale–Bopp",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Comet Shoemaker–Levy 9",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "CryoSat-2",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "MAVEN",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Neil Gehrels Swift Observatory",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Satish Dhawan Space Centre",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Shape of the universe",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Spiral galaxy",
+      "kept": 12,
+      "available": 16
+    },
+    {
+      "title": "Event Horizon Telescope",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "ExoMars",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Friedmann equations",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Late Heavy Bombardment",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Meteor shower",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Oort cloud",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Opportunity (rover)",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Trans-Neptunian object",
+      "kept": 12,
+      "available": 15
+    },
+    {
+      "title": "Buran (spacecraft)",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Charon (moon)",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Gravitational-wave astronomy",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Iapetus (moon)",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "IceCube Neutrino Observatory",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Moons of Neptune",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Observable universe",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Orion Nebula",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Pioneer 11",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Planck (spacecraft)",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Sunspot",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Triangulum Galaxy",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "Type Ia supernova",
+      "kept": 12,
+      "available": 14
+    },
+    {
+      "title": "2 Pallas",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Accretion disk",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Envisat",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Giotto (spacecraft)",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Grand Tack hypothesis",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "HD 209458 b",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Herschel Space Observatory",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Kibō (ISS module)",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Mariner 4",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Mars Global Surveyor",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Reionization",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Tethys (moon)",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Titania (moon)",
+      "kept": 12,
+      "available": 13
+    },
+    {
+      "title": "Vostok programme",
+      "kept": 12,
+      "available": 13
     }
   ]
 }

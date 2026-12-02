@@ -6,7 +6,7 @@
   "agency": "nasa",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "Jupiter and Saturn share many similarities in their primary compositions, both being gas giants composed predominantly of hydrogen and helium [1][2]. By mass, Jupiter's atmosphere is approximately 76% hydrogen and 24% helium, while its denser interior consists of roughly 71% hydrogen, 24% helium, and 5% other elements [1]. Saturn is also thought to be similar in composition to Jupiter based on spectroscopy [1]. However, there are specific differences in their internal and atmospheric makeup: Jupiter's upper atmosphere by volume contains about 90% hydrogen and 10% helium, with the low proportion of helium attributed to the fact that a helium atom is more massive than hydrogen's naturally occurring diatomic molecule, $H_2$ [1]. Furthermore, Jupiter's helium abundance is about 80% that of the Sun due to the precipitation of helium-rich droplets deep in its interior [1]. Saturn features a \"diffuse core\" extending 60% of the way to its surface, composed of an indeterminate gradient of rock and ice toward the center, while its interior is thought to consist of a rocky core surrounded by a deep layer of metallic hydrogen, an intermediate layer of liquid hydrogen and liquid helium, and an outer layer of gas [2][3]. In contrast, Jupiter's internal structure is believed to consist of an outer mantle of fluid metallic hydrogen and a diffuse inner core of denser material [4]. \n\nRegarding atmospheric dynamics, Jupiter's outer atmosphere is divided into a series of latitudinal bands with turbulence and storms along their interacting boundaries, most notably the Great Red Spot—a giant storm recorded since 1831 [4]. Saturn's outer atmosphere is generally bland and lacking in contrast, though long-lived features can appear, and its wind speeds can reach 1,800 kilometers per hour (1,100 miles per hour) [3].",
+  "answer": "Jupiter and Saturn share many similarities in their primary composition, as both are gas giants composed predominantly of hydrogen and helium [1][2]. By mass, Jupiter's atmosphere is approximately 76% hydrogen and 24% helium, and by volume, its upper atmosphere is about 90% hydrogen and 10% helium [1]. Saturn is thought to be similar in composition to Jupiter based on spectroscopy, and its interior and atmosphere are also composed predominantly of hydrogen and helium [1][2]. Both planets possess a helium abundance that is about 80% that of the Sun [1][4]. Furthermore, both atmospheres contain trace amounts of elements such as carbon, oxygen, sulfur, and neon, alongside compounds like ammonia, water vapour, phosphine, hydrogen sulfide, and hydrocarbons [1][4]. \n\nHowever, they differ in several interior and atmospheric characteristics. Jupiter's interior has a composition of roughly 71% hydrogen, 24% helium, and 5% other elements by mass [1]. Its internal structure is believed to consist of an outer mantle of fluid metallic hydrogen and a diffuse inner core of denser material [4]. Saturn features a \"diffuse core\" extending 60% of the way to its surface, composed of an indeterminate gradient of rock and ice toward the center [2]. Alternatively, Saturn's interior is thought to be composed of a rocky core surrounded by a deep layer of metallic hydrogen, an intermediate layer of liquid hydrogen and liquid helium, and an outer layer of gas [3]. \n\nRegarding atmospheric dynamics and features, Jupiter's outer atmosphere is divided into a series of latitudinal bands with turbulence and storms, most notably the Great Red Spot storm recorded since 1831 [4]. In contrast, Saturn's outer atmosphere is generally bland and lacking in contrast, though long-lived features can appear [3]. Wind speeds on Saturn can reach up to 1,800 kilometers per hour (1,100 miles per hour) [3].",
   "sources": [
     {
       "id": 1,
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 97,
+      "chunk_id": 109,
       "title": "Neptune",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Neptune",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 97,
+          "chunk_id": 109,
           "title": "Neptune",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Neptune",
@@ -150,7 +150,7 @@
     {
       "event": "token",
       "data": {
-        "text": " Saturn share many similarities in their primary compositions, both being gas giants composed predominantly of hydrogen and helium ["
+        "text": " Saturn share many similarities in their primary composition, as both are gas giants composed predominantly of hydrogen and helium ["
       }
     },
     {
@@ -162,85 +162,91 @@
     {
       "event": "token",
       "data": {
-        "text": " while its denser interior consists of roughly 71% hydrogen, 24% helium, and 5% other elements [1]."
+        "text": " and by volume, its upper atmosphere is about 90% hydrogen and 10% helium [1]. Saturn is"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " Saturn is also thought to be similar in composition to Jupiter based on spectroscopy [1]. However, there are specific differences in their"
+        "text": " thought to be similar in composition to Jupiter based on spectroscopy, and its interior and atmosphere are also composed predominantly of hydrogen and helium [1"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " internal and atmospheric makeup: Jupiter's upper atmosphere by volume contains about 90% hydrogen and 10% helium,"
+        "text": "][2]. Both planets possess a helium abundance that is about 80% that of the Sun [1][4]. Furthermore, both"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " with the low proportion of helium attributed to the fact that a helium atom is more massive than hydrogen's naturally occurring diatomic molecule"
+        "text": " atmospheres contain trace amounts of elements such as carbon, oxygen, sulfur, and neon, alongside compounds like ammonia, water vapour"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": ", $H_2$ [1]. Furthermore, Jupiter's helium abundance is about 80% that of"
+        "text": ", phosphine, hydrogen sulfide, and hydrocarbons [1][4]. \n\nHowever, they differ in several interior and"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " the Sun due to the precipitation of helium-rich droplets deep in its interior [1]. Saturn features a \"diffuse core\""
+        "text": " atmospheric characteristics. Jupiter's interior has a composition of roughly 71% hydrogen, 24% helium, and 5% other"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " extending 60% of the way to its surface, composed of an indeterminate gradient of rock and ice toward the center,"
+        "text": " elements by mass [1]. Its internal structure is believed to consist of an outer mantle of fluid metallic hydrogen and a diffuse inner"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " while its interior is thought to consist of a rocky core surrounded by a deep layer of metallic hydrogen, an intermediate layer of"
+        "text": " core of denser material [4]. Saturn features a \"diffuse core\" extending 60% of the way to"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " liquid hydrogen and liquid helium, and an outer layer of gas [2][3]. In contrast, Jupiter's internal"
+        "text": " its surface, composed of an indeterminate gradient of rock and ice toward the center [2]. Alternatively, Saturn's interior is thought to be"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " structure is believed to consist of an outer mantle of fluid metallic hydrogen and a diffuse inner core of denser material [4]."
+        "text": " composed of a rocky core surrounded by a deep layer of metallic hydrogen, an intermediate layer of liquid hydrogen and liquid helium, and an"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " \n\nRegarding atmospheric dynamics, Jupiter's outer atmosphere is divided into a series of latitudinal bands with turbulence and storms along their interacting"
+        "text": " outer layer of gas [3]. \n\nRegarding atmospheric dynamics and features, Jupiter's outer atmosphere is divided into a series"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " boundaries, most notably the Great Red Spot—a giant storm recorded since 1831 [4]. Saturn's outer atmosphere"
+        "text": " of latitudinal bands with turbulence and storms, most notably the Great Red Spot storm recorded since 1831 [4]. In contrast,"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " is generally bland and lacking in contrast, though long-lived features can appear, and its wind speeds can reach 1,800 kilometers"
+        "text": " Saturn's outer atmosphere is generally bland and lacking in contrast, though long-lived features can appear [3]. Wind speeds on Saturn can"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " per hour (1,100 miles per hour) [3]."
+        "text": " reach up to 1,800 kilometers per hour (1,100 miles per hour) [3"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]."
       }
     },
     {

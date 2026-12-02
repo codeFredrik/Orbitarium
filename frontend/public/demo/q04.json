@@ -6,11 +6,11 @@
   "agency": "nasa",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "The Perseverance rover explores Mars, including landing in Jezero Crater—chosen for its ancient river delta that may preserve evidence of past microbial life—to search for signs of ancient life and study the planet's geology and climate [1]. Its specific science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking biosignatures by looking for signs of possible past microbial life in those habitable environments, particularly in specific rock types known to preserve signs over time [2]. \n\nTo accomplish its scientific goals, Perseverance carries seven primary scientific instruments, 19 cameras, and two microphones [1]. It has performed various science campaigns across different locations, such as the \"Crater Floor\" campaign where it took remote-sensing measurements of geologic targets in the Séítah unit and collected a core sample in the Crater Floor Fractured Rough [2]. Subsequent campaigns like \"Fan Front\" allowed the rover to access geologic locations at the base of the ancient delta of the Neretva river and ascend the delta, while the fifth campaign (\"Northern Rim\") explores the northern part of the southwestern section of Jezero's rim to study rocks thrown upward from deep down inside Mars after the impact that formed the crater [2].\n\nAdditionally, the rover collects rock and regolith samples for possible return to Earth, having drilled and cached samples for later retrieval [1][2]. It has identified rocks that may have been habitable and, in July 2024, discovered the Cheyava Falls rock containing a \"possible biosignature\" [1].",
+  "answer": "The Perseverance rover explores Mars, specifically landing in Jezero Crater due to its ancient river delta that may preserve evidence of past microbial life [1]. Its main science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking biosignatures in those habitable environments, particularly within specific rock types known to preserve signs over time [2]. \n\nTo accomplish these goals, Perseverance carries seven primary scientific instruments, 19 cameras, and two microphones [1]. It has conducted several science campaigns across different locations:\n- The \"Crater Floor\" campaign involved an arching drive southward to the Séítah unit for remote-sensing measurements of geologic targets, followed by collecting the first core sample in the Crater Floor Fractured Rough [2].\n- The \"Fan Front\" campaign traversed to \"Three Forks\" to access geologic locations at the base of the ancient delta of the Neretva river and ascended the delta by driving up a northwestern valley wall [2].\n- The \"Upper Fan\" and \"Margin Unit\" comprised the third and fourth campaigns [2].\n- The fifth campaign, \"Northern Rim\", explores the northern part of the southwestern section of Jezero's rim to study rocks from deep down inside Mars that were thrown upward when the crater was formed by an impact 3.9 billion years ago [2].\n\nThrough these operations, Perseverance has provided high-resolution panoramas, identified rocks that may have been habitable, and drilled and cached samples for later retrieval [1]. Notably, in July 2024, it discovered the Cheyava Falls rock containing a \"possible biosignature\" [1].",
   "sources": [
     {
       "id": 1,
-      "chunk_id": 2437,
+      "chunk_id": 2467,
       "title": "Perseverance (rover)",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
@@ -22,7 +22,7 @@
     },
     {
       "id": 2,
-      "chunk_id": 2439,
+      "chunk_id": 2469,
       "title": "Perseverance (rover)",
       "section": "Science objectives",
       "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
@@ -34,7 +34,7 @@
     },
     {
       "id": 3,
-      "chunk_id": 2484,
+      "chunk_id": 2479,
       "title": "Curiosity (rover)",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "chunk_id": 2461,
+      "chunk_id": 2371,
       "title": "ExoMars",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/ExoMars",
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 3354,
+      "chunk_id": 3347,
       "title": "Astrobiology",
       "section": "Finding biosignatures on other worlds",
       "url": "https://en.wikipedia.org/wiki/Astrobiology",
@@ -75,7 +75,7 @@
       "data": [
         {
           "id": 1,
-          "chunk_id": 2437,
+          "chunk_id": 2467,
           "title": "Perseverance (rover)",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
@@ -87,7 +87,7 @@
         },
         {
           "id": 2,
-          "chunk_id": 2439,
+          "chunk_id": 2469,
           "title": "Perseverance (rover)",
           "section": "Science objectives",
           "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
@@ -99,7 +99,7 @@
         },
         {
           "id": 3,
-          "chunk_id": 2484,
+          "chunk_id": 2479,
           "title": "Curiosity (rover)",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
@@ -111,7 +111,7 @@
         },
         {
           "id": 4,
-          "chunk_id": 2461,
+          "chunk_id": 2371,
           "title": "ExoMars",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/ExoMars",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 3354,
+          "chunk_id": 3347,
           "title": "Astrobiology",
           "section": "Finding biosignatures on other worlds",
           "url": "https://en.wikipedia.org/wiki/Astrobiology",
@@ -150,79 +150,79 @@
     {
       "event": "token",
       "data": {
-        "text": " rover explores Mars, including landing in Jezero Crater—chosen for its ancient river delta that"
+        "text": " rover explores Mars, specifically landing in Jezero Crater due to its ancient river delta that may preserve evidence"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " may preserve evidence of past microbial life—to search for signs of ancient life and study the planet's geology and climate"
+        "text": " of past microbial life [1]. Its main science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking bios"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " [1]. Its specific science objectives include looking for habitability by identifying past environments capable of supporting microbial life, and seeking bios"
+        "text": "ignatures in those habitable environments, particularly within specific rock types known to preserve signs over time [2]. \n\nTo accomplish these"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "ignatures by looking for signs of possible past microbial life in those habitable environments, particularly in specific rock types known to preserve"
+        "text": " goals, Perseverance carries seven primary scientific instruments, 19 cameras, and two microphones [1]. It has conducted several science campaigns across"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " signs over time [2]. \n\nTo accomplish its scientific goals, Perseverance carries seven primary scientific instruments, 19 cameras,"
+        "text": " different locations:\n- The \"Crater Floor\" campaign involved an arching drive southward to the Séítah unit for remote"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " and two microphones [1]. It has performed various science campaigns across different locations, such as the \"Crater Floor\" campaign where"
+        "text": "-sensing measurements of geologic targets, followed by collecting the first core sample in the Crater Floor Fractured Rough [2].\n- The \"Fan"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " it took remote-sensing measurements of geologic targets in the Séítah unit and collected a core sample in the Crater Floor Fractured Rough"
+        "text": " Front\" campaign traversed to \"Three Forks\" to access geologic locations at the base of the ancient delta of the Neretva river and ascended"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " [2]. Subsequent campaigns like \"Fan Front\" allowed the rover to access geologic locations at the base of the ancient delta of the Ner"
+        "text": " the delta by driving up a northwestern valley wall [2].\n- The \"Upper Fan\" and \"Margin Unit\" comprised"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "etva river and ascend the delta, while the fifth campaign (\"Northern Rim\") explores the northern part of the southwestern section of Jez"
+        "text": " the third and fourth campaigns [2].\n- The fifth campaign, \"Northern Rim\", explores the northern part of the southwestern"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "ero's rim to study rocks thrown upward from deep down inside Mars after the impact that formed the crater [2].\n\n"
+        "text": " section of Jezero's rim to study rocks from deep down inside Mars that were thrown upward when the crater was formed by an"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "Additionally, the rover collects rock and regolith samples for possible return to Earth, having drilled and cached samples for later retrieval [1]["
+        "text": " impact 3.9 billion years ago [2].\n\nThrough these operations, Perseverance has provided high-resolution panoramas, identified rocks that may"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "2]. It has identified rocks that may have been habitable and, in July 2024, discovered the Cheyava"
+        "text": " have been habitable, and drilled and cached samples for later retrieval [1]. Notably, in July 2024, it discovered the"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " Falls rock containing a \"possible biosignature\" [1]."
+        "text": " Cheyava Falls rock containing a \"possible biosignature\" [1]."
       }
     },
     {

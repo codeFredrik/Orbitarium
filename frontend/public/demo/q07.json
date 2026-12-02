@@ -1,0 +1,228 @@
+{
+  "id": "q07",
+  "question": "Why is there a tension between different measurements of the Hubble constant?",
+  "kind": "answer",
+  "category": "cosmology",
+  "agency": "multi",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "The value of the Hubble constant cannot be measured directly, but is instead derived from a combination of astronomical observations and model-dependent assumptions [1]. Over many decades, increasingly accurate observations and new models have led to two sets of highly precise values that do not agree with one another, a difference known as the \"Hubble tension\" [1].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 1535,
+      "title": "Hubble tension",
+      "section": "Determining the Hubble constant",
+      "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Determining_the_Hubble_constant",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 2019,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "score": 0.729
+    },
+    {
+      "id": 2,
+      "chunk_id": 1539,
+      "title": "Hubble tension",
+      "section": "Other kinds of measurements",
+      "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Other_kinds_of_measurements",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 2019,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "score": 0.725
+    },
+    {
+      "id": 3,
+      "chunk_id": 1524,
+      "title": "Hubble's law",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Hubble%27s_law",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1929,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "score": 0.662
+    },
+    {
+      "id": 4,
+      "chunk_id": 1512,
+      "title": "Expansion of the universe",
+      "section": "History of the concept",
+      "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1929,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.658
+    },
+    {
+      "id": 5,
+      "chunk_id": 1514,
+      "title": "Expansion of the universe",
+      "section": "Structure of cosmic expansion",
+      "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+      "category": "cosmology",
+      "agency": "multi",
+      "year": 1929,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.644
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 1535,
+          "title": "Hubble tension",
+          "section": "Determining the Hubble constant",
+          "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Determining_the_Hubble_constant",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 2019,
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "score": 0.729
+        },
+        {
+          "id": 2,
+          "chunk_id": 1539,
+          "title": "Hubble tension",
+          "section": "Other kinds of measurements",
+          "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Other_kinds_of_measurements",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 2019,
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "score": 0.725
+        },
+        {
+          "id": 3,
+          "chunk_id": 1524,
+          "title": "Hubble's law",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Hubble%27s_law",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1929,
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Raisinbread.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "score": 0.662
+        },
+        {
+          "id": 4,
+          "chunk_id": 1512,
+          "title": "Expansion of the universe",
+          "section": "History of the concept",
+          "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1929,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.658
+        },
+        {
+          "id": 5,
+          "chunk_id": 1514,
+          "title": "Expansion of the universe",
+          "section": "Structure of cosmic expansion",
+          "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+          "category": "cosmology",
+          "agency": "multi",
+          "year": 1929,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/960px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.644
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The value"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of the Hubble constant cannot be measured directly, but is instead derived from a combination of"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " astronomical observations and model-dependent assumptions [1]. Over many decades, increasingly accurate observations and new models have led to two sets of highly precise"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " values that do not agree with one another, a difference known as the \"Hubble tension\" [1]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "Hubble tension",
+            "section": "Determining the Hubble constant",
+            "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Determining_the_Hubble_constant",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.729
+          },
+          {
+            "citation_id": 2,
+            "title": "Hubble tension",
+            "section": "Other kinds of measurements",
+            "url": "https://en.wikipedia.org/wiki/Hubble%27s_law#Other_kinds_of_measurements",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.725
+          },
+          {
+            "citation_id": 3,
+            "title": "Hubble's law",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Hubble%27s_law",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.662
+          },
+          {
+            "citation_id": 4,
+            "title": "Expansion of the universe",
+            "section": "History of the concept",
+            "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.658
+          },
+          {
+            "citation_id": 5,
+            "title": "Expansion of the universe",
+            "section": "Structure of cosmic expansion",
+            "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.644
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}

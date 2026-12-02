@@ -6,11 +6,11 @@
   "agency": "esa",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "The evidence that dark energy is accelerating the expansion of the universe comes from several independent lines of observation:\n\n* **Type Ia Supernovae:** The first observational evidence came from measurements of Type Ia supernovae [2][3]. Because these supernovae have constant luminosity and act as standard candles, their observed brightness can be used to accurately measure distances [2][3]. Comparing these distances to their cosmological redshifts (which measure recession speed) revealed that distant galaxies are moving away from one another at an accelerating rate, contrary to the previous expectation that mutual gravitational attraction would cause expansion to slow [2][3]. \n* **Confirmatory Observations:** Additional confirmatory evidence supporting the existence of dark energy and its effect on expansion has been found through baryon acoustic oscillations (BAO) and analyses of the clustering of galaxies [3]. Furthermore, high-precision observations from the Planck spacecraft, the Supernova Legacy Survey (SNLS), and datasets combining BAO, the cosmic microwave background (CMB), weak lensing, and supernovae have provided consistent empirical support within the framework of the Lambda-CDM model [2][4].",
+  "answer": "The evidence that dark energy is driving the accelerating expansion of the universe comes from several independent lines of observational research:\n\n* **Supernovae Measurements:** The initial observational evidence came from measurements of Type Ia supernovae by two independent projects in 1998, the Supernova Cosmology Project and the High-Z Supernova Search Team [2][3]. Because Type Ia supernovae have a nearly constant intrinsic brightness (acting as standard candles), their observed brightness can be used to accurately measure their distance [2][3]. Comparing these distances to their cosmological redshifts—which measure how fast they are receding—demonstrated that distant objects are moving away from one another at an accelerating rate, contrary to the expected deceleration from gravitational attraction [2][3]. \n* **Cosmological Datasets and Structures:** Confirmatory evidence has been found through baryon acoustic oscillations, analyses of the clustering of galaxies, and the cosmic microwave background (CMB) [3][4].\n* **High-Precision Surveys:** As of 2026, the Lambda-CDM model remains consistent with increasingly rigorous observations from missions and surveys such as the Planck spacecraft, the Supernova Legacy Survey (SNLS), and the Hubble Space Telescope Higher-Z Team, which indicate dark energy has been present for at least 9 billion years [4]. Furthermore, analysis combining baryon acoustic oscillations from the Dark Energy Spectroscopic Instrument (DESI) collaboration with CMB, weak lensing, and supernovae datasets has discovered evidence for evolving dark energy with a significance ranging from 2.8 to 4.2σ, suggesting its density is slowly decreasing with time [4].",
   "sources": [
     {
       "id": 1,
-      "chunk_id": 1479,
+      "chunk_id": 1515,
       "title": "Expansion of the universe",
       "section": "Dynamics of cosmic expansion",
       "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
@@ -22,7 +22,7 @@
     },
     {
       "id": 2,
-      "chunk_id": 1463,
+      "chunk_id": 1475,
       "title": "Dark energy",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Dark_energy",
@@ -34,7 +34,7 @@
     },
     {
       "id": 3,
-      "chunk_id": 1511,
+      "chunk_id": 1543,
       "title": "Accelerating expansion of the universe",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "chunk_id": 1471,
+      "chunk_id": 1483,
       "title": "Dark energy",
       "section": "Change in expansion over time",
       "url": "https://en.wikipedia.org/wiki/Dark_energy",
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 1499,
+      "chunk_id": 1427,
       "title": "Big Bang",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Big_Bang",
@@ -75,7 +75,7 @@
       "data": [
         {
           "id": 1,
-          "chunk_id": 1479,
+          "chunk_id": 1515,
           "title": "Expansion of the universe",
           "section": "Dynamics of cosmic expansion",
           "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
@@ -87,7 +87,7 @@
         },
         {
           "id": 2,
-          "chunk_id": 1463,
+          "chunk_id": 1475,
           "title": "Dark energy",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Dark_energy",
@@ -99,7 +99,7 @@
         },
         {
           "id": 3,
-          "chunk_id": 1511,
+          "chunk_id": 1543,
           "title": "Accelerating expansion of the universe",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
@@ -111,7 +111,7 @@
         },
         {
           "id": 4,
-          "chunk_id": 1471,
+          "chunk_id": 1483,
           "title": "Dark energy",
           "section": "Change in expansion over time",
           "url": "https://en.wikipedia.org/wiki/Dark_energy",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 1499,
+          "chunk_id": 1427,
           "title": "Big Bang",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Big_Bang",
@@ -150,55 +150,79 @@
     {
       "event": "token",
       "data": {
-        "text": " that dark energy is accelerating the expansion of the universe comes from several independent lines of observation"
+        "text": " that dark energy is driving the accelerating expansion of the universe comes from several independent lines of observational"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": ":\n\n* **Type Ia Supernovae:** The first observational evidence came from measurements of Type Ia supernovae [2][3]. Because these supernovae"
+        "text": " research:\n\n* **Supernovae Measurements:** The initial observational evidence came from measurements of Type Ia supernovae by two independent projects in"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " have constant luminosity and act as standard candles, their observed brightness can be used to accurately measure distances [2][3]. Comparing these distances to"
+        "text": " 1998, the Supernova Cosmology Project and the High-Z Supernova Search Team [2][3]. Because Type Ia"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " their cosmological redshifts (which measure recession speed) revealed that distant galaxies are moving away from one another at an accelerating rate,"
+        "text": " supernovae have a nearly constant intrinsic brightness (acting as standard candles), their observed brightness can be used to accurately measure their distance [2"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " contrary to the previous expectation that mutual gravitational attraction would cause expansion to slow [2][3]. \n* **Confirmatory Observations"
+        "text": "][3]. Comparing these distances to their cosmological redshifts—which measure how fast they are receding—demonstrated that distant objects are moving away from one"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": ":** Additional confirmatory evidence supporting the existence of dark energy and its effect on expansion has been found through baryon acoustic oscillations (BAO)"
+        "text": " another at an accelerating rate, contrary to the expected deceleration from gravitational attraction [2][3]. \n* **Cos"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " and analyses of the clustering of galaxies [3]. Furthermore, high-precision observations from the Planck spacecraft, the Supernova Legacy Survey ("
+        "text": "mological Datasets and Structures:** Confirmatory evidence has been found through baryon acoustic oscillations, analyses of the clustering of"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "SNLS), and datasets combining BAO, the cosmic microwave background (CMB), weak lensing, and supernovae have provided consistent empirical"
+        "text": " galaxies, and the cosmic microwave background (CMB) [3][4].\n* **High-Precision Surveys:** As of 2"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " support within the framework of the Lambda-CDM model [2][4]."
+        "text": "026, the Lambda-CDM model remains consistent with increasingly rigorous observations from missions and surveys such as the Planck spacecraft"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ", the Supernova Legacy Survey (SNLS), and the Hubble Space Telescope Higher-Z Team, which indicate dark energy has been present for at"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " least 9 billion years [4]. Furthermore, analysis combining baryon acoustic oscillations from the Dark Energy Spectroscopic Instrument (DES"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "I) collaboration with CMB, weak lensing, and supernovae datasets has discovered evidence for evolving dark energy with a significance ranging from 2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".8 to 4.2σ, suggesting its density is slowly decreasing with time [4]."
       }
     },
     {

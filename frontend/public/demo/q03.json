@@ -1,0 +1,270 @@
+{
+  "id": "q03",
+  "question": "What did the Apollo 11 mission accomplish on the Moon?",
+  "kind": "answer",
+  "category": "missions",
+  "agency": "nasa",
+  "status": "success",
+  "model": "gemini-3.5-flash-lite",
+  "answer": "The Apollo 11 mission accomplished the first human landing on the Moon, with Commander Neil Armstrong and Lunar Module Pilot Edwin \"Buzz\" Aldrin landing their Lunar Module, *Eagle*, in the Sea of Tranquility (Mare Tranquillitatis) on July 20, 1969 [1][2][3]. Armstrong became the first human to walk on the lunar surface, followed nineteen minutes later by Aldrin [1]. \n\nDuring their time on the surface, the astronauts:\n* Spent approximately two and a half hours walking on the surface [1].\n* Planted an American flag [1].\n* Spoke with President Richard Nixon in the White House [1].\n* Deployed scientific instruments that continued returning data for years afterwards [1][3].\n* Collected 21.5 kg (47.5 lb) of lunar material [1] (part of the overall lunar samples returned by the mission, which led to the identification of three previously unrecognized minerals [3]).\n* Spent more than 21 hours on the lunar surface before rejoining Command Module Pilot Michael Collins in lunar orbit and returning safely to Earth [1].",
+  "sources": [
+    {
+      "id": 1,
+      "chunk_id": 2407,
+      "title": "Apollo 11",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 1969,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.731
+    },
+    {
+      "id": 2,
+      "chunk_id": 2419,
+      "title": "Apollo program",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Apollo_program",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 1961,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Apollo_program.svg/960px-Apollo_program.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.726
+    },
+    {
+      "id": 3,
+      "chunk_id": 2408,
+      "title": "Apollo 11",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 1969,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.725
+    },
+    {
+      "id": 4,
+      "chunk_id": 122,
+      "title": "Moon",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "category": "solar_system",
+      "agency": "multi",
+      "year": null,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/960px-FullMoon2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.692
+    },
+    {
+      "id": 5,
+      "chunk_id": 2420,
+      "title": "Apollo program",
+      "section": "Overview",
+      "url": "https://en.wikipedia.org/wiki/Apollo_program",
+      "category": "missions",
+      "agency": "nasa",
+      "year": 1961,
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Apollo_program.svg/960px-Apollo_program.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "score": 0.597
+    }
+  ],
+  "events": [
+    {
+      "event": "sources",
+      "data": [
+        {
+          "id": 1,
+          "chunk_id": 2407,
+          "title": "Apollo 11",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Apollo_11",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 1969,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.731
+        },
+        {
+          "id": 2,
+          "chunk_id": 2419,
+          "title": "Apollo program",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Apollo_program",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 1961,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Apollo_program.svg/960px-Apollo_program.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.726
+        },
+        {
+          "id": 3,
+          "chunk_id": 2408,
+          "title": "Apollo 11",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Apollo_11",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 1969,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.725
+        },
+        {
+          "id": 4,
+          "chunk_id": 122,
+          "title": "Moon",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Moon",
+          "category": "solar_system",
+          "agency": "multi",
+          "year": null,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/960px-FullMoon2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.692
+        },
+        {
+          "id": 5,
+          "chunk_id": 2420,
+          "title": "Apollo program",
+          "section": "Overview",
+          "url": "https://en.wikipedia.org/wiki/Apollo_program",
+          "category": "missions",
+          "agency": "nasa",
+          "year": 1961,
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Apollo_program.svg/960px-Apollo_program.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "score": 0.597
+        }
+      ]
+    },
+    {
+      "event": "status",
+      "data": {
+        "text": "Consulting the observatory archives with Gemini..."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The Apollo"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " 11 mission accomplished the first human landing on the Moon, with Commander Neil Armstrong and Lunar"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Module Pilot Edwin \"Buzz\" Aldrin landing their Lunar Module, *Eagle*, in the Sea of Tranquility (Mare Tranquill"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "itatis) on July 20, 1969 [1][2][3]. Armstrong became the first human to"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " walk on the lunar surface, followed nineteen minutes later by Aldrin [1]. \n\nDuring their time on the surface, the astronauts:"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n* Spent approximately two and a half hours walking on the surface [1].\n* Planted an American flag [1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "].\n* Spoke with President Richard Nixon in the White House [1].\n* Deployed scientific instruments that continued returning"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " data for years afterwards [1][3].\n* Collected 21.5 kg (47.5 lb"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ") of lunar material [1] (part of the overall lunar samples returned by the mission, which led to the identification"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of three previously unrecognized minerals [3]).\n* Spent more than 21 hours on the lunar surface before rejoining Command Module Pilot Michael Collins"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " in lunar orbit and returning safely to Earth [1]."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "sources": [
+          {
+            "citation_id": 1,
+            "title": "Apollo 11",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Apollo_11",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.731
+          },
+          {
+            "citation_id": 2,
+            "title": "Apollo program",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Apollo_program",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.726
+          },
+          {
+            "citation_id": 3,
+            "title": "Apollo 11",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Apollo_11",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.725
+          },
+          {
+            "citation_id": 4,
+            "title": "Moon",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Moon",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.692
+          },
+          {
+            "citation_id": 5,
+            "title": "Apollo program",
+            "section": "Overview",
+            "url": "https://en.wikipedia.org/wiki/Apollo_program",
+            "era": "",
+            "region": "",
+            "approx_years": "",
+            "score": 0.597
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "status": "success"
+      }
+    }
+  ]
+}

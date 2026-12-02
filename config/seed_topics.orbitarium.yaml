@@ -837,10 +837,16 @@
   year: 1929
 
 - title: "Hubble tension"
-  wiki_page: "Hubble_tension"
+  wiki_page: "Hubble's_law"
   category: "cosmology"
   agency: "multi"
   year: 2019
+  include_sections:
+    - "Determining the Hubble constant"
+    - "Precision cosmology and the Hubble tension"
+    - "Reducing systematic errors"
+    - "Other kinds of measurements"
+    - "Possible resolutions of the Hubble tension"
 
 - title: "Accelerating expansion of the universe"
   wiki_page: "Accelerating_expansion_of_the_universe"

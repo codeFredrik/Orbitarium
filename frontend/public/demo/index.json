@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T07:12:55+00:00",
+  "generated_at": "2026-12-02T05:36:28+00:00",
   "model": "gemini-3.5-flash-lite",
   "questions": [
     {
@@ -15,6 +15,13 @@
       "question": "What evidence suggests Europa may harbor a subsurface ocean beneath its ice shell?",
       "kind": "answer",
       "category": "solar_system",
+      "agency": "nasa"
+    },
+    {
+      "id": "q03",
+      "question": "What did the Apollo 11 mission accomplish on the Moon?",
+      "kind": "answer",
+      "category": "missions",
       "agency": "nasa"
     },
     {
@@ -37,6 +44,13 @@
       "kind": "answer",
       "category": "cosmology",
       "agency": "esa"
+    },
+    {
+      "id": "q07",
+      "question": "Why is there a tension between different measurements of the Hubble constant?",
+      "kind": "answer",
+      "category": "cosmology",
+      "agency": "multi"
     },
     {
       "id": "q08",

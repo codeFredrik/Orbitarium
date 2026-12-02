@@ -21,6 +21,7 @@ from email.utils import parsedate_to_datetime
 from collections import Counter
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
+from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Inject system certificate store for Windows SSL reliability
@@ -318,29 +319,105 @@ def split_section_into_chunks(
     return chunks
 
 
+def _make_chunk(
+    topic_meta: Dict[str, Any],
+    facet_fields: List[str],
+    doc_data: Dict[str, Any],
+    section_title: str,
+    chunk_text: str,
+    url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Builds one chunk dict from a topic and a passage."""
+    chunk_dict = {
+        "title": topic_meta["title"],
+        "section": section_title,
+        "url": url or doc_data["fullurl"],
+    }
+    # Carry every facet field defined by the active domain config.
+    for field in facet_fields:
+        chunk_dict[field] = topic_meta.get(field)
+    chunk_dict["year"] = topic_meta.get("year")
+    chunk_dict["image_url"] = doc_data.get("image_url")
+    chunk_dict["text"] = chunk_text
+    return chunk_dict
+
+
+def section_url(fullurl: str, section_title: str) -> str:
+    """Article URL plus a MediaWiki anchor for the section heading."""
+    anchor = quote(section_title.strip().replace(" ", "_"), safe="")
+    return f"{fullurl}#{anchor}"
+
+
 def process_topic(
     topic_meta: Dict[str, Any],
     max_chunks_per_topic: int = 14,
     cache_dir: Optional[Path] = None,
     refresh: bool = False,
-) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+) -> Tuple[List[Dict[str, Any]], Optional[str], int]:
     """
     Fetches, cleans, and chunks a single topic.
 
-    Returns (chunks, skip_reason). skip_reason is None on success; otherwise it
-    names why the topic was unusable (missing, disambiguation, empty_extract,
-    fewer_than_2_chunks, ...). Never raises for a single bad topic.
+    Returns (chunks, skip_reason, available). skip_reason is None on success;
+    otherwise it names why the topic was unusable (missing, disambiguation,
+    empty_extract, fewer_than_2_chunks, section_not_found: <title>, ...).
+    ``available`` is how many chunks the article could contribute before the
+    ``max_chunks_per_topic`` cap, so callers can report truncated articles.
+
+    When the entry lists ``include_sections``, only those section titles are
+    used (exact match after trimming, any heading level), the resulting chunks
+    are exempt from ``max_chunks_per_topic``, and each chunk URL is anchored to
+    its section. A listed section that is absent skips the whole entry instead
+    of raising. Entries without ``include_sections`` keep the original
+    all-sections behaviour exactly.
+
+    Never raises for a single bad topic.
     """
     wiki_page = topic_meta.get("wiki_page") or topic_meta["title"].replace(" ", "_")
     doc_data = fetch_wikipedia_extract(wiki_page, cache_dir=cache_dir, refresh=refresh)
     if "error" in doc_data:
-        return [], doc_data["error"]
+        return [], doc_data["error"], 0
     if not doc_data.get("extract"):
-        return [], "empty_extract"
+        return [], "empty_extract", 0
 
     facet_fields = [facet.metadata_field for facet in get_domain().facets]
     sections = split_into_sections(doc_data["extract"])
+
+    include_sections = [
+        str(title).strip()
+        for title in (topic_meta.get("include_sections") or [])
+        if str(title).strip()
+    ]
+    if include_sections:
+        text_by_title: Dict[str, str] = {}
+        for sec in sections:
+            text_by_title.setdefault(sec["section"].strip(), sec["text"])
+
+        for wanted_title in include_sections:
+            if wanted_title not in text_by_title:
+                return [], f"section_not_found: {wanted_title}", 0
+
+        chunks: List[Dict[str, Any]] = []
+        for wanted_title in include_sections:
+            chunk_url = section_url(doc_data["fullurl"], wanted_title)
+            for chunk_text in split_section_into_chunks(text_by_title[wanted_title]):
+                chunks.append(
+                    _make_chunk(
+                        topic_meta,
+                        facet_fields,
+                        doc_data,
+                        wanted_title,
+                        chunk_text,
+                        url=chunk_url,
+                    )
+                )
+
+        available = len(chunks)
+        if len(chunks) < 2:
+            return [], "fewer_than_2_chunks", available
+        return chunks, None, available
+
     chunks = []
+    available = 0
 
     for sec in sections:
         sec_title = sec["section"]
@@ -348,28 +425,54 @@ def process_topic(
         text_chunks = split_section_into_chunks(sec_text)
 
         for chunk_text in text_chunks:
-            chunk_dict = {
-                "title": topic_meta["title"],
-                "section": sec_title,
-                "url": doc_data["fullurl"],
-            }
-            # Carry every facet field defined by the active domain config.
-            for field in facet_fields:
-                chunk_dict[field] = topic_meta.get(field)
-            chunk_dict["year"] = topic_meta.get("year")
-            chunk_dict["image_url"] = doc_data.get("image_url")
-            chunk_dict["text"] = chunk_text
-            chunks.append(chunk_dict)
+            available += 1
             if len(chunks) >= max_chunks_per_topic:
-                break
-        if len(chunks) >= max_chunks_per_topic:
-            break
+                continue
+            chunks.append(
+                _make_chunk(topic_meta, facet_fields, doc_data, sec_title, chunk_text)
+            )
 
     # Validation: a topic that cannot yield at least 2 chunks is skipped.
     if len(chunks) < 2:
-        return [], "fewer_than_2_chunks"
+        return [], "fewer_than_2_chunks", available
 
-    return chunks, None
+    return chunks, None, available
+
+
+def _normalise_text(text: str) -> str:
+    """Whitespace-normalised text used as the duplicate key."""
+    return " ".join(str(text or "").split())
+
+
+def dedupe_chunks(
+    chunks: List[Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
+    """
+    Drops chunks whose whitespace-normalised text was already seen earlier.
+
+    Keeps the first occurrence in the given (seed) order and records every drop
+    as {title, section, kept_title}, where kept_title is the title of the chunk
+    whose text survived.
+    """
+    seen: Dict[str, str] = {}
+    kept: List[Dict[str, Any]] = []
+    dropped: List[Dict[str, str]] = []
+
+    for chunk in chunks:
+        key = _normalise_text(chunk.get("text", ""))
+        if key in seen:
+            dropped.append(
+                {
+                    "title": chunk.get("title", ""),
+                    "section": chunk.get("section", ""),
+                    "kept_title": seen[key],
+                }
+            )
+            continue
+        seen[key] = chunk.get("title", "")
+        kept.append(chunk)
+
+    return kept, dropped
 
 
 def simple_tokenize(text: str) -> List[str]:
@@ -465,6 +568,8 @@ def build_ingest_report(
     skipped: List[Dict[str, Any]],
     under_3_chunks: List[Dict[str, Any]],
     dry_run: bool,
+    duplicates_dropped: Optional[List[Dict[str, str]]] = None,
+    truncated_articles: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Builds the JSON-serializable payload written to ingest_report.json."""
     chunks_per_facet: Dict[str, Dict[str, int]] = {}
@@ -489,6 +594,8 @@ def build_ingest_report(
         "chunks_per_facet": chunks_per_facet,
         "topics_skipped": skipped,
         "topics_under_3_chunks": under_3_chunks,
+        "duplicates_dropped": list(duplicates_dropped or []),
+        "truncated_articles": list(truncated_articles or []),
     }
 
 
@@ -520,9 +627,14 @@ def main():
     facet_fields = [facet.metadata_field for facet in domain.facets]
     print(f"[Ingest] Domain: {domain.app.name}; facet fields: {', '.join(facet_fields)}")
 
-    all_chunks = []
+    all_chunks: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = []
     under_3_chunks: List[Dict[str, Any]] = []
+    truncated: List[Dict[str, Any]] = []
+    chunks_by_index: List[List[Dict[str, Any]]] = [[] for _ in topics]
+    skips_by_index: Dict[int, Dict[str, Any]] = {}
+    under3_by_index: Dict[int, Dict[str, Any]] = {}
+    truncated_by_index: Dict[int, Dict[str, Any]] = {}
     page_cache_dir = out_dir / PAGE_CACHE_SUBDIR
     print(f"[Ingest] Page cache: {page_cache_dir} (refresh={args.refresh})")
     print(f"[Ingest] Fetching and chunking {len(topics)} topics with {args.workers} workers...")
@@ -530,36 +642,64 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(process_topic, t, args.max_chunks, page_cache_dir, args.refresh): t
-            for t in topics
+            executor.submit(process_topic, t, args.max_chunks, page_cache_dir, args.refresh): (index, t)
+            for index, t in enumerate(topics)
         }
         completed_count = 0
         for future in as_completed(futures):
-            topic = futures[future]
+            index, topic = futures[future]
             title = topic.get("title", "<unknown>")
             try:
-                topic_chunks, skip_reason = future.result()
+                topic_chunks, skip_reason, available = future.result()
             except Exception as e:
                 # Defensive: a single bad topic must never abort the whole ingest.
                 print(f"[Error] Failed processing {title}: {e}")
-                skipped.append({"title": title, "reason": f"exception: {e}"})
-                topic_chunks, skip_reason = [], None
+                skips_by_index[index] = {"title": title, "reason": f"exception: {e}"}
+                topic_chunks, skip_reason, available = [], None, 0
 
             if skip_reason:
                 print(f"[Skip] {title}: {skip_reason}")
-                skipped.append({"title": title, "reason": skip_reason})
+                skips_by_index[index] = {"title": title, "reason": skip_reason}
             elif topic_chunks and len(topic_chunks) < 3:
-                under_3_chunks.append({"title": title, "chunks": len(topic_chunks)})
+                under3_by_index[index] = {"title": title, "chunks": len(topic_chunks)}
 
             if topic_chunks:
-                all_chunks.extend(topic_chunks)
+                chunks_by_index[index] = topic_chunks
+                if available > len(topic_chunks):
+                    truncated_by_index[index] = {
+                        "title": title,
+                        "kept": len(topic_chunks),
+                        "available": available,
+                    }
 
             completed_count += 1
             if completed_count % 30 == 0 or completed_count == len(topics):
-                print(f"[Ingest] Progress: {completed_count}/{len(topics)} topics processed ({len(all_chunks)} chunks total)")
+                running_total = sum(len(group) for group in chunks_by_index)
+                print(
+                    f"[Ingest] Progress: {completed_count}/{len(topics)} topics processed "
+                    f"({running_total} chunks total)"
+                )
+
+    # Reassemble in seed order so duplicate resolution is deterministic.
+    for group in chunks_by_index:
+        all_chunks.extend(group)
+    skipped = [skips_by_index[index] for index in sorted(skips_by_index)]
+    under_3_chunks = [under3_by_index[index] for index in sorted(under3_by_index)]
+    truncated = sorted(
+        (truncated_by_index[index] for index in sorted(truncated_by_index)),
+        key=lambda item: (-(item["available"] - item["kept"]), item["title"]),
+    )
 
     fetch_duration = time.time() - start_fetch
     print(f"[Ingest] Ingestion completed in {fetch_duration:.1f}s. Total chunks extracted: {len(all_chunks)}")
+
+    # Drop exact duplicate passages, keeping the first occurrence in seed order.
+    chunks_before_dedupe = len(all_chunks)
+    all_chunks, duplicates_dropped = dedupe_chunks(all_chunks)
+    print(
+        f"[Ingest] Deduplicated passages: kept {len(all_chunks)} of {chunks_before_dedupe} "
+        f"({len(duplicates_dropped)} dropped)"
+    )
 
     # Always write the report, including for dry runs and fully failed runs.
     report = build_ingest_report(
@@ -571,6 +711,8 @@ def main():
         skipped=skipped,
         under_3_chunks=under_3_chunks,
         dry_run=args.dry_run,
+        duplicates_dropped=duplicates_dropped,
+        truncated_articles=truncated,
     )
     report_path = out_dir / "ingest_report.json"
     with open(report_path, "w", encoding="utf-8") as f:

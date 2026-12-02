@@ -6,7 +6,7 @@
   "agency": "nasa",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "Scientific consensus and evidence supporting the existence of a subsurface ocean beneath Europa's ice shell include the following:\n\n* **Theoretical and Tidal Considerations:** The scientific consensus is that a layer of liquid water is maintained beneath Europa's surface by heat generated from tidal flexing, which is a consequence of Europa's slightly eccentric orbit and orbital resonance with other Galilean moons [1]. \n* **Imaging Analysis:** Galileo imaging team members argue for a subsurface ocean based on their analysis of Voyager and Galileo images [1]. A prime example cited by some is \"chaos terrain,\" which is interpreted by certain researchers as a region where the subsurface ocean has melted through the icy crust [1]. Additionally, the apparent youth and smoothness of Europa's surface—lack of large-scale features like mountains or craters—are attributed to a subsurface water ocean [2].\n* **Plumes and Gas Detection:** The Hubble Space Telescope detected water vapor plumes similar to those observed on Saturn's moon Enceladus, which are thought to result from erupting cryogeysers [2]. Supporting evidence of water plume activity was also provided by an updated analysis of data from the Galileo space probe [2].\n* **Surface Chemistry:** Sea salt from a subsurface ocean may coat certain geological features on the moon, suggesting that the ocean interacts with the sea floor [2]. Furthermore, the predominant model indicates that tidal flexing drives ice movement similar to plate tectonics, which absorbs chemicals from the surface down into the ocean below [2].",
+  "answer": "Scientific consensus indicates that a layer of liquid water exists beneath Europa's surface, maintained in a liquid state by heat generated from tidal flexing due to Europa's slightly eccentric orbit and orbital resonance with other Galilean moons [1]. \n\nSeveral key pieces of evidence suggest the presence of this subsurface ocean:\n* **Theoretical and Imaging Analysis:** Galileo imaging team members argue for the ocean's existence based on analyses of Voyager and Galileo images [1]. A prominent example is \"chaos terrain,\" which some interpret as regions where the subsurface ocean has melted through the icy crust, though this interpretation remains controversial [1].\n* **Surface Youth and Smoothness:** Europa possesses a pale, geologically young, and smooth surface striated by light tan cracks and streaks, lacking large-scale features like mountains or craters [2]. This apparent youth and smoothness are attributed to the subsurface water ocean [2].\n* **Plume Activity:** The Hubble Space Telescope detected water vapor plumes thought to be caused by erupting cryogeysers, and astronomers provided supporting evidence of this activity based on updated analyses of data from the Galileo space probe [2].\n* **Geological Interactions:** The presence of a water ocean could drive ice movement similar to plate tectonics, absorbing surface chemicals into the ocean below, while sea salt coating certain geological features suggests interactions between the ocean and the sea floor [2].",
   "sources": [
     {
       "id": 1,
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "chunk_id": 178,
+      "chunk_id": 190,
       "title": "Callisto (moon)",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 2736,
+      "chunk_id": 2741,
       "title": "Europa Clipper",
       "section": "Objectives",
       "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
@@ -111,7 +111,7 @@
         },
         {
           "id": 4,
-          "chunk_id": 178,
+          "chunk_id": 190,
           "title": "Callisto (moon)",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 2736,
+          "chunk_id": 2741,
           "title": "Europa Clipper",
           "section": "Objectives",
           "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
@@ -144,79 +144,73 @@
     {
       "event": "token",
       "data": {
-        "text": "Scientific consensus"
+        "text": "Scientific consensus indicates that a layer of liquid water exists beneath Europa's surface"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " and evidence supporting the existence of a subsurface ocean beneath Europa's ice shell include the"
+        "text": ", maintained in a liquid state by heat generated from tidal flexing due to Europa's slightly eccentric orbit and orbital resonance with other"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " following:\n\n* **Theoretical and Tidal Considerations:** The scientific consensus is that a layer of liquid water is maintained beneath Europa's surface"
+        "text": " Galilean moons [1]. \n\nSeveral key pieces of evidence suggest the presence of this subsurface ocean:\n* **Theoretical and"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " by heat generated from tidal flexing, which is a consequence of Europa's slightly eccentric orbit and orbital resonance with other Galilean moons [1]."
+        "text": " Imaging Analysis:** Galileo imaging team members argue for the ocean's existence based on analyses of Voyager and Galileo images [1"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " \n* **Imaging Analysis:** Galileo imaging team members argue for a subsurface ocean based on their analysis of Voyager and Galileo images ["
+        "text": "]. A prominent example is \"chaos terrain,\" which some interpret as regions where the subsurface ocean has melted through the icy crust"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "1]. A prime example cited by some is \"chaos terrain,\" which is interpreted by certain researchers as a region where the subsurface"
+        "text": ", though this interpretation remains controversial [1].\n* **Surface Youth and Smoothness:** Europa possesses a pale, geologically"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " ocean has melted through the icy crust [1]. Additionally, the apparent youth and smoothness of Europa's surface—lack of"
+        "text": " young, and smooth surface striated by light tan cracks and streaks, lacking large-scale features like mountains or craters [2"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " large-scale features like mountains or craters—are attributed to a subsurface water ocean [2].\n* **Plumes and Gas Detection"
+        "text": "]. This apparent youth and smoothness are attributed to the subsurface water ocean [2].\n* **Plume Activity:** The Hubble Space"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": ":** The Hubble Space Telescope detected water vapor plumes similar to those observed on Saturn's moon Enceladus, which are thought to result"
+        "text": " Telescope detected water vapor plumes thought to be caused by erupting cryogeysers, and astronomers provided supporting evidence of this"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " from erupting cryogeysers [2]. Supporting evidence of water plume activity was also provided by an updated analysis of data"
+        "text": " activity based on updated analyses of data from the Galileo space probe [2].\n* **Geological Interactions:** The presence of a"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " from the Galileo space probe [2].\n* **Surface Chemistry:** Sea salt from a subsurface ocean may coat certain geological features on the moon"
+        "text": " water ocean could drive ice movement similar to plate tectonics, absorbing surface chemicals into the ocean below, while sea salt coating"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": ", suggesting that the ocean interacts with the sea floor [2]. Furthermore, the predominant model indicates that tidal flexing drives ice movement similar"
-      }
-    },
-    {
-      "event": "token",
-      "data": {
-        "text": " to plate tectonics, which absorbs chemicals from the surface down into the ocean below [2]."
+        "text": " certain geological features suggests interactions between the ocean and the sea floor [2]."
       }
     },
     {

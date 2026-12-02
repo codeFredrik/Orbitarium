@@ -61,6 +61,26 @@ def test_year_is_integer_or_null(seed_topics):
         )
 
 
+def test_include_sections_is_optional_list_of_strings(seed_topics):
+    """Optional include_sections must be a non-empty list of non-blank strings."""
+    for topic in seed_topics:
+        if "include_sections" not in topic:
+            continue
+
+        sections = topic["include_sections"]
+        assert isinstance(sections, list), (
+            f"{topic['title']}: include_sections must be a list, "
+            f"got {type(sections).__name__}"
+        )
+        assert sections, f"{topic['title']}: include_sections must not be empty"
+
+        for section in sections:
+            assert isinstance(section, str), (
+                f"{topic['title']}: include_sections entries must be strings"
+            )
+            assert section.strip(), f"{topic['title']}: include_sections entry is blank"
+
+
 def test_print_category_and_agency_counts(seed_topics):
     category_counts = Counter(topic["category"] for topic in seed_topics)
     agency_counts = Counter(topic["agency"] for topic in seed_topics)

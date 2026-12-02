@@ -17,7 +17,7 @@
       "agency": "nasa"
     },
     {
-      "question": "What were the primary scientific objectives of the Apollo 11 Moon landing?",
+      "question": "What did the Apollo 11 mission accomplish on the Moon?",
       "category": "missions",
       "agency": "nasa"
     },
@@ -71,12 +71,12 @@
         {
           "value": "cosmology",
           "label": "Cosmology",
-          "count": 399
+          "count": 394
         },
         {
           "value": "missions",
           "label": "Missions & Spacecraft",
-          "count": 1010
+          "count": 1008
         },
         {
           "value": "instruments",
@@ -98,7 +98,7 @@
         {
           "value": "nasa",
           "label": "NASA",
-          "count": 545
+          "count": 543
         },
         {
           "value": "esa",
@@ -128,7 +128,7 @@
         {
           "value": "multi",
           "label": "General / Joint",
-          "count": 2108
+          "count": 2103
         }
       ]
     }
@@ -137,7 +137,7 @@
     964,
     2024
   ],
-  "total_chunks": 3486,
+  "total_chunks": 3479,
   "is_space": false,
   "offline_dev_mode": false
 }

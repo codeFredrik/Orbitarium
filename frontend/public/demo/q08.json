@@ -6,11 +6,11 @@
   "agency": "isro",
   "status": "success",
   "model": "gemini-3.5-flash-lite",
-  "answer": "Chandrayaan-3 achieved a successful soft landing near the lunar south pole (at 69°S) on 23 August 2023, making it the first spacecraft in human history to do so [1][3].",
+  "answer": "The Chandrayaan-3 mission successfully performed a soft landing near the lunar south pole on 23 August 2023 at 18:04 IST (12:34 UTC) [1][3]. With this achievement, ISRO became the first national space agency in human history to successfully land near the lunar south pole [1][3].",
   "sources": [
     {
       "id": 1,
-      "chunk_id": 1826,
+      "chunk_id": 1857,
       "title": "Chandrayaan-3",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
@@ -22,7 +22,7 @@
     },
     {
       "id": 2,
-      "chunk_id": 1829,
+      "chunk_id": 1860,
       "title": "Chandrayaan-3",
       "section": "Objectives",
       "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
@@ -34,7 +34,7 @@
     },
     {
       "id": 3,
-      "chunk_id": 1894,
+      "chunk_id": 1829,
       "title": "Indian Space Research Organisation",
       "section": "2020s",
       "url": "https://en.wikipedia.org/wiki/ISRO",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "chunk_id": 1853,
+      "chunk_id": 1836,
       "title": "Chandrayaan-1",
       "section": "Objectives",
       "url": "https://en.wikipedia.org/wiki/Chandrayaan-1",
@@ -58,7 +58,7 @@
     },
     {
       "id": 5,
-      "chunk_id": 1862,
+      "chunk_id": 1845,
       "title": "Chandrayaan-2",
       "section": "Overview",
       "url": "https://en.wikipedia.org/wiki/Chandrayaan-2",
@@ -75,7 +75,7 @@
       "data": [
         {
           "id": 1,
-          "chunk_id": 1826,
+          "chunk_id": 1857,
           "title": "Chandrayaan-3",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
@@ -87,7 +87,7 @@
         },
         {
           "id": 2,
-          "chunk_id": 1829,
+          "chunk_id": 1860,
           "title": "Chandrayaan-3",
           "section": "Objectives",
           "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
@@ -99,7 +99,7 @@
         },
         {
           "id": 3,
-          "chunk_id": 1894,
+          "chunk_id": 1829,
           "title": "Indian Space Research Organisation",
           "section": "2020s",
           "url": "https://en.wikipedia.org/wiki/ISRO",
@@ -111,7 +111,7 @@
         },
         {
           "id": 4,
-          "chunk_id": 1853,
+          "chunk_id": 1836,
           "title": "Chandrayaan-1",
           "section": "Objectives",
           "url": "https://en.wikipedia.org/wiki/Chandrayaan-1",
@@ -123,7 +123,7 @@
         },
         {
           "id": 5,
-          "chunk_id": 1862,
+          "chunk_id": 1845,
           "title": "Chandrayaan-2",
           "section": "Overview",
           "url": "https://en.wikipedia.org/wiki/Chandrayaan-2",
@@ -144,25 +144,31 @@
     {
       "event": "token",
       "data": {
-        "text": "Chandray"
+        "text": "The"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "aan-3 achieved a successful soft landing near the lunar south pole (at 69°S)"
+        "text": " Chandrayaan-3 mission successfully performed a soft landing near the lunar south pole on"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": " on 23 August 2023, making it the first spacecraft in human history to do so [1][3"
+        "text": " 23 August 2023 at 18:04 IST (12:34 UTC"
       }
     },
     {
       "event": "token",
       "data": {
-        "text": "]."
+        "text": ") [1][3]. With this achievement, ISRO became the first national space agency in human history to successfully land near"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the lunar south pole [1][3]."
       }
     },
     {
