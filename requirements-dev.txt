@@ -1,3 +1,4 @@
 # Development-only dependencies (not required to run the app).
 # Install with: uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt
 umap-learn>=0.5.6
+playwright>=1.45

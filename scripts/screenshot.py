@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Capture the Orbitarium landing page at the requested viewport profiles."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import sync_playwright
+
+VIEWPORTS = [
+    (360, 740, 2, True),
+    (768, 1024, 1, False),
+    (1280, 800, 1, False),
+    (1920, 1080, 1, False),
+]
+CHROMIUM_ARGS = [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+]
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default="http://127.0.0.1:4173/")
+    parser.add_argument("--out", default="shots")
+    return parser.parse_args()
+
+
+def capture_page(browser, *, url: str, output: Path, width: int, height: int,
+                 device_scale_factor: int = 1, mobile: bool = False,
+                 reduced_motion: bool = False, disable_webgl: bool = False,
+                 messages: list[str]) -> None:
+    context = browser.new_context(
+        viewport={"width": width, "height": height},
+        device_scale_factor=device_scale_factor,
+        is_mobile=mobile,
+        has_touch=mobile,
+        reduced_motion="reduce" if reduced_motion else "no-preference",
+    )
+    page = context.new_page()
+    tag = output.name
+
+    def on_console(message) -> None:
+        if message.type in ("error", "warning"):
+            messages.append(f"[{tag}] console.{message.type}: {message.text}")
+
+    def on_page_error(error) -> None:
+        messages.append(f"[{tag}] console.error (page exception): {error}")
+
+    page.on("console", on_console)
+    page.on("pageerror", on_page_error)
+    if disable_webgl:
+        page.add_init_script(
+            """(() => {
+              const original = HTMLCanvasElement.prototype.getContext;
+              HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+                if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null;
+                return original.call(this, type, ...args);
+              };
+            })();"""
+        )
+
+    print(f"[capture] {output.name}: {width}x{height}, dpr={device_scale_factor}, "
+          f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}")
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    except PlaywrightError as error:
+        print(f"[capture] navigation warning for {output.name}: {error}")
+
+    try:
+        page.wait_for_function(
+            "() => ['ready', 'fallback'].includes(document.documentElement.dataset.galaxy)",
+            timeout=15000,
+        )
+        state = page.locator("html").get_attribute("data-galaxy")
+        print(f"[capture] galaxy state: {state}")
+    except PlaywrightError:
+        state = page.locator("html").get_attribute("data-galaxy")
+        print(f"[capture] readiness timeout after 15s (state={state!r}); capturing anyway")
+
+    page.wait_for_timeout(1500)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(output), full_page=True, animations="disabled")
+    print(f"[capture] wrote {output}")
+    context.close()
+
+
+def main() -> int:
+    args = parse_args()
+    output_dir = Path(args.out)
+    written: list[Path] = []
+    messages: list[str] = []
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True, args=CHROMIUM_ARGS)
+        for width, height, dpr, mobile in VIEWPORTS:
+            output = output_dir / f"landing-{width}.png"
+            capture_page(
+                browser,
+                url=args.url,
+                output=output,
+                width=width,
+                height=height,
+                device_scale_factor=dpr,
+                mobile=mobile,
+                messages=messages,
+            )
+            written.append(output)
+
+        reduced = output_dir / "landing-reduced-1280.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=reduced,
+            width=1280,
+            height=800,
+            reduced_motion=True,
+            messages=messages,
+        )
+        written.append(reduced)
+
+        fallback = output_dir / "landing-nowebgl-1280.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=fallback,
+            width=1280,
+            height=800,
+            disable_webgl=True,
+            messages=messages,
+        )
+        written.append(fallback)
+        browser.close()
+
+    print("\nConsole warnings and errors:")
+    if messages:
+        for message in messages:
+            print(message)
+    else:
+        print("(none)")
+
+    print("\nPNG files written:")
+    for path in written:
+        print(path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
