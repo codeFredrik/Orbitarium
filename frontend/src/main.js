@@ -33,7 +33,7 @@ const mapPromise = fetch(dataUrl('map.json'))
 const topics = await topicsPromise;
 mountLanding(topics);
 
-// Give the tagline, ask field, and starter buttons a rendering opportunity before
+// Give the tagline, ask field, and ideas toggle a rendering opportunity before
 // the dynamic import pulls Three.js into its own async chunk.
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {

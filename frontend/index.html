@@ -27,6 +27,7 @@
             maxlength="500"
             placeholder="Ask the stars…"
             aria-label="Ask the observatory"
+            aria-live="off"
           />
           <button class="ask-submit" type="submit" aria-label="Ask">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -34,7 +35,23 @@
             </svg>
           </button>
         </form>
-        <div id="starter-chips" class="starter-chips" role="group" aria-label="Suggested questions"></div>
+        <div class="ideas-wrap">
+          <button
+            id="ideas-toggle"
+            class="ideas-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="ideas-panel"
+          >
+            <span>Not sure what to ask?</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </button>
+          <section id="ideas-panel" class="ideas-panel" aria-label="Suggested questions" hidden>
+            <div id="ideas-list" class="ideas-list"></div>
+          </section>
+        </div>
       </section>
     </main>
     <noscript>This observatory needs JavaScript to come online.</noscript>

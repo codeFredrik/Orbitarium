@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
@@ -23,6 +24,13 @@ CHROMIUM_ARGS = [
 ]
 
 
+def debug_url(url: str) -> str:
+    parts = urlsplit(url)
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    query['debug'] = '1'
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:4173/")
@@ -33,7 +41,7 @@ def parse_args() -> argparse.Namespace:
 def capture_page(browser, *, url: str, output: Path, width: int, height: int,
                  device_scale_factor: int = 1, mobile: bool = False,
                  reduced_motion: bool = False, disable_webgl: bool = False,
-                 messages: list[str]) -> None:
+                 open_ideas: bool = False, messages: list[str]) -> None:
     context = browser.new_context(
         viewport={"width": width, "height": height},
         device_scale_factor=device_scale_factor,
@@ -67,7 +75,7 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
     print(f"[capture] {output.name}: {width}x{height}, dpr={device_scale_factor}, "
           f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}")
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        page.goto(debug_url(url), wait_until="domcontentloaded", timeout=30000)
     except PlaywrightError as error:
         print(f"[capture] navigation warning for {output.name}: {error}")
 
@@ -82,9 +90,16 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
         state = page.locator("html").get_attribute("data-galaxy")
         print(f"[capture] readiness timeout after 15s (state={state!r}); capturing anyway")
 
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(3000)
+    if open_ideas and page.locator('#ideas-toggle').is_visible():
+        page.locator('#ideas-toggle').click()
+        page.wait_for_timeout(120)
+        print(f"[capture] ideas panel open: {page.locator('#ideas-panel').is_visible()}")
+    stopped = page.evaluate("() => { if (!window.__galaxy) return false; window.__galaxy.stop(); return true; }")
+    if stopped:
+        print("[capture] WebGL render loop paused at the landing frame")
     output.parent.mkdir(parents=True, exist_ok=True)
-    page.screenshot(path=str(output), full_page=True, animations="disabled")
+    page.screenshot(path=str(output), full_page=True, animations="disabled", timeout=90000)
     print(f"[capture] wrote {output}")
     context.close()
 
@@ -134,6 +149,32 @@ def main() -> int:
             messages=messages,
         )
         written.append(fallback)
+
+        ideas_desktop = output_dir / "landing-ideas-1280.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=ideas_desktop,
+            width=1280,
+            height=800,
+            open_ideas=True,
+            messages=messages,
+        )
+        written.append(ideas_desktop)
+
+        ideas_mobile = output_dir / "landing-ideas-360.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=ideas_mobile,
+            width=360,
+            height=740,
+            device_scale_factor=2,
+            mobile=True,
+            open_ideas=True,
+            messages=messages,
+        )
+        written.append(ideas_mobile)
         browser.close()
 
     print("\nConsole warnings and errors:")

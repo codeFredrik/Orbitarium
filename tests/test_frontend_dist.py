@@ -16,18 +16,25 @@ class ModuleScripts(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.sources: list[str] = []
+        self.class_tokens: set[str] = set()
 
     def handle_starttag(self, tag: str, attrs) -> None:
-        if tag != "script":
-            return
         attributes = dict(attrs)
-        if attributes.get("type") == "module" and attributes.get("src"):
+        if tag == "script" and attributes.get("type") == "module" and attributes.get("src"):
             self.sources.append(attributes["src"])
+        self.class_tokens.update(attributes.get("class", "").split())
 
 
 def test_static_data_is_copied_into_dist():
     assert (DIST / "data" / "map.json").is_file()
     assert (DIST / "data" / "topics.json").is_file()
+
+
+def test_built_index_contains_no_starter_chip_class():
+    parser = ModuleScripts()
+    parser.feed((DIST / "index.html").read_text(encoding="utf-8"))
+    assert "chip" not in parser.class_tokens
+    assert not any("chip" in token for token in parser.class_tokens)
 
 
 def test_entry_bundle_is_small_and_three_is_separate():

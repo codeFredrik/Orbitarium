@@ -125,7 +125,7 @@ function makeChunkLayer(data, colors) {
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: 1 },
-      uBrightness: { value: 0.7 },
+      uBrightness: { value: 1.15 },
       uTwinkle: { value: 1 },
       uAmber: { value: new THREE.Color(colors.accentAmber) },
     },

@@ -4,7 +4,7 @@
   --bg-panel:      #0A0E17;   /* panel surface */
   --bg-elevated:   #111722;   /* raised card / drawer */
   --text-primary:  #E8EBF0;   /* 16.15:1 on --bg-panel */
-  --text-muted:    #7A8494;   /* 5.11:1 */
+  --text-muted:    #A8B7CB;   /* 9.47:1 on --bg-panel */
   --text-dim:      #778393;   /* 5.01:1 (4.66:1 on --bg-elevated) */
 
   /* Accents */
