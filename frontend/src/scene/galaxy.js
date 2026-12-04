@@ -179,19 +179,15 @@ function hashString(value) {
   return hashValue >>> 0;
 }
 
-function median(values) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-}
-
 function percentile(values, p) {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))] || 0;
 }
 
 export function layoutPosition(data) {
-  const center = [median(data.x), median(data.y), median(data.z)];
+  const center = [data.x, data.y, data.z].map(
+    (axis) => (percentile(axis, 0.05) + percentile(axis, 0.95)) * 0.5,
+  );
   const standardDeviations = [data.x, data.y, data.z].map((axis, axisIndex) => {
     const variance = axis.reduce((sum, value) => sum + (value - center[axisIndex]) ** 2, 0) / axis.length;
     return Math.sqrt(variance) || 1;
@@ -223,8 +219,6 @@ export function layoutPosition(data) {
     scale,
     halfExtentX: (x95 - x5) * 0.5,
     halfExtentY: (y95 - y5) * 0.5,
-    midX: (x5 + x95) * 0.5,
-    midY: (y5 + y95) * 0.5,
   };
 }
 
@@ -475,10 +469,11 @@ export function createGalaxy(canvas, data) {
   let lastLabelUpdate = 0;
   let resizeObserver;
   let userInteracted = false;
+  let autoRotateEnabled = true;
 
   function updateGalaxyScale(aspect) {
-    const stretch = THREE.MathUtils.clamp((aspect - 1) / 0.75, 0, 1);
-    galaxy.scale.x = THREE.MathUtils.lerp(1, 1.95, stretch);
+    const stretch = THREE.MathUtils.clamp((aspect - 1) / 0.8, 0, 1);
+    galaxy.scale.x = THREE.MathUtils.lerp(1, 1.7, stretch);
   }
 
   function calculateCameraDistance(width, height) {
@@ -487,7 +482,7 @@ export function createGalaxy(canvas, data) {
     const horizontalTangent = verticalTangent * aspect;
     const horizontalRadius = layout.halfExtentX * galaxy.scale.x;
     const verticalRadius = layout.halfExtentY;
-    const horizontalFill = aspect < 1 ? 0.80 : 0.88;
+    const horizontalFill = aspect < 1 ? 0.60 : 0.88;
     const horizontalDistance = horizontalRadius / (horizontalFill * horizontalTangent);
     const verticalDistance = verticalRadius / (0.80 * verticalTangent);
     return THREE.MathUtils.clamp(
@@ -510,6 +505,49 @@ export function createGalaxy(canvas, data) {
     }
   }
 
+  function recenterInScreenSpace(distance) {
+    galaxy.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    const posAttr = chunkLayer.points.geometry.getAttribute('position');
+    const count = posAttr.count;
+    if (!count) return;
+    const xs = new Float64Array(count);
+    const ys = new Float64Array(count);
+    const point = new THREE.Vector3();
+    let sumX = 0;
+    let sumY = 0;
+    for (let index = 0; index < count; index += 1) {
+      point.fromBufferAttribute(posAttr, index).applyMatrix4(galaxy.matrixWorld).project(camera);
+      const sx = point.x * 0.5 + 0.5;
+      const sy = -point.y * 0.5 + 0.5;
+      xs[index] = sx;
+      ys[index] = sy;
+      sumX += sx;
+      sumY += sy;
+    }
+    xs.sort();
+    ys.sort();
+    const meanX = sumX / count;
+    const meanY = sumY / count;
+    const medX = xs[Math.floor(count * 0.5)];
+    const centerX = meanX * 0.25 + medX * 0.75;
+    const dx = centerX - 0.5;
+    const dy = meanY - 0.5;
+    if (Math.abs(dx) <= 0.03 && Math.abs(dy) <= 0.03) return;
+
+    const worldHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const worldWidth = worldHeight * camera.aspect;
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1).normalize();
+    const shift = right.multiplyScalar(dx * worldWidth).addScaledVector(up, -dy * worldHeight);
+    controls.target.add(shift);
+    camera.position.add(shift);
+    const prevDamping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = prevDamping;
+  }
+
   function resize() {
     const width = Math.max(1, window.innerWidth);
     const height = Math.max(1, window.innerHeight);
@@ -521,9 +559,13 @@ export function createGalaxy(canvas, data) {
     renderer.setSize(width, height, false);
     if (!userInteracted) {
       const distance = calculateCameraDistance(width, height);
-      controls.target.set(layout.midX * galaxy.scale.x, layout.midY, 0);
-      camera.position.copy(controls.target).addScaledVector(viewDirection, distance);
+      controls.target.set(0, 0, 0);
+      camera.position.copy(viewDirection).multiplyScalar(distance);
+      const prevDamping = controls.enableDamping;
+      controls.enableDamping = false;
       controls.update();
+      controls.enableDamping = prevDamping;
+      recenterInScreenSpace(distance);
     }
     if (reducedMotion) renderFrame(performance.now());
   }
@@ -589,10 +631,12 @@ export function createGalaxy(canvas, data) {
       chunkLayer.points.material.uniforms.uTime.value = elapsedTime;
       pointer.currentX += (pointer.x - pointer.currentX) * 0.04;
       pointer.currentY += (pointer.y - pointer.currentY) * 0.04;
-      galaxyRotation += delta * 0.012;
+      if (autoRotateEnabled) {
+        galaxyRotation += delta * 0.012;
+        dust.rotation.y += delta * 0.004;
+      }
       galaxy.rotation.x = pointer.currentY;
       galaxy.rotation.y = galaxyRotation + pointer.currentX;
-      dust.rotation.y += delta * 0.004;
       controls.update();
     }
     renderer.render(scene, camera);
@@ -634,7 +678,7 @@ export function createGalaxy(canvas, data) {
   function handleMotionChange(event) {
     reducedMotion = event.matches;
     controls.enableDamping = !reducedMotion;
-    controls.autoRotate = !reducedMotion;
+    controls.autoRotate = !reducedMotion && autoRotateEnabled;
     chunkLayer.points.material.uniforms.uTwinkle.value = reducedMotion ? 0 : 1;
     lastFrameTime = 0;
     if (reducedMotion) {
@@ -701,6 +745,25 @@ export function createGalaxy(canvas, data) {
     renderFrame(performance.now());
   }
 
+  function setAutoRotate(enabled) {
+    autoRotateEnabled = Boolean(enabled);
+    controls.autoRotate = !reducedMotion && autoRotateEnabled;
+    if (!autoRotateEnabled) lastFrameTime = 0;
+  }
+
+  function setAzimuth(radians) {
+    const offset = camera.position.clone().sub(controls.target);
+    const spherical = new THREE.Spherical().setFromVector3(offset);
+    spherical.theta = radians;
+    offset.setFromSpherical(spherical);
+    camera.position.copy(controls.target).add(offset);
+    const prevDamping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = prevDamping;
+    renderOnDemand();
+  }
+
   function stop() {
     active = false;
     if (frame) window.cancelAnimationFrame(frame);
@@ -742,5 +805,5 @@ export function createGalaxy(canvas, data) {
   resizeObserver.observe(document.documentElement);
   resize();
 
-  return { start, stop, resize, renderOnce, setHighlight, clearHighlight, dispose };
+  return { start, stop, resize, renderOnce, setAutoRotate, setAzimuth, setHighlight, clearHighlight, dispose };
 }

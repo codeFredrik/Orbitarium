@@ -44,7 +44,8 @@ def parse_args() -> argparse.Namespace:
 def capture_page(browser, *, url: str, output: Path, width: int, height: int,
                  device_scale_factor: int = 1, mobile: bool = False,
                  reduced_motion: bool = False, disable_webgl: bool = False,
-                 open_ideas: bool = False, bare: bool = False, messages: list[str]) -> None:
+                 open_ideas: bool = False, bare: bool = False,
+                 azimuth_deg: float | None = None, messages: list[str]) -> None:
     context = browser.new_context(
         viewport={"width": width, "height": height},
         device_scale_factor=device_scale_factor,
@@ -76,7 +77,7 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
         )
 
     print(f"[capture] {output.name}: {width}x{height}, dpr={device_scale_factor}, "
-          f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}, bare={bare}")
+          f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}, bare={bare}, azimuth={azimuth_deg}")
     try:
         page.goto(build_url(url, bare=bare), wait_until="domcontentloaded", timeout=30000)
     except PlaywrightError as error:
@@ -96,15 +97,38 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
     page.wait_for_timeout(3000)
     if open_ideas and page.locator('#ideas-toggle').is_visible():
         page.locator('#ideas-toggle').click()
-        page.wait_for_timeout(120)
-        print(f"[capture] ideas panel open: {page.locator('#ideas-panel').is_visible()}")
+        page.wait_for_timeout(240)
+        box_info = page.evaluate(
+            """() => {
+              const panel = document.querySelector('#ideas-panel');
+              const r = panel.getBoundingClientRect();
+              return {
+                open: !panel.hidden,
+                left: r.left,
+                top: r.top,
+                right: r.right,
+                bottom: r.bottom,
+                width: r.width,
+                height: r.height,
+                vw: window.innerWidth,
+                vh: window.innerHeight,
+                scrollW: document.documentElement.scrollWidth,
+                scrollH: document.documentElement.scrollHeight,
+              };
+            }"""
+        )
+        print(f"[capture] ideas panel box: {box_info}")
+    azimuth_rad = None if azimuth_deg is None else azimuth_deg * 3.141592653589793 / 180.0
     rendered = page.evaluate(
-        """() => new Promise((resolve) => {
+        """({ bare, azimuthRad }) => new Promise((resolve) => {
           if (!window.__galaxy) { resolve(false); return; }
+          if (bare) window.__galaxy.setAutoRotate(false);
+          if (azimuthRad !== null) window.__galaxy.setAzimuth(azimuthRad);
           window.__galaxy.stop();
           window.__galaxy.renderOnce();
           requestAnimationFrame(() => resolve(true));
-        })"""
+        })""",
+        {"bare": bare, "azimuthRad": azimuth_rad},
     )
     if rendered:
         print("[capture] WebGL render loop paused after renderOnce() + 1 animation frame")
@@ -194,6 +218,7 @@ def main() -> int:
             width=1280,
             height=800,
             bare=True,
+            azimuth_deg=0,
             messages=messages,
         )
         written.append(bare_desktop)
@@ -208,9 +233,24 @@ def main() -> int:
             device_scale_factor=2,
             mobile=True,
             bare=True,
+            azimuth_deg=0,
             messages=messages,
         )
         written.append(bare_mobile)
+
+        for deg in (90, 180, 270):
+            rotated = output_dir / f"bare-1280-az{deg}.png"
+            capture_page(
+                browser,
+                url=args.url,
+                output=rotated,
+                width=1280,
+                height=800,
+                bare=True,
+                azimuth_deg=deg,
+                messages=messages,
+            )
+            written.append(rotated)
         browser.close()
 
     print("\nConsole warnings and errors:")

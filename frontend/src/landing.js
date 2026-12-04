@@ -33,6 +33,19 @@ function emitAsk(value) {
   console.debug('[Orbitarium] ask requested', detail);
 }
 
+function makeStarIcon() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'ideas-star');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M8 1.25 9.65 6.35 14.75 8 9.65 9.65 8 14.75 6.35 9.65 1.25 8 6.35 6.35Z');
+  svg.append(path);
+  return svg;
+}
+
 function makeIdeaRow(starter, label, index) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -40,6 +53,18 @@ function makeIdeaRow(starter, label, index) {
   button.dataset.ideaIndex = String(index);
   button.style.setProperty('--category-color', `var(${CATEGORY_COLORS[starter.category] || '--accent-cyan'})`);
   button.setAttribute('aria-label', `${label}: ${starter.question}`);
+
+  const rowIndex = document.createElement('span');
+  rowIndex.className = 'idea-index';
+  rowIndex.setAttribute('aria-hidden', 'true');
+  rowIndex.textContent = String(index + 1).padStart(2, '0');
+
+  const body = document.createElement('span');
+  body.className = 'idea-body';
+
+  const question = document.createElement('span');
+  question.className = 'idea-question';
+  question.textContent = starter.question;
 
   const category = document.createElement('span');
   category.className = 'idea-category';
@@ -50,10 +75,8 @@ function makeIdeaRow(starter, label, index) {
   labelText.textContent = label;
   category.append(dot, labelText);
 
-  const question = document.createElement('span');
-  question.className = 'idea-question';
-  question.textContent = starter.question;
-  button.append(category, question);
+  body.append(question, category);
+  button.append(rowIndex, body);
   return button;
 }
 
@@ -66,6 +89,11 @@ function initializeLanding() {
   const list = document.querySelector('#ideas-list');
   const wrap = document.querySelector('.ideas-wrap');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!toggle.querySelector('.ideas-star')) {
+    toggle.querySelector('svg')?.classList.add('ideas-chevron');
+    toggle.prepend(makeStarIcon());
+  }
 
   let questions = [];
   let questionIndex = 0;
@@ -142,9 +170,28 @@ function initializeLanding() {
     }
   }
 
+  function updatePanelFade() {
+    if (panel.hidden) {
+      panel.dataset.more = 'false';
+      return;
+    }
+    const hasMore = list.scrollHeight - list.scrollTop - list.clientHeight > 2;
+    panel.dataset.more = hasMore ? 'true' : 'false';
+  }
+
+  function updatePanelBounds() {
+    if (panel.hidden) return;
+    const panelTop = panel.getBoundingClientRect().top;
+    const available = Math.max(120, Math.floor(window.innerHeight - panelTop - 16));
+    panel.style.maxHeight = `${available}px`;
+    list.style.maxHeight = `${Math.max(118, available - 2)}px`;
+    updatePanelFade();
+  }
+
   function closeIdeas(restoreFocus = false) {
     if (panel.hidden) return;
     panel.hidden = true;
+    panel.dataset.more = 'false';
     toggle.setAttribute('aria-expanded', 'false');
     if (restoreFocus) toggle.focus({ preventScroll: true });
   }
@@ -215,8 +262,14 @@ function initializeLanding() {
     }
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    list.querySelector('.idea-row')?.focus();
+    list.scrollTop = 0;
+    updatePanelBounds();
+    list.querySelector('.idea-row')?.focus({ preventScroll: true });
+    updatePanelFade();
   });
+
+  list.addEventListener('scroll', updatePanelFade, { passive: true });
+  window.addEventListener('resize', updatePanelBounds, { passive: true });
 
   list.addEventListener('keydown', (event) => {
     const rows = [...list.querySelectorAll('.idea-row')];

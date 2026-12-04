@@ -29,9 +29,20 @@ def shot_stats(path: str | Path) -> dict[str, float]:
         y5, y95 = np.percentile(ys, [5, 95])
         x_spread = float((x95 - x5) / width)
         y_spread = float((y95 - y5) / height)
+        weights = lum[ys, xs]
+        total_weight = float(np.sum(weights))
+        cx = float(np.sum(xs * weights) / total_weight / width) if total_weight > 0 else 0.0
+        cy = float(np.sum(ys * weights) / total_weight / height) if total_weight > 0 else 0.0
     else:
         x_spread = 0.0
         y_spread = 0.0
+        cx = 0.0
+        cy = 0.0
+
+    mid = width // 2
+    left_lum = float(np.sum(lum[:, :mid]))
+    right_lum = float(np.sum(lum[:, mid:]))
+    lr_ratio = float(left_lum / right_lum) if right_lum > 0 else 0.0
 
     clipped = float(np.mean(lum >= 250.0))
     return {
@@ -39,6 +50,9 @@ def shot_stats(path: str | Path) -> dict[str, float]:
         "coverage": round(coverage, 6),
         "x_spread": round(x_spread, 6),
         "y_spread": round(y_spread, 6),
+        "cx": round(cx, 6),
+        "cy": round(cy, 6),
+        "lr_ratio": round(lr_ratio, 6),
         "clipped": round(clipped, 6),
     }
 
