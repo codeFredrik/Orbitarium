@@ -13,18 +13,30 @@
   --accent-amber-dim:  rgba(212,168,67,0.25);
   --accent-cyan-dim:   rgba(61,191,198,0.25);
 
-  /* Category colors (6) — Okabe-Ito, CVD-safe */
-  --cat-solar_system:   #E69F00;  /* orange */
-  --cat-stars_galaxies: #56B4E9;  /* sky blue */
-  --cat-cosmology:      #CC79A7;  /* reddish purple */
-  --cat-missions:       #009E73;  /* bluish green */
-  --cat-instruments:    #F0E442;  /* yellow */
-  --cat-space_science:  #D55E00;  /* vermillion */
+  /* Category colors (6) — luminous nebula palette (all >= 8.6:1 on --bg-panel) */
+  --cat-solar_system:   #F2B84B;  /* warm amber gold (10.78:1) */
+  --cat-stars_galaxies: #80C9FF;  /* icy blue (10.77:1) */
+  --cat-cosmology:      #DC91F2;  /* magenta violet (8.62:1) */
+  --cat-missions:       #47DDB8;  /* teal emerald (11.31:1) */
+  --cat-instruments:    #FFE584;  /* pale gold (15.43:1) */
+  --cat-space_science:  #FF8F8A;  /* coral rose (8.77:1) */
 
   /* Status */
   --status-error: #E85D5D;   /* 5.66:1 */
   --status-warn:  #E8C000;   /* 11.00:1 */
   --status-ok:    #3DBFC6;   /* 8.70:1 */
+}
+
+/* Galaxy nebula palette */
+:root {
+  --neb-indigo:       #5143B8;
+  --neb-teal:         #38D9C3;
+  --neb-rust:         #C85B3D;
+  --neb-magenta:      #C44CE0;
+  --neb-rose:         #EF729E;
+  --neb-gold:         #E9B64E;
+  --galaxy-bg-top:    #030713;
+  --galaxy-bg-bottom: #081320;
 }
 
 :root {

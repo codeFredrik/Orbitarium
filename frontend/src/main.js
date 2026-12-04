@@ -10,6 +10,11 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import { mountLanding } from './landing.js';
 import { supportsWebGL } from './scene/webgl.js';
 
+const params = new URLSearchParams(location.search);
+if (params.has('bare')) {
+  document.documentElement.classList.add('bare');
+}
+
 const dataUrl = (file) => `${import.meta.env.BASE_URL}data/${file}`;
 const idle = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 80));
 
@@ -49,7 +54,7 @@ requestAnimationFrame(() => {
         const { createGalaxy } = await import('./scene/galaxy.js');
         const canvas = document.querySelector('#galaxy-canvas');
         const galaxy = createGalaxy(canvas, map);
-        if (new URLSearchParams(location.search).has('debug')) {
+        if (params.has('debug')) {
           window.__galaxy = galaxy;
         }
         galaxy.start();

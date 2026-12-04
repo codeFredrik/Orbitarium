@@ -7,6 +7,15 @@ const CATEGORY_TOKENS = {
   space_science: '--cat-space_science',
 };
 
+const NEBULA_TOKENS = [
+  '--neb-indigo',
+  '--neb-teal',
+  '--neb-rust',
+  '--neb-magenta',
+  '--neb-rose',
+  '--neb-gold',
+];
+
 export function readSceneColors() {
   const styles = getComputedStyle(document.documentElement);
   const read = (token, fallback) => styles.getPropertyValue(token).trim() || fallback;
@@ -16,7 +25,8 @@ export function readSceneColors() {
 
   return {
     categoryColors,
-    textMuted: read('--text-muted', '#7A8494'),
+    nebulaColors: NEBULA_TOKENS.map((token) => read(token, '#7A8494')),
+    textMuted: read('--text-muted', '#A8B7CB'),
     textPrimary: read('--text-primary', '#E8EBF0'),
     accentAmber: read('--accent-amber', '#D4A843'),
   };

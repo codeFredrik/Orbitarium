@@ -24,11 +24,14 @@ CHROMIUM_ARGS = [
 ]
 
 
-def debug_url(url: str) -> str:
+def build_url(url: str, *, bare: bool = False) -> str:
     parts = urlsplit(url)
-    query = dict(parse_qsl(parts.query, keep_blank_values=True))
-    query['debug'] = '1'
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k not in ("debug", "bare")]
+    tokens = [f"{urlencode({k: v})}" if v else k for k, v in params]
+    if bare:
+        tokens.append("bare")
+    tokens.append("debug")
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, "&".join(tokens), parts.fragment))
 
 
 def parse_args() -> argparse.Namespace:
@@ -41,7 +44,7 @@ def parse_args() -> argparse.Namespace:
 def capture_page(browser, *, url: str, output: Path, width: int, height: int,
                  device_scale_factor: int = 1, mobile: bool = False,
                  reduced_motion: bool = False, disable_webgl: bool = False,
-                 open_ideas: bool = False, messages: list[str]) -> None:
+                 open_ideas: bool = False, bare: bool = False, messages: list[str]) -> None:
     context = browser.new_context(
         viewport={"width": width, "height": height},
         device_scale_factor=device_scale_factor,
@@ -73,9 +76,9 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
         )
 
     print(f"[capture] {output.name}: {width}x{height}, dpr={device_scale_factor}, "
-          f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}")
+          f"reduced_motion={reduced_motion}, webgl_disabled={disable_webgl}, bare={bare}")
     try:
-        page.goto(debug_url(url), wait_until="domcontentloaded", timeout=30000)
+        page.goto(build_url(url, bare=bare), wait_until="domcontentloaded", timeout=30000)
     except PlaywrightError as error:
         print(f"[capture] navigation warning for {output.name}: {error}")
 
@@ -95,9 +98,16 @@ def capture_page(browser, *, url: str, output: Path, width: int, height: int,
         page.locator('#ideas-toggle').click()
         page.wait_for_timeout(120)
         print(f"[capture] ideas panel open: {page.locator('#ideas-panel').is_visible()}")
-    stopped = page.evaluate("() => { if (!window.__galaxy) return false; window.__galaxy.stop(); return true; }")
-    if stopped:
-        print("[capture] WebGL render loop paused at the landing frame")
+    rendered = page.evaluate(
+        """() => new Promise((resolve) => {
+          if (!window.__galaxy) { resolve(false); return; }
+          window.__galaxy.stop();
+          window.__galaxy.renderOnce();
+          requestAnimationFrame(() => resolve(true));
+        })"""
+    )
+    if rendered:
+        print("[capture] WebGL render loop paused after renderOnce() + 1 animation frame")
     output.parent.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(output), full_page=True, animations="disabled", timeout=90000)
     print(f"[capture] wrote {output}")
@@ -175,6 +185,32 @@ def main() -> int:
             messages=messages,
         )
         written.append(ideas_mobile)
+
+        bare_desktop = output_dir / "bare-1280.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=bare_desktop,
+            width=1280,
+            height=800,
+            bare=True,
+            messages=messages,
+        )
+        written.append(bare_desktop)
+
+        bare_mobile = output_dir / "bare-360.png"
+        capture_page(
+            browser,
+            url=args.url,
+            output=bare_mobile,
+            width=360,
+            height=740,
+            device_scale_factor=2,
+            mobile=True,
+            bare=True,
+            messages=messages,
+        )
+        written.append(bare_mobile)
         browser.close()
 
     print("\nConsole warnings and errors:")

@@ -5,13 +5,16 @@ body {
   overflow-x: hidden;
 }
 
-body {
+body,
+.no-webgl body {
   position: relative;
   min-height: 100svh;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse 52% 43% at 50% 46%, rgba(61, 191, 198, 0.04), transparent 76%),
-    var(--bg-deep);
+  background-color: var(--galaxy-bg-top);
+  background-image:
+    radial-gradient(ellipse 42% 34% at 20% 30%, rgba(81, 67, 184, 0.075), transparent 76%),
+    radial-gradient(ellipse 38% 36% at 80% 70%, rgba(56, 217, 195, 0.065), transparent 78%),
+    linear-gradient(180deg, var(--galaxy-bg-top), var(--galaxy-bg-bottom));
   color: var(--text-primary);
 }
 
@@ -310,15 +313,13 @@ body {
   box-shadow: 0 0 5px currentColor;
 }
 
-.no-webgl body {
-  background:
-    radial-gradient(ellipse 58% 45% at 50% 45%, rgba(61, 191, 198, 0.05), transparent 78%),
-    radial-gradient(ellipse at 50% 50%, rgba(212, 168, 67, 0.025), transparent 72%),
-    var(--bg-deep);
-}
-
 .no-webgl #galaxy-canvas,
 .no-webgl .zoom-labels {
+  display: none;
+}
+
+.bare .landing-shell,
+.bare .zoom-labels {
   display: none;
 }
 
@@ -389,7 +390,7 @@ body {
   }
 
   .ideas-panel {
-    max-height: max(150px, min(42svh, calc(100svh - 21rem)));
+    max-height: min(40vh, max(150px, calc(100svh - 21rem)));
   }
 
   .idea-row {

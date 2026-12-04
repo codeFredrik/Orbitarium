@@ -2,12 +2,19 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { categoryColor, readSceneColors } from './colors.js';
 
+const SOFT_TONE_GLSL = `
+  vec3 softTone(vec3 c) {
+    return min(vec3(0.92), 1.0 - exp(-max(c, vec3(0.0)) * 1.6));
+  }
+`;
+
 const CHUNK_VERTEX = `
   attribute vec3 color;
   attribute float aSize;
   attribute float aPhase;
   attribute float aState;
   uniform float uPixelRatio;
+  uniform float uViewportScale;
   uniform float uTime;
   uniform float uTwinkle;
   varying vec3 vColor;
@@ -17,8 +24,8 @@ const CHUNK_VERTEX = `
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float pr = uPixelRatio;
-    float size = clamp(aSize * pr * (300.0 / max(0.05, -mv.z)), 1.0 * pr, 14.0 * pr);
-    if (aState > 0.5 && aState < 1.5) size = min(14.0 * pr, size * 2.2);
+    float size = clamp(aSize * 1.35 * uViewportScale * pr * (300.0 / max(0.05, -mv.z)), 1.0 * pr, 19.0 * pr);
+    if (aState > 0.5 && aState < 1.5) size = min(19.0 * pr, size * 2.2);
     gl_PointSize = size;
     gl_Position = projectionMatrix * mv;
     vColor = color;
@@ -29,17 +36,19 @@ const CHUNK_VERTEX = `
 
 const CHUNK_FRAGMENT = `
   uniform float uBrightness;
+  uniform float uAlphaScale;
   uniform vec3 uAmber;
   varying vec3 vColor;
   varying float vState;
   varying float vTwinkle;
+  ${SOFT_TONE_GLSL}
 
   void main() {
     float radius = length(gl_PointCoord - vec2(0.5));
-    float disc = 1.0 - smoothstep(0.12, 0.5, radius);
-    float core = 1.0 - smoothstep(0.0, 0.25, radius);
-    float alpha = disc * (uBrightness + core * 0.42) * vTwinkle * 0.12;
-    vec3 color = vColor;
+    float glow = pow(max(0.0, 1.0 - radius * 2.0), 2.6);
+    float core = exp(-radius * radius * 34.0);
+    float alpha = (glow * uBrightness * 0.044 + core * 0.088) * vTwinkle * uAlphaScale;
+    vec3 color = vColor * (0.48 + core * 0.14);
 
     if (vState > 1.5) alpha *= 0.12;
     if (vState > 0.5 && vState < 1.5) {
@@ -51,8 +60,43 @@ const CHUNK_FRAGMENT = `
       alpha = max(alpha, ring * 0.95 + core * 0.9);
     }
 
-    gl_FragColor = vec4(color, alpha);
-    #include <tonemapping_fragment>
+    gl_FragColor = vec4(softTone(color), min(0.92, alpha));
+    #include <colorspace_fragment>
+  }
+`;
+
+const HALO_VERTEX = `
+  attribute vec3 color;
+  attribute float aSize;
+  attribute float aState;
+  uniform float uPixelRatio;
+  uniform float uViewportScale;
+  varying vec3 vColor;
+  varying float vState;
+
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    float pr = uPixelRatio;
+    float base = clamp(aSize * 1.35 * uViewportScale * pr * (300.0 / max(0.05, -mv.z)), 1.0 * pr, 19.0 * pr);
+    gl_PointSize = clamp(base * 3.2, 4.0 * pr, 56.0 * pr);
+    gl_Position = projectionMatrix * mv;
+    vColor = color;
+    vState = aState;
+  }
+`;
+
+const HALO_FRAGMENT = `
+  uniform float uAlphaScale;
+  varying vec3 vColor;
+  varying float vState;
+  ${SOFT_TONE_GLSL}
+
+  void main() {
+    float radius = length(gl_PointCoord - vec2(0.5));
+    float falloff = exp(-radius * radius * 16.0) * (1.0 - smoothstep(0.18, 0.5, radius));
+    float alpha = falloff * 0.06 * uAlphaScale;
+    if (vState > 1.5) alpha *= 0.12;
+    gl_FragColor = vec4(softTone(vColor * 0.30), min(0.92, alpha));
     #include <colorspace_fragment>
   }
 `;
@@ -60,11 +104,12 @@ const CHUNK_FRAGMENT = `
 const SOFT_VERTEX = `
   attribute vec3 color;
   uniform float uPixelRatio;
+  uniform float uViewportScale;
   uniform float uPointSize;
   varying vec3 vColor;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = uPointSize * uPixelRatio;
+    gl_PointSize = uPointSize * uViewportScale * uPixelRatio;
     gl_Position = projectionMatrix * mv;
     vColor = color;
   }
@@ -72,12 +117,47 @@ const SOFT_VERTEX = `
 
 const SOFT_FRAGMENT = `
   uniform float uOpacity;
+  uniform float uAlphaScale;
   varying vec3 vColor;
+  ${SOFT_TONE_GLSL}
   void main() {
     float radius = length(gl_PointCoord - vec2(0.5));
-    float alpha = (1.0 - smoothstep(0.08, 0.5, radius)) * uOpacity;
-    gl_FragColor = vec4(vColor, alpha);
-    #include <tonemapping_fragment>
+    float glow = exp(-radius * radius * 18.0) * (1.0 - smoothstep(0.18, 0.5, radius));
+    float alpha = glow * uOpacity * uAlphaScale;
+    gl_FragColor = vec4(softTone(vColor * 0.42), min(0.92, alpha));
+    #include <colorspace_fragment>
+  }
+`;
+
+const HERO_VERTEX = `
+  attribute vec3 color;
+  uniform float uPixelRatio;
+  uniform float uViewportScale;
+  varying vec3 vColor;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = 18.0 * uViewportScale * uPixelRatio;
+    gl_Position = projectionMatrix * mv;
+    vColor = color;
+  }
+`;
+
+const HERO_FRAGMENT = `
+  uniform float uAlphaScale;
+  varying vec3 vColor;
+  ${SOFT_TONE_GLSL}
+  void main() {
+    vec2 p = gl_PointCoord - vec2(0.5);
+    float radius = length(p);
+    // Core radius ~0.08 -> spike half-length 0.48 is ~6x core radius inside the 18px sprite.
+    float core = 1.0 - smoothstep(0.0, 0.085, radius);
+    float spikeX = exp(-abs(p.y) * 44.0) * (1.0 - smoothstep(0.02, 0.48, abs(p.x)));
+    float spikeY = exp(-abs(p.x) * 44.0) * (1.0 - smoothstep(0.02, 0.48, abs(p.y)));
+    float glint = max(spikeX, spikeY);
+    float halo = (1.0 - smoothstep(0.06, 0.30, radius)) * 0.14;
+    float alpha = min(0.35, (core * 0.35 + glint * 0.28 + halo) * uAlphaScale);
+    vec3 color = mix(vColor, vec3(1.0), max(core, glint) * 0.45);
+    gl_FragColor = vec4(softTone(color * 0.62), alpha);
     #include <colorspace_fragment>
   }
 `;
@@ -90,12 +170,87 @@ function hash(index, seed = 0) {
   return value / 0xffffffff;
 }
 
-function colorValues(category, colors) {
+function hashString(value) {
+  let hashValue = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hashValue ^= value.charCodeAt(index);
+    hashValue = Math.imul(hashValue, 16777619);
+  }
+  return hashValue >>> 0;
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function percentile(values, p) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))] || 0;
+}
+
+export function layoutPosition(data) {
+  const center = [median(data.x), median(data.y), median(data.z)];
+  const standardDeviations = [data.x, data.y, data.z].map((axis, axisIndex) => {
+    const variance = axis.reduce((sum, value) => sum + (value - center[axisIndex]) ** 2, 0) / axis.length;
+    return Math.sqrt(variance) || 1;
+  });
+  const normalizedRadii = Array.from({ length: data.n }, (_, index) => {
+    const x = (data.x[index] - center[0]) / standardDeviations[0];
+    const y = (data.y[index] - center[1]) / standardDeviations[1];
+    const z = (data.z[index] - center[2]) / standardDeviations[2];
+    return Math.sqrt(x * x + y * y + z * z);
+  });
+  const scale = 2.4 / Math.max(0.0001, percentile(normalizedRadii, 0.95));
+  const axisScale = standardDeviations.map((value) => scale / value);
+  const transform = (x, y, z) => [
+    (x - center[0]) * axisScale[0],
+    (y - center[1]) * axisScale[1],
+    (z - center[2]) * axisScale[2],
+  ];
+
+  const tx = data.x.map((value) => (value - center[0]) * axisScale[0]);
+  const ty = data.y.map((value) => (value - center[1]) * axisScale[1]);
+  const x5 = percentile(tx, 0.05);
+  const x95 = percentile(tx, 0.95);
+  const y5 = percentile(ty, 0.05);
+  const y95 = percentile(ty, 0.95);
+  return {
+    transform,
+    center,
+    standardDeviations,
+    scale,
+    halfExtentX: (x95 - x5) * 0.5,
+    halfExtentY: (y95 - y5) * 0.5,
+    midX: (x5 + x95) * 0.5,
+    midY: (y5 + y95) * 0.5,
+  };
+}
+
+function articleNebulaColor(title, colors, cache) {
+  if (!cache.has(title)) {
+    const palette = colors.nebulaColors?.length ? colors.nebulaColors : [colors.textMuted];
+    const colorIndex = hashString(title) % palette.length;
+    cache.set(title, new THREE.Color(palette[colorIndex]));
+  }
+  return cache.get(title);
+}
+
+function colorValues(category, title, index, colors, nebulaCache) {
   const color = new THREE.Color(categoryColor(category, colors));
+  const hsl = {};
+  color.getHSL(hsl);
+  color.setHSL(
+    (hsl.h + (hash(index, 3) - 0.5) * 0.035 + 1) % 1,
+    THREE.MathUtils.clamp(hsl.s + (hash(index, 4) - 0.5) * 0.07, 0.25, 1),
+    THREE.MathUtils.clamp(hsl.l + (hash(index, 5) - 0.5) * 0.08, 0.22, 0.92),
+  );
+  color.lerp(articleNebulaColor(title, colors, nebulaCache), 0.12);
   return [color.r, color.g, color.b];
 }
 
-function makeChunkLayer(data, colors) {
+function makeChunkLayer(data, layout, colors, nebulaCache) {
   const positions = new Float32Array(data.n * 3);
   const pointColors = new Float32Array(data.n * 3);
   const sizes = new Float32Array(data.n);
@@ -104,10 +259,9 @@ function makeChunkLayer(data, colors) {
 
   for (let index = 0; index < data.n; index += 1) {
     const offset = index * 3;
-    positions[offset] = data.x[index] * 1.8;
-    positions[offset + 1] = data.y[index] * 1.8;
-    positions[offset + 2] = data.z[index] * 1.8;
-    pointColors.set(colorValues(data.category[index], colors), offset);
+    positions.set(layout.transform(data.x[index], data.y[index], data.z[index]), offset);
+    const title = data.titles?.[data.title_idx?.[index]] || '';
+    pointColors.set(colorValues(data.category[index], title, index, colors, nebulaCache), offset);
     sizes[index] = 1.6 + hash(index, 1) * 0.8;
     phases[index] = hash(index, 2) * Math.PI * 2;
   }
@@ -125,6 +279,8 @@ function makeChunkLayer(data, colors) {
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: 1 },
+      uViewportScale: { value: 1 },
+      uAlphaScale: { value: 1 },
       uBrightness: { value: 1.15 },
       uTwinkle: { value: 1 },
       uAmber: { value: new THREE.Color(colors.accentAmber) },
@@ -137,15 +293,25 @@ function makeChunkLayer(data, colors) {
   return { points: new THREE.Points(geometry, material), states, stateAttribute: geometry.getAttribute('aState') };
 }
 
-function makeSoftLayer(entries, colors, pointSize, opacity) {
+function makeHaloLayer(chunkGeometry) {
+  const material = new THREE.ShaderMaterial({
+    vertexShader: HALO_VERTEX,
+    fragmentShader: HALO_FRAGMENT,
+    uniforms: { uPixelRatio: { value: 1 }, uViewportScale: { value: 1 }, uAlphaScale: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  return new THREE.Points(chunkGeometry, material);
+}
+
+function makeSoftLayer(entries, layout, colors, nebulaCache, pointSize, opacity) {
   const positions = new Float32Array(entries.length * 3);
   const pointColors = new Float32Array(entries.length * 3);
   entries.forEach((entry, index) => {
     const offset = index * 3;
-    positions[offset] = entry.x * 1.8;
-    positions[offset + 1] = entry.y * 1.8;
-    positions[offset + 2] = entry.z * 1.8;
-    pointColors.set(colorValues(entry.category, colors), offset);
+    positions.set(layout.transform(entry.x, entry.y, entry.z), offset);
+    pointColors.set(colorValues(entry.category, entry.title || '', index + 4000, colors, nebulaCache), offset);
   });
 
   const geometry = new THREE.BufferGeometry();
@@ -156,6 +322,8 @@ function makeSoftLayer(entries, colors, pointSize, opacity) {
     fragmentShader: SOFT_FRAGMENT,
     uniforms: {
       uPixelRatio: { value: 1 },
+      uViewportScale: { value: 1 },
+      uAlphaScale: { value: 1 },
       uPointSize: { value: pointSize },
       uOpacity: { value: opacity },
     },
@@ -167,31 +335,54 @@ function makeSoftLayer(entries, colors, pointSize, opacity) {
   return new THREE.Points(geometry, material);
 }
 
-function makeDust(colors) {
-  const dust = Array.from({ length: 900 }, (_, index) => {
-    const azimuth = hash(index, 3) * Math.PI * 2;
-    const vertical = hash(index, 4) * 2 - 1;
-    const radius = 6 + hash(index, 5) * 6;
-    const ring = Math.sqrt(1 - vertical * vertical);
-    const color = new THREE.Color(colors.textMuted);
-    return {
-      x: Math.cos(azimuth) * ring * radius,
-      y: vertical * radius,
-      z: Math.sin(azimuth) * ring * radius,
-      category: 'dust',
-      color,
-    };
+function makeHeroStars(entries, layout, colors, nebulaCache) {
+  const heroes = [...entries].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 24);
+  const positions = new Float32Array(heroes.length * 3);
+  const pointColors = new Float32Array(heroes.length * 3);
+  heroes.forEach((entry, index) => {
+    const offset = index * 3;
+    positions.set(layout.transform(entry.x, entry.y, entry.z), offset);
+    pointColors.set(colorValues(entry.category, entry.title || '', index + 8000, colors, nebulaCache), offset);
   });
 
-  const positions = new Float32Array(dust.length * 3);
-  const pointColors = new Float32Array(dust.length * 3);
-  dust.forEach((point, index) => {
-    const offset = index * 3;
-    positions[offset] = point.x;
-    positions[offset + 1] = point.y;
-    positions[offset + 2] = point.z;
-    pointColors.set([point.color.r, point.color.g, point.color.b], offset);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(pointColors, 3));
+  const material = new THREE.ShaderMaterial({
+    vertexShader: HERO_VERTEX,
+    fragmentShader: HERO_FRAGMENT,
+    uniforms: { uPixelRatio: { value: 1 }, uViewportScale: { value: 1 }, uAlphaScale: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
   });
+
+  return new THREE.Points(geometry, material);
+}
+
+function makeDust(colors) {
+  const count = 900;
+  const positions = new Float32Array(count * 3);
+  const pointColors = new Float32Array(count * 3);
+  const muted = new THREE.Color(colors.textMuted);
+  const teal = new THREE.Color(colors.nebulaColors?.[1] || colors.textMuted);
+  const rose = new THREE.Color(colors.nebulaColors?.[4] || colors.textMuted);
+
+  for (let index = 0; index < count; index += 1) {
+    const azimuth = hash(index, 13) * Math.PI * 2;
+    const vertical = hash(index, 14) * 2 - 1;
+    const radius = 6 + hash(index, 15) * 6;
+    const ring = Math.sqrt(1 - vertical * vertical);
+    const offset = index * 3;
+    positions[offset] = Math.cos(azimuth) * ring * radius;
+    positions[offset + 1] = vertical * radius;
+    positions[offset + 2] = Math.sin(azimuth) * ring * radius;
+    const color = muted.clone();
+    const tint = hash(index, 16);
+    if (tint > 0.82) color.lerp(teal, 0.55);
+    else if (tint > 0.66) color.lerp(rose, 0.48);
+    pointColors.set([color.r, color.g, color.b], offset);
+  }
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -201,6 +392,8 @@ function makeDust(colors) {
     fragmentShader: SOFT_FRAGMENT,
     uniforms: {
       uPixelRatio: { value: 1 },
+      uViewportScale: { value: 1 },
+      uAlphaScale: { value: 1 },
       uPointSize: { value: 0.7 },
       uOpacity: { value: 0.25 },
     },
@@ -223,32 +416,41 @@ function labelNode() {
 
 export function createGalaxy(canvas, data) {
   const colors = readSceneColors();
+  const layout = layoutPosition(data);
+  const nebulaCache = new Map();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 100);
-  camera.position.set(0, 0.35, 4.2);
+  const viewDirection = new THREE.Vector3(0, 0.12, 1).normalize();
+  camera.position.copy(viewDirection).multiplyScalar(4.2);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
-    alpha: false,
+    alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setClearColor(0x05070d, 1);
+  renderer.setClearColor(0x000000, 0);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 1.2;
-  controls.maxDistance = 7;
+  controls.minDistance = 1.0;
+  controls.maxDistance = 9;
   controls.rotateSpeed = 0.5;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.25;
 
+  const centroids = data.article_centroids || [];
   const galaxy = new THREE.Group();
-  const chunkLayer = makeChunkLayer(data, colors);
+  const chunkLayer = makeChunkLayer(data, layout, colors, nebulaCache);
+  const haloLayer = makeHaloLayer(chunkLayer.points.geometry);
+  const centroidLayer = makeSoftLayer(centroids, layout, colors, nebulaCache, 9.0, 0.32);
+  const heroLayer = makeHeroStars(centroids, layout, colors, nebulaCache);
+  galaxy.add(haloLayer);
   galaxy.add(chunkLayer.points);
-  galaxy.add(makeSoftLayer(data.article_centroids || [], colors, 5.0, 0.18));
+  galaxy.add(centroidLayer);
+  galaxy.add(heroLayer);
   scene.add(galaxy);
 
   const dust = makeDust(colors);
@@ -256,9 +458,9 @@ export function createGalaxy(canvas, data) {
 
   const labelsRoot = document.querySelector('#zoom-labels');
   const labelCache = new Map();
-  const labelVectors = (data.article_centroids || []).map((entry) => ({
+  const labelVectors = centroids.map((entry) => ({
     entry,
-    position: new THREE.Vector3(entry.x * 1.8, entry.y * 1.8, entry.z * 1.8),
+    position: new THREE.Vector3(...layout.transform(entry.x, entry.y, entry.z)),
   }));
   const pointer = { x: 0, y: 0, currentX: 0, currentY: 0 };
   let elapsedTime = 0;
@@ -272,23 +474,57 @@ export function createGalaxy(canvas, data) {
   let firstFrame = false;
   let lastLabelUpdate = 0;
   let resizeObserver;
+  let userInteracted = false;
 
-  function setPixelRatio() {
-    const compact = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+  function updateGalaxyScale(aspect) {
+    const stretch = THREE.MathUtils.clamp((aspect - 1) / 0.75, 0, 1);
+    galaxy.scale.x = THREE.MathUtils.lerp(1, 1.95, stretch);
+  }
+
+  function calculateCameraDistance(width, height) {
+    const aspect = width / Math.max(1, height);
+    const verticalTangent = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const horizontalTangent = verticalTangent * aspect;
+    const horizontalRadius = layout.halfExtentX * galaxy.scale.x;
+    const verticalRadius = layout.halfExtentY;
+    const horizontalFill = aspect < 1 ? 0.80 : 0.88;
+    const horizontalDistance = horizontalRadius / (horizontalFill * horizontalTangent);
+    const verticalDistance = verticalRadius / (0.80 * verticalTangent);
+    return THREE.MathUtils.clamp(
+      Math.max(horizontalDistance, verticalDistance),
+      controls.minDistance * 1.6,
+      controls.maxDistance * 0.9,
+    );
+  }
+
+  function setPixelRatio(width = window.innerWidth, height = window.innerHeight) {
+    const compact = window.matchMedia('(pointer: coarse)').matches || width < 768;
     const ratio = Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2);
+    const viewportScale = THREE.MathUtils.clamp(Math.sqrt((width * height) / (1280 * 800)), 0.48, 1);
+    const alphaScale = THREE.MathUtils.clamp(width / 760, 0.36, 1);
     renderer.setPixelRatio(ratio);
-    chunkLayer.points.material.uniforms.uPixelRatio.value = ratio;
-    galaxy.children[1].material.uniforms.uPixelRatio.value = ratio;
-    dust.material.uniforms.uPixelRatio.value = ratio;
+    for (const object of [chunkLayer.points, haloLayer, centroidLayer, heroLayer, dust]) {
+      object.material.uniforms.uPixelRatio.value = ratio;
+      object.material.uniforms.uViewportScale.value = viewportScale;
+      object.material.uniforms.uAlphaScale.value = alphaScale;
+    }
   }
 
   function resize() {
     const width = Math.max(1, window.innerWidth);
     const height = Math.max(1, window.innerHeight);
-    camera.aspect = width / height;
+    const aspect = width / height;
+    camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    setPixelRatio();
+    updateGalaxyScale(aspect);
+    setPixelRatio(width, height);
     renderer.setSize(width, height, false);
+    if (!userInteracted) {
+      const distance = calculateCameraDistance(width, height);
+      controls.target.set(layout.midX * galaxy.scale.x, layout.midY, 0);
+      camera.position.copy(controls.target).addScaledVector(viewDirection, distance);
+      controls.update();
+    }
     if (reducedMotion) renderFrame(performance.now());
   }
 
@@ -416,6 +652,10 @@ export function createGalaxy(canvas, data) {
     pointer.y = ((event.clientY / window.innerHeight) * 2 - 1) * 0.04;
   }
 
+  function markInteracted() {
+    userInteracted = true;
+  }
+
   function handleContextLost(event) {
     event.preventDefault();
     contextLost = true;
@@ -457,6 +697,10 @@ export function createGalaxy(canvas, data) {
     }
   }
 
+  function renderOnce() {
+    renderFrame(performance.now());
+  }
+
   function stop() {
     active = false;
     if (frame) window.cancelAnimationFrame(frame);
@@ -468,6 +712,7 @@ export function createGalaxy(canvas, data) {
     stop();
     resizeObserver?.disconnect();
     controls.removeEventListener('change', renderOnDemand);
+    controls.removeEventListener('start', markInteracted);
     controls.dispose();
     motionQuery.removeEventListener('change', handleMotionChange);
     document.removeEventListener('visibilitychange', handleVisibility);
@@ -487,6 +732,7 @@ export function createGalaxy(canvas, data) {
   controls.autoRotate = !reducedMotion;
   chunkLayer.points.material.uniforms.uTwinkle.value = reducedMotion ? 0 : 1;
   controls.addEventListener('change', renderOnDemand);
+  controls.addEventListener('start', markInteracted);
   motionQuery.addEventListener('change', handleMotionChange);
   document.addEventListener('visibilitychange', handleVisibility);
   window.addEventListener('pointermove', handlePointer, { passive: true });
@@ -496,5 +742,5 @@ export function createGalaxy(canvas, data) {
   resizeObserver.observe(document.documentElement);
   resize();
 
-  return { start, stop, resize, setHighlight, clearHighlight, dispose };
+  return { start, stop, resize, renderOnce, setHighlight, clearHighlight, dispose };
 }
