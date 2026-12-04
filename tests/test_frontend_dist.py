@@ -28,6 +28,7 @@ class ModuleScripts(HTMLParser):
 def test_static_data_is_copied_into_dist():
     assert (DIST / "data" / "map.json").is_file()
     assert (DIST / "data" / "topics.json").is_file()
+    assert (DIST / "demo" / "index.json").is_file()
 
 
 def test_built_index_contains_no_starter_chip_class():
