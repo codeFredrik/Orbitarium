@@ -163,4 +163,4 @@ Root files: `README.md`, `AGENTS.md`, `requirements.txt`, `requirements-dev.txt`
 - Corpus passages are derived from Wikipedia articles licensed under CC BY-SA 4.0.
 - Source card thumbnails load from Wikimedia Commons; see each linked article or Commons file page for its individual image license.
 
-License: to be added by the owner
+Copyright (c) 2026 Fredrik. All rights reserved. Text derived from Wikipedia is CC BY-SA 4.0; images come from Wikimedia Commons under their own licenses.
