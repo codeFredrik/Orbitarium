@@ -8,6 +8,7 @@ import {
 import { matchRecording, replayRecording } from '../lib/demo.js';
 import { renderAnswer } from '../lib/markdown.js';
 import { getState, setState } from '../state.js';
+import { mountSourceCard } from './sourcecard.js';
 
 const CATEGORY_LABELS = {
   solar_system: 'Solar System',
@@ -248,6 +249,18 @@ export function mountChat({ ensureBackendReady } = {}) {
   let activeAbort = null;
   let sheetHeightVh = 62;
   let hideTimer = null;
+  let hoverPeekTimer = null;
+
+  // Mount Source Card before chat Escape listener so Esc closes a pinned card first.
+  const sourceCard = mountSourceCard({
+    onActiveChange: ({ source, pinned }) => {
+      window.dispatchEvent(
+        new CustomEvent('orbitarium:pin-star', {
+          detail: { chunkId: pinned && source ? source.chunk_id : null },
+        }),
+      );
+    },
+  });
 
   function announce(text) {
     liveRegion.textContent = '';
@@ -256,12 +269,15 @@ export function mountChat({ ensureBackendReady } = {}) {
     });
   }
 
-  function applySheetSnap(vh) {
+  function applySheetSnap(vh, { notify = false } = {}) {
     sheetHeightVh = vh;
     if (isMobileViewport()) {
       panel.style.height = `${vh}svh`;
     } else {
       panel.style.height = '';
+    }
+    if (notify) {
+      window.dispatchEvent(new CustomEvent('orbitarium:panel-resize'));
     }
   }
 
@@ -297,6 +313,7 @@ export function mountChat({ ensureBackendReady } = {}) {
     }
     panel.hidden = false;
     applySheetSnap(sheetHeightVh);
+    window.dispatchEvent(new CustomEvent('orbitarium:panel-opening', { detail: { panel } }));
     window.requestAnimationFrame(() => {
       document.documentElement.classList.add('chatting');
     });
@@ -311,6 +328,9 @@ export function mountChat({ ensureBackendReady } = {}) {
 
   function closeChat({ restoreFocus = true, clearHistory = false } = {}) {
     window.clearTimeout(hideTimer);
+    window.clearTimeout(hoverPeekTimer);
+    hoverPeekTimer = null;
+    sourceCard.close({ restoreFocus: false });
     abortActiveStream();
     setStreamingControls(false);
     document.documentElement.classList.remove('chatting');
@@ -377,7 +397,19 @@ export function mountChat({ ensureBackendReady } = {}) {
     turnsEl.scrollTop = Math.max(0, article.offsetTop - 16);
   }
 
+  function getTurnSource(turnEl, citeNum) {
+    const turnRecord = turnEl?._turnData;
+    return (
+      turnRecord?.sources?.find((item) => Number(item?.id) === Number(citeNum)) ||
+      turnRecord?.sources?.[Number(citeNum) - 1] ||
+      null
+    );
+  }
+
   function handleCitationActivate(turnEl, citeNum, clickedCiteBtn) {
+    window.clearTimeout(hoverPeekTimer);
+    hoverPeekTimer = null;
+
     panel.querySelectorAll('.cite[aria-pressed="true"]').forEach((btn) => {
       btn.setAttribute('aria-pressed', 'false');
     });
@@ -396,21 +428,28 @@ export function mountChat({ ensureBackendReady } = {}) {
       const details = sourceRow.closest('details.turn-sources');
       if (details) details.open = true;
       sourceRow.classList.add('is-active');
-      sourceRow.scrollIntoView({
-        block: 'nearest',
-        behavior: isReducedMotion() ? 'auto' : 'smooth',
-      });
+      if (!isMobileViewport()) {
+        sourceRow.scrollIntoView({
+          block: 'nearest',
+          behavior: isReducedMotion() ? 'auto' : 'smooth',
+        });
+      }
     }
 
-    const turnRecord = turnEl._turnData;
-    const source =
-      turnRecord?.sources?.find((item) => Number(item?.id) === Number(citeNum)) ||
-      turnRecord?.sources?.[Number(citeNum) - 1] ||
-      null;
-
+    const source = getTurnSource(turnEl, citeNum);
     if (source) {
+      const anchorEl =
+        clickedCiteBtn || sourceRow?.querySelector('.source-badge') || sourceRow;
       window.dispatchEvent(
-        new CustomEvent('orbitarium:cite', { detail: { source, cite: Number(citeNum) } }),
+        new CustomEvent('orbitarium:cite', {
+          detail: {
+            source,
+            cite: Number(citeNum),
+            turnEl,
+            anchorEl,
+            sourceRowEl: sourceRow,
+          },
+        }),
       );
     }
   }
@@ -423,12 +462,62 @@ export function mountChat({ ensureBackendReady } = {}) {
       return;
     }
 
-    if (event.target.closest('a.source-link')) return;
+    if (event.target.closest('a.source-link') || event.target.closest('#source-card')) return;
     const sourceItem = event.target.closest('.source-item[data-cite]');
     if (sourceItem) {
       const turnEl = sourceItem.closest('.turn');
       if (turnEl) handleCitationActivate(turnEl, sourceItem.dataset.cite, null);
     }
+  });
+
+  function startCitePeek(targetEl) {
+    if (!targetEl || isMobileViewport() || sourceCard.isPinned()) return;
+    const turnEl = targetEl.closest('.turn');
+    const citeNum = targetEl.dataset.cite;
+    const source = getTurnSource(turnEl, citeNum);
+    if (!source) return;
+    const sourceRowEl = turnEl.querySelector(`.source-item[data-cite="${citeNum}"]`);
+    sourceCard.peek({
+      source,
+      cite: Number(citeNum),
+      turnEl,
+      anchorEl: targetEl,
+      sourceRowEl,
+    });
+  }
+
+  turnsEl.addEventListener('mouseover', (event) => {
+    const citeBtn = event.target.closest('button.cite[data-cite]');
+    if (!citeBtn || isMobileViewport()) return;
+    window.clearTimeout(hoverPeekTimer);
+    hoverPeekTimer = window.setTimeout(() => {
+      startCitePeek(citeBtn);
+    }, 250);
+  });
+
+  turnsEl.addEventListener('mouseout', (event) => {
+    const citeBtn = event.target.closest('button.cite[data-cite]');
+    if (!citeBtn) return;
+    if (event.relatedTarget && citeBtn.contains(event.relatedTarget)) return;
+    window.clearTimeout(hoverPeekTimer);
+    hoverPeekTimer = null;
+    sourceCard.hidePeek();
+  });
+
+  turnsEl.addEventListener('focusin', (event) => {
+    const citeTarget = event.target.closest('button.cite[data-cite], button.source-badge[data-cite]');
+    if (!citeTarget || isMobileViewport()) return;
+    window.clearTimeout(hoverPeekTimer);
+    startCitePeek(citeTarget);
+  });
+
+  turnsEl.addEventListener('focusout', (event) => {
+    const citeTarget = event.target.closest('button.cite[data-cite], button.source-badge[data-cite]');
+    if (!citeTarget) return;
+    if (event.relatedTarget && citeTarget.contains(event.relatedTarget)) return;
+    window.clearTimeout(hoverPeekTimer);
+    hoverPeekTimer = null;
+    sourceCard.hidePeek();
   });
 
   // Mobile sheet drag + tap-to-cycle resize
@@ -463,9 +552,9 @@ export function mountChat({ ensureBackendReady } = {}) {
     panel.classList.remove('is-dragging');
     if (draggedDistance < 6) {
       const idx = SNAP_HEIGHTS_VH.indexOf(nearestSnap(sheetHeightVh));
-      applySheetSnap(SNAP_HEIGHTS_VH[(idx + 1) % SNAP_HEIGHTS_VH.length]);
+      applySheetSnap(SNAP_HEIGHTS_VH[(idx + 1) % SNAP_HEIGHTS_VH.length], { notify: true });
     } else {
-      applySheetSnap(nearestSnap(sheetHeightVh));
+      applySheetSnap(nearestSnap(sheetHeightVh), { notify: true });
     }
   }
 
@@ -559,6 +648,7 @@ export function mountChat({ ensureBackendReady } = {}) {
       return;
     }
 
+    sourceCard.close({ restoreFocus: false });
     abortActiveStream();
     openPanel();
 
@@ -797,7 +887,7 @@ export function mountChat({ ensureBackendReady } = {}) {
       if (activeAbort === controller) activeAbort = null;
       setStreamingControls(false);
       setState({ streaming: false });
-      if (!isMobileViewport() && !panel.hidden) {
+      if (!isMobileViewport() && !panel.hidden && !sourceCard.isPinned()) {
         followupInput.focus({ preventScroll: true });
       }
     }
@@ -808,6 +898,8 @@ export function mountChat({ ensureBackendReady } = {}) {
     closeChat,
     resetToLanding: () => closeChat({ restoreFocus: true, clearHistory: true }),
     destroy() {
+      window.clearTimeout(hoverPeekTimer);
+      sourceCard.destroy();
       abortActiveStream();
       panel.remove();
       liveRegion.remove();

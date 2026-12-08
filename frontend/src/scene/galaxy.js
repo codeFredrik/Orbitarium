@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { computeFraming } from '../lib/framing.js';
+import { pickNearestScreen } from '../lib/pick.js';
+import { mountStarLayer } from '../ui/starlayer.js';
 import { categoryColor, readSceneColors } from './colors.js';
+
+export { mountStarLayer };
 
 const SOFT_TONE_GLSL = `
   vec3 softTone(vec3 c) {
@@ -25,7 +30,9 @@ const CHUNK_VERTEX = `
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float pr = uPixelRatio;
     float size = clamp(aSize * 1.35 * uViewportScale * pr * (300.0 / max(0.05, -mv.z)), 1.0 * pr, 19.0 * pr);
+    if (aState > 1.5 && aState < 2.5) size = min(size, 6.0 * pr);
     if (aState > 0.5 && aState < 1.5) size = min(19.0 * pr, size * 2.2);
+    if (aState > 2.5) size = min(24.0 * pr, size * 2.75);
     gl_PointSize = size;
     gl_Position = projectionMatrix * mv;
     vColor = color;
@@ -50,14 +57,15 @@ const CHUNK_FRAGMENT = `
     float alpha = (glow * uBrightness * 0.044 + core * 0.088) * vTwinkle * uAlphaScale;
     vec3 color = vColor * (0.48 + core * 0.14);
 
-    if (vState > 1.5) alpha *= 0.12;
-    if (vState > 0.5 && vState < 1.5) {
+    if (vState > 1.5 && vState < 2.5) alpha *= 0.12;
+    if ((vState > 0.5 && vState < 1.5) || vState > 2.5) {
       float outer = 1.0 - smoothstep(0.44, 0.47, radius);
       float inner = smoothstep(0.36, 0.39, radius);
       float ring = outer * inner;
-      color = mix(vColor, vec3(1.0), core * 0.92);
-      color = mix(color, uAmber, ring);
-      alpha = max(alpha, ring * 0.95 + core * 0.9);
+      float boost = vState > 2.5 ? 1.15 : 1.0;
+      color = mix(vColor, vec3(1.0), core * 0.94);
+      color = mix(color, uAmber * boost, ring);
+      alpha = max(alpha, min(0.95, (ring * 0.95 + core * 0.92) * boost));
     }
 
     gl_FragColor = vec4(softTone(color), min(0.92, alpha));
@@ -77,8 +85,15 @@ const HALO_VERTEX = `
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float pr = uPixelRatio;
+    if (aState > 1.5 && aState < 2.5) {
+      gl_PointSize = 0.0;
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      vColor = color;
+      vState = aState;
+      return;
+    }
     float base = clamp(aSize * 1.35 * uViewportScale * pr * (300.0 / max(0.05, -mv.z)), 1.0 * pr, 19.0 * pr);
-    gl_PointSize = clamp(base * 3.2, 4.0 * pr, 56.0 * pr);
+    gl_PointSize = clamp(base * (aState > 2.5 ? 4.4 : 3.2), 4.0 * pr, (aState > 2.5 ? 72.0 : 56.0) * pr);
     gl_Position = projectionMatrix * mv;
     vColor = color;
     vState = aState;
@@ -95,7 +110,8 @@ const HALO_FRAGMENT = `
     float radius = length(gl_PointCoord - vec2(0.5));
     float falloff = exp(-radius * radius * 16.0) * (1.0 - smoothstep(0.18, 0.5, radius));
     float alpha = falloff * 0.06 * uAlphaScale;
-    if (vState > 1.5) alpha *= 0.12;
+    if (vState > 1.5 && vState < 2.5) alpha *= 0.12;
+    if (vState > 2.5) alpha *= 2.4;
     gl_FragColor = vec4(softTone(vColor * 0.30), min(0.92, alpha));
     #include <colorspace_fragment>
   }
@@ -284,7 +300,7 @@ function makeChunkLayer(data, layout, colors, nebulaCache) {
     blending: THREE.AdditiveBlending,
   });
 
-  return { points: new THREE.Points(geometry, material), states, stateAttribute: geometry.getAttribute('aState') };
+  return { points: new THREE.Points(geometry, material), positions, states, stateAttribute: geometry.getAttribute('aState') };
 }
 
 function makeHaloLayer(chunkGeometry) {
@@ -470,6 +486,45 @@ export function createGalaxy(canvas, data) {
   let resizeObserver;
   let userInteracted = false;
   let autoRotateEnabled = true;
+  let highlightActive = false;
+  let cameraTouchedSinceHighlight = false;
+  let pinnedChunkId = null;
+  let highlightEntries = [];
+  let activeTween = null;
+  let cameraVelocity = 0;
+
+  const initialTarget = new THREE.Vector3();
+  const initialCameraPos = new THREE.Vector3().copy(camera.position);
+  const prevCamPos = new THREE.Vector3().copy(camera.position);
+  const prevTargetPos = new THREE.Vector3().copy(controls.target);
+  const scratchVec = new THREE.Vector3();
+  const scratchMvp = new THREE.Matrix4();
+  const scratchVp = new THREE.Matrix4();
+  const rawX = data.x || [];
+  const rawY = data.y || [];
+  const rawZ = data.z || [];
+  const chunkCategories = data.category || [];
+  const titleIdxArr = data.title_idx || [];
+  const titleTable = data.titles || [];
+
+  function syncAutoRotate() {
+    controls.autoRotate = !reducedMotion && autoRotateEnabled && !highlightActive;
+  }
+
+  function applyHighlightStates() {
+    const selected = new Set(highlightEntries.map((item) => item.chunkId));
+    const hasHighlight = selected.size > 0 || pinnedChunkId !== null;
+    for (let index = 0; index < chunkLayer.states.length; index += 1) {
+      if (index === pinnedChunkId) {
+        chunkLayer.states[index] = 3;
+      } else if (selected.has(index)) {
+        chunkLayer.states[index] = 1;
+      } else {
+        chunkLayer.states[index] = hasHighlight ? 2 : 0;
+      }
+    }
+    chunkLayer.stateAttribute.needsUpdate = true;
+  }
 
   function updateGalaxyScale(aspect) {
     const stretch = THREE.MathUtils.clamp((aspect - 1) / 0.8, 0, 1);
@@ -566,6 +621,8 @@ export function createGalaxy(canvas, data) {
       controls.update();
       controls.enableDamping = prevDamping;
       recenterInScreenSpace(distance);
+      initialTarget.copy(controls.target);
+      initialCameraPos.copy(camera.position);
     }
     if (reducedMotion) renderFrame(performance.now());
   }
@@ -624,6 +681,23 @@ export function createGalaxy(canvas, data) {
 
   function renderFrame(now = performance.now()) {
     if (contextLost) return;
+    if (activeTween) {
+      const rawT = Math.min(1, Math.max(0, (now - activeTween.startTime) / activeTween.durationMs));
+      const ease = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - ((-2 * rawT + 2) ** 3) / 2;
+      controls.target.lerpVectors(activeTween.fromTarget, activeTween.toTarget, ease);
+      camera.position.lerpVectors(activeTween.fromPos, activeTween.toPos, ease);
+      const prevDamping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.update();
+      controls.enableDamping = prevDamping;
+      if (rawT >= 1) {
+        activeTween = null;
+        cameraVelocity = 0;
+      } else {
+        cameraVelocity = 1;
+      }
+    }
+
     if (!reducedMotion) {
       const delta = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 0;
       lastFrameTime = now;
@@ -631,14 +705,24 @@ export function createGalaxy(canvas, data) {
       chunkLayer.points.material.uniforms.uTime.value = elapsedTime;
       pointer.currentX += (pointer.x - pointer.currentX) * 0.04;
       pointer.currentY += (pointer.y - pointer.currentY) * 0.04;
-      if (autoRotateEnabled) {
+      if (autoRotateEnabled && !highlightActive) {
         galaxyRotation += delta * 0.012;
         dust.rotation.y += delta * 0.004;
       }
       galaxy.rotation.x = pointer.currentY;
       galaxy.rotation.y = galaxyRotation + pointer.currentX;
-      controls.update();
+      if (!activeTween) {
+        controls.update();
+        const camDelta =
+          camera.position.distanceTo(prevCamPos) + controls.target.distanceTo(prevTargetPos);
+        cameraVelocity = camDelta < 1e-4 ? 0 : camDelta;
+      }
+    } else if (!activeTween) {
+      cameraVelocity = 0;
     }
+
+    prevCamPos.copy(camera.position);
+    prevTargetPos.copy(controls.target);
     renderer.render(scene, camera);
     updateLabels(now);
     if (!firstFrame) {
@@ -678,10 +762,18 @@ export function createGalaxy(canvas, data) {
   function handleMotionChange(event) {
     reducedMotion = event.matches;
     controls.enableDamping = !reducedMotion;
-    controls.autoRotate = !reducedMotion && autoRotateEnabled;
+    syncAutoRotate();
     chunkLayer.points.material.uniforms.uTwinkle.value = reducedMotion ? 0 : 1;
     lastFrameTime = 0;
     if (reducedMotion) {
+      if (activeTween) {
+        controls.target.copy(activeTween.toTarget);
+        camera.position.copy(activeTween.toPos);
+        controls.enableDamping = false;
+        controls.update();
+        activeTween = null;
+        cameraVelocity = 0;
+      }
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
       renderOnDemand();
@@ -698,6 +790,11 @@ export function createGalaxy(canvas, data) {
 
   function markInteracted() {
     userInteracted = true;
+    cameraTouchedSinceHighlight = true;
+    if (activeTween) {
+      activeTween = null;
+      cameraVelocity = 0;
+    }
   }
 
   function handleContextLost(event) {
@@ -716,19 +813,227 @@ export function createGalaxy(canvas, data) {
     }
   }
 
-  function setHighlight(chunkIds) {
-    const selected = new Set(chunkIds || []);
-    for (let index = 0; index < chunkLayer.states.length; index += 1) {
-      chunkLayer.states[index] = selected.has(index) ? 1 : 2;
-    }
-    chunkLayer.stateAttribute.needsUpdate = true;
+  function setHighlight(input) {
+    const items = Array.isArray(input) ? input : [];
+    highlightEntries = items
+      .map((item, idx) => {
+        if (typeof item === 'number') {
+          return { id: idx + 1, chunkId: item };
+        }
+        if (item && typeof item === 'object') {
+          const chunkId = Number(item.chunk_id ?? item.chunkId);
+          return Number.isInteger(chunkId) ? { id: Number(item.id || idx + 1), chunkId } : null;
+        }
+        return null;
+      })
+      .filter((entry) => entry && Number.isInteger(entry.chunkId) && entry.chunkId >= 0 && entry.chunkId < chunkLayer.states.length);
+
+    pinnedChunkId = null;
+    cameraTouchedSinceHighlight = false;
+    highlightActive = highlightEntries.length > 0;
+    syncAutoRotate();
+    applyHighlightStates();
+    renderOnDemand();
+  }
+
+  function setPinned(chunkId) {
+    const num = Number(chunkId);
+    pinnedChunkId =
+      chunkId !== null && Number.isInteger(num) && num >= 0 && num < chunkLayer.states.length
+        ? num
+        : null;
+    applyHighlightStates();
     renderOnDemand();
   }
 
   function clearHighlight() {
+    highlightEntries = [];
+    pinnedChunkId = null;
+    highlightActive = false;
+    cameraTouchedSinceHighlight = false;
+    activeTween = null;
+    cameraVelocity = 0;
+    syncAutoRotate();
     chunkLayer.states.fill(0);
     chunkLayer.stateAttribute.needsUpdate = true;
     renderOnDemand();
+  }
+
+  function startTween({ toTarget, toPos, durationMs, immediate }) {
+    activeTween = null;
+    if (immediate || reducedMotion) {
+      controls.target.copy(toTarget);
+      camera.position.copy(toPos);
+      const prevDamping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.update();
+      controls.enableDamping = prevDamping;
+      prevCamPos.copy(camera.position);
+      prevTargetPos.copy(controls.target);
+      cameraVelocity = 0;
+      renderFrame(performance.now());
+      return;
+    }
+
+    activeTween = {
+      startTime: performance.now(),
+      durationMs,
+      fromTarget: controls.target.clone(),
+      toTarget: toTarget.clone(),
+      fromPos: camera.position.clone(),
+      toPos: toPos.clone(),
+    };
+    cameraVelocity = 1;
+    if (active && !document.hidden && !frame) {
+      frame = window.requestAnimationFrame(animate);
+    }
+  }
+
+  function glideToHighlight({ panelWidthPx = 0, immediate = false } = {}) {
+    if (highlightEntries.length === 0) return;
+
+    galaxy.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+
+    const posAttr = chunkLayer.points.geometry.getAttribute('position');
+    const worldPoints = [];
+    for (const entry of highlightEntries) {
+      if (entry.chunkId < 0 || entry.chunkId >= posAttr.count) continue;
+      scratchVec.fromBufferAttribute(posAttr, entry.chunkId).applyMatrix4(galaxy.matrixWorld);
+      worldPoints.push([scratchVec.x, scratchVec.y, scratchVec.z]);
+    }
+    if (worldPoints.length === 0) return;
+
+    const framing = computeFraming(
+      worldPoints,
+      {
+        position: camera.position,
+        target: controls.target,
+        fov: camera.fov,
+        minDistance: controls.minDistance,
+        maxDistance: controls.maxDistance,
+      },
+      { width: window.innerWidth, height: window.innerHeight },
+      { panelWidthPx },
+    );
+
+    const toTarget = new THREE.Vector3(framing.target.x, framing.target.y, framing.target.z);
+    const dir = camera.position.clone().sub(controls.target);
+    if (dir.lengthSq() < 1e-6) dir.copy(viewDirection);
+    dir.normalize();
+    const toPos = toTarget.clone().addScaledVector(dir, framing.distance);
+
+    startTween({ toTarget, toPos, durationMs: 900, immediate });
+  }
+
+  function resetCamera({ immediate = false } = {}) {
+    highlightActive = false;
+    userInteracted = false;
+    cameraTouchedSinceHighlight = false;
+    autoRotateEnabled = true;
+    syncAutoRotate();
+
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    updateGalaxyScale(width / height);
+    const distance = calculateCameraDistance(width, height);
+    const baseTarget = new THREE.Vector3(0, 0, 0);
+    const basePos = viewDirection.clone().multiplyScalar(distance);
+
+    // Solve recenter shift without mutating the live camera before tweening.
+    const savedTarget = controls.target.clone();
+    const savedPos = camera.position.clone();
+    const prevDamping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.target.copy(baseTarget);
+    camera.position.copy(basePos);
+    controls.update();
+    recenterInScreenSpace(distance);
+    const fittedTarget = controls.target.clone();
+    const fittedPos = camera.position.clone();
+    controls.target.copy(savedTarget);
+    camera.position.copy(savedPos);
+    controls.update();
+    controls.enableDamping = prevDamping;
+
+    initialTarget.copy(fittedTarget);
+    initialCameraPos.copy(fittedPos);
+    startTween({ toTarget: fittedTarget, toPos: fittedPos, durationMs: 700, immediate });
+  }
+
+  function getChunkInfo(chunkIndex) {
+    const idx = Number(chunkIndex);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= data.n) return null;
+    const title = titleTable[titleIdxArr[idx]] || '';
+    const category = chunkCategories[idx] || 'space_science';
+    return {
+      chunkId: idx,
+      title,
+      category,
+      rawCoords: [Number(rawX[idx]) || 0, Number(rawY[idx]) || 0, Number(rawZ[idx]) || 0],
+    };
+  }
+
+  function projectChunk(chunkIndex) {
+    const idx = Number(chunkIndex);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= data.n) return null;
+    galaxy.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    const posAttr = chunkLayer.points.geometry.getAttribute('position');
+    scratchVec.fromBufferAttribute(posAttr, idx).applyMatrix4(galaxy.matrixWorld).project(camera);
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const x = (scratchVec.x * 0.5 + 0.5) * width;
+    const y = (-scratchVec.y * 0.5 + 0.5) * height;
+    const inFront = scratchVec.z >= -1 && scratchVec.z <= 1;
+    const onScreen = inFront && x >= 0 && x <= width && y >= 0 && y <= height;
+    const info = getChunkInfo(idx);
+    return {
+      ...info,
+      x,
+      y,
+      inFront,
+      onScreen,
+    };
+  }
+
+  function getHighlightScreenPositions() {
+    if (highlightEntries.length === 0) return [];
+    galaxy.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    const posAttr = chunkLayer.points.geometry.getAttribute('position');
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const results = [];
+    for (const entry of highlightEntries) {
+      if (entry.chunkId < 0 || entry.chunkId >= posAttr.count) continue;
+      scratchVec.fromBufferAttribute(posAttr, entry.chunkId).applyMatrix4(galaxy.matrixWorld).project(camera);
+      if (scratchVec.z < -1 || scratchVec.z > 1) continue;
+      results.push({
+        id: entry.id,
+        chunkId: entry.chunkId,
+        x: (scratchVec.x * 0.5 + 0.5) * width,
+        y: (-scratchVec.y * 0.5 + 0.5) * height,
+      });
+    }
+    return results;
+  }
+
+  function pickNearest(screenX, screenY, maxPx = 18) {
+    galaxy.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+    scratchVp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    scratchMvp.multiplyMatrices(scratchVp, galaxy.matrixWorld);
+    return pickNearestScreen(
+      screenX,
+      screenY,
+      chunkLayer.positions,
+      scratchMvp.elements,
+      window.innerWidth,
+      window.innerHeight,
+      maxPx,
+    );
   }
 
   function start() {
@@ -747,7 +1052,7 @@ export function createGalaxy(canvas, data) {
 
   function setAutoRotate(enabled) {
     autoRotateEnabled = Boolean(enabled);
-    controls.autoRotate = !reducedMotion && autoRotateEnabled;
+    syncAutoRotate();
     if (!autoRotateEnabled) lastFrameTime = 0;
   }
 
@@ -792,7 +1097,7 @@ export function createGalaxy(canvas, data) {
   }
 
   controls.enableDamping = !reducedMotion;
-  controls.autoRotate = !reducedMotion;
+  syncAutoRotate();
   chunkLayer.points.material.uniforms.uTwinkle.value = reducedMotion ? 0 : 1;
   controls.addEventListener('change', renderOnDemand);
   controls.addEventListener('start', markInteracted);
@@ -805,5 +1110,24 @@ export function createGalaxy(canvas, data) {
   resizeObserver.observe(document.documentElement);
   resize();
 
-  return { start, stop, resize, renderOnce, setAutoRotate, setAzimuth, setHighlight, clearHighlight, dispose };
+  return {
+    start,
+    stop,
+    resize,
+    renderOnce,
+    setAutoRotate,
+    setAzimuth,
+    setHighlight,
+    setPinned,
+    clearHighlight,
+    glideToHighlight,
+    resetCamera,
+    getHighlightScreenPositions,
+    pickNearest,
+    getChunkInfo,
+    projectChunk,
+    getCameraVelocity: () => cameraVelocity,
+    hasUserTouchedCamera: () => cameraTouchedSinceHighlight,
+    dispose,
+  };
 }

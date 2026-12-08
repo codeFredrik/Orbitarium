@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -59,3 +60,7 @@ def test_entry_bundle_is_small_and_three_is_separate():
         for chunk in three_chunks
         for marker in ("WebGLRenderer", "OrbitControls", "ShaderMaterial")
     ), "Separate Three.js chunk does not appear to contain Three.js code"
+
+    lazy_chunks = [p for p in (DIST / "assets").glob("*.js") if p != entry]
+    total_lazy_gzip = sum(len(gzip.compress(p.read_bytes(), compresslevel=9)) for p in lazy_chunks)
+    assert total_lazy_gzip < 260_000, f"lazy JS chunks total gzip={total_lazy_gzip:,} bytes (>= 260 KB)"

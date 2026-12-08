@@ -1,9 +1,9 @@
 import { getState, subscribe } from '../state.js';
 
 const MODE_LABELS = {
-  probing: 'Checking archive…',
-  live: 'Live archive',
-  demo: 'Demo archive',
+  probing: 'Connecting…',
+  live: 'Live',
+  demo: 'Demo · recorded answers',
   waking: 'Waking observatory…',
 };
 
@@ -52,7 +52,7 @@ export function mountStatusPill({ onHomeReset, onSwitchToDemo } = {}) {
         data-mode="probing"
       >
         <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-label">Checking archive…</span>
+        <span class="status-label">Connecting…</span>
       </button>
       <div id="status-note" class="status-note" role="note" hidden>
         <p id="status-note-text" class="status-note-text"></p>
