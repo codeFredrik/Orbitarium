@@ -1,14 +1,66 @@
-import {
-  ApiError,
-  RateLimitError,
-  loadDemoIndex,
-  loadRecording,
-  postChat,
-} from '../api.js';
 import { matchRecording, replayRecording } from '../lib/demo.js';
 import { renderAnswer } from '../lib/markdown.js';
 import { getState, setState } from '../state.js';
 import { mountSourceCard } from './sourcecard.js';
+
+let apiModule = null;
+let apiModulePromise = null;
+
+function loadApiModule() {
+  if (!apiModulePromise) {
+    apiModulePromise = import('../api.js').then((mod) => {
+      apiModule = mod;
+      return mod;
+    });
+  }
+  return apiModulePromise;
+}
+
+const REFUSAL_STATUSES = new Set([
+  'refused_off_topic',
+  'ungrounded_rejected',
+  'entity_check',
+  'refused',
+]);
+
+let sourcesBlockCounter = 0;
+
+/**
+ * Partition returned sources into those cited inline as `[n]` in the answer text
+ * and the remaining uncited sources, preserving returned order.
+ */
+export function splitCitedSources(sources, answerText = '') {
+  if (!Array.isArray(sources) || sources.length === 0) {
+    return { cited: [], uncited: [] };
+  }
+
+  const citedIndices = new Set();
+  const text = String(answerText ?? '');
+  const pattern = /\[(\d{1,2})\]/g;
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    const num = Number(match[1]);
+    if (!Number.isInteger(num) || num < 1) continue;
+    let idx = sources.findIndex((item) => Number(item?.id) === num);
+    if (idx < 0 && num <= sources.length) {
+      idx = num - 1;
+    }
+    if (idx >= 0 && idx < sources.length) {
+      citedIndices.add(idx);
+    }
+  }
+
+  const cited = [];
+  const uncited = [];
+  sources.forEach((source, index) => {
+    if (citedIndices.has(index)) {
+      cited.push(source);
+    } else {
+      uncited.push(source);
+    }
+  });
+  return { cited, uncited };
+}
 
 const CATEGORY_LABELS = {
   solar_system: 'Solar System',
@@ -162,9 +214,34 @@ function buildSourceRow(source, displayIndex) {
   return li;
 }
 
-function renderSourcesBlock(extrasEl, sources) {
+function buildSourceListElement(allSources, items, { id = '', className = 'sources-list', hidden = false } = {}) {
+  const list = document.createElement('ol');
+  list.className = className;
+  if (id) list.id = id;
+  if (hidden) list.hidden = true;
+  for (const source of items) {
+    const originalIndex = allSources.indexOf(source);
+    list.append(buildSourceRow(source, originalIndex >= 0 ? originalIndex : 0));
+  }
+  return list;
+}
+
+function buildSourceHeading(text) {
+  const heading = document.createElement('div');
+  heading.className = 'sources-group-heading';
+  heading.textContent = text;
+  return heading;
+}
+
+function renderSourcesBlock(
+  extrasEl,
+  sources,
+  { answerText = '', isRefusal = false, uncitedExpanded = false, listId = '', onToggleUncited } = {},
+) {
   extrasEl.querySelector('.turn-sources')?.remove();
-  if (!Array.isArray(sources) || sources.length === 0) return;
+  if (isRefusal || !Array.isArray(sources) || sources.length === 0) return;
+
+  const { cited, uncited } = splitCitedSources(sources, answerText);
 
   const details = document.createElement('details');
   details.className = 'turn-sources';
@@ -174,13 +251,58 @@ function renderSourcesBlock(extrasEl, sources) {
   summary.className = 'sources-summary';
   summary.textContent = `Sources (${sources.length})`;
 
-  const list = document.createElement('ol');
-  list.className = 'sources-list';
-  sources.forEach((source, index) => {
-    list.append(buildSourceRow(source, index));
-  });
+  const body = document.createElement('div');
+  body.className = 'sources-body';
 
-  details.append(summary, list);
+  if (cited.length > 0) {
+    const citedGroup = document.createElement('div');
+    citedGroup.className = 'sources-group sources-group-cited';
+    citedGroup.append(
+      buildSourceHeading('Cited'),
+      buildSourceListElement(sources, cited),
+    );
+    body.append(citedGroup);
+
+    if (uncited.length > 0) {
+      const uncitedGroup = document.createElement('div');
+      uncitedGroup.className = 'sources-group sources-group-uncited';
+
+      const targetId = listId || `sources-uncited-${++sourcesBlockCounter}`;
+      const expanded = Boolean(uncitedExpanded);
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'sources-disclosure';
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-controls', targetId);
+      toggle.textContent = `Also retrieved (${uncited.length})`;
+
+      const uncitedList = buildSourceListElement(sources, uncited, {
+        id: targetId,
+        className: 'sources-list sources-list-uncited',
+        hidden: !expanded,
+      });
+
+      toggle.addEventListener('click', () => {
+        const nextExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(nextExpanded));
+        uncitedList.hidden = !nextExpanded;
+        onToggleUncited?.(nextExpanded);
+      });
+
+      uncitedGroup.append(toggle, uncitedList);
+      body.append(uncitedGroup);
+    }
+  } else {
+    const retrievedGroup = document.createElement('div');
+    retrievedGroup.className = 'sources-group sources-group-retrieved';
+    retrievedGroup.append(
+      buildSourceHeading('Retrieved'),
+      buildSourceListElement(sources, uncited),
+    );
+    body.append(retrievedGroup);
+  }
+
+  details.append(summary, body);
   extrasEl.prepend(details);
 }
 
@@ -188,6 +310,7 @@ function renderSourcesBlock(extrasEl, sources) {
  * Mount the Orbitarium chat drawer/sheet and streaming turn controller.
  */
 export function mountChat({ ensureBackendReady } = {}) {
+  loadApiModule();
   const panel = document.createElement('aside');
   panel.id = 'chat-panel';
   panel.className = 'chat-panel';
@@ -427,6 +550,14 @@ export function mountChat({ ensureBackendReady } = {}) {
     if (sourceRow) {
       const details = sourceRow.closest('details.turn-sources');
       if (details) details.open = true;
+      const hiddenUncited = sourceRow.closest('.sources-list-uncited[hidden]');
+      if (hiddenUncited) {
+        const disclosure = hiddenUncited.previousElementSibling;
+        if (disclosure?.classList.contains('sources-disclosure')) {
+          disclosure.setAttribute('aria-expanded', 'true');
+        }
+        hiddenUncited.hidden = false;
+      }
       sourceRow.classList.add('is-active');
       if (!isMobileViewport()) {
         sourceRow.scrollIntoView({
@@ -599,11 +730,14 @@ export function mountChat({ ensureBackendReady } = {}) {
   async function runDemoNoMatch(turn, ui) {
     ui.statusLine.remove();
     ui.answerEl.setAttribute('aria-busy', 'false');
+    turn.sources = [];
+    ui.extrasEl.querySelector('.turn-sources')?.remove();
     clearGalaxyHighlights();
 
     let index = null;
     try {
-      index = await loadDemoIndex();
+      const api = apiModule || (await loadApiModule());
+      index = await api.loadDemoIndex();
     } catch {
       index = null;
     }
@@ -642,6 +776,8 @@ export function mountChat({ ensureBackendReady } = {}) {
       await ensureBackendReady();
     }
 
+    const api = apiModule || (await loadApiModule());
+
     const current = getState();
     if (current.mode === 'waking') {
       setState({ wakingFeedback: 'Still connecting…' });
@@ -679,11 +815,44 @@ export function mountChat({ ensureBackendReady } = {}) {
     let rafPending = false;
     let streamDone = false;
     let doneStatus = 'success';
+    let uncitedExpanded = false;
+    let lastSourcesRenderKey = null;
+    const uncitedListId = `sources-uncited-${++sourcesBlockCounter}`;
+
+    const syncSourcesBlock = ({ force = false, isRefusal = false } = {}) => {
+      if (isRefusal) {
+        turn.sources = [];
+        lastSourcesRenderKey = 'refusal';
+        renderSourcesBlock(ui.extrasEl, [], { isRefusal: true });
+        return;
+      }
+      if (turn.sources.length === 0) {
+        lastSourcesRenderKey = 'empty';
+        renderSourcesBlock(ui.extrasEl, [], { isRefusal: false });
+        return;
+      }
+      const { cited } = splitCitedSources(turn.sources, turn.text);
+      const nextKey = `${turn.sources.length}:${cited.map((s) => turn.sources.indexOf(s)).join(',')}`;
+      if (!force && nextKey === lastSourcesRenderKey) return;
+      lastSourcesRenderKey = nextKey;
+      renderSourcesBlock(ui.extrasEl, turn.sources, {
+        answerText: turn.text,
+        isRefusal: false,
+        uncitedExpanded,
+        listId: uncitedListId,
+        onToggleUncited: (expanded) => {
+          uncitedExpanded = expanded;
+        },
+      });
+    };
 
     const paintStreaming = () => {
       rafPending = false;
       if (streamDone) return;
       ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: true });
+      if (turn.sources.length > 0) {
+        syncSourcesBlock();
+      }
     };
 
     const schedulePaint = () => {
@@ -698,9 +867,10 @@ export function mountChat({ ensureBackendReady } = {}) {
         const list = Array.isArray(data) ? data : [];
         turn.sources = list;
         if (list.length > 0) {
-          renderSourcesBlock(ui.extrasEl, list);
+          syncSourcesBlock({ force: true });
           emitSourcesHighlight(list);
         } else {
+          syncSourcesBlock({ force: true });
           clearGalaxyHighlights();
         }
         if (turn.text) schedulePaint();
@@ -725,35 +895,40 @@ export function mountChat({ ensureBackendReady } = {}) {
       if (eventName === 'done') {
         streamDone = true;
         doneStatus = data?.status || 'success';
+        if (REFUSAL_STATUSES.has(doneStatus)) {
+          syncSourcesBlock({ force: true, isRefusal: true });
+          clearGalaxyHighlights();
+          return;
+        }
         if (Array.isArray(data?.sources) && turn.sources.length === 0 && data.sources.length > 0) {
           turn.sources = data.sources;
-          renderSourcesBlock(ui.extrasEl, turn.sources);
+          syncSourcesBlock({ force: true });
           emitSourcesHighlight(turn.sources);
         }
         return;
       }
 
       if (eventName === 'error') {
-        throw new ApiError(500, data?.message || data?.detail || 'Archive stream interrupted.');
+        throw new api.ApiError(500, data?.message || data?.detail || 'Archive stream interrupted.');
       }
     };
 
     try {
       const modeSnapshot = getState();
       if (modeSnapshot.mode === 'demo') {
-        const index = await loadDemoIndex();
+        const index = await api.loadDemoIndex();
         const match = matchRecording(question, index);
         if (!match) {
           await runDemoNoMatch(turn, ui);
           return;
         }
-        const recording = await loadRecording(match.id);
+        const recording = await api.loadRecording(match.id);
         await replayRecording(recording, onStreamEvent, {
           signal: controller.signal,
           reducedMotion: isReducedMotion(),
         });
       } else {
-        await postChat(
+        await api.postChat(
           {
             apiBase: modeSnapshot.apiBase,
             message: question,
@@ -769,6 +944,7 @@ export function mountChat({ ensureBackendReady } = {}) {
         ui.statusLine.remove();
         ui.answerEl.setAttribute('aria-busy', 'false');
         ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: false });
+        syncSourcesBlock({ force: true });
         turn.outcome = 'stopped';
         document.documentElement.dataset.turnState = 'stopped';
         announce('Response stopped.');
@@ -778,15 +954,12 @@ export function mountChat({ ensureBackendReady } = {}) {
       streamDone = true;
       ui.statusLine.remove();
       ui.answerEl.setAttribute('aria-busy', 'false');
-      ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: false });
 
-      const isRefusal =
-        doneStatus === 'refused_off_topic' ||
-        doneStatus === 'ungrounded_rejected' ||
-        doneStatus === 'entity_check' ||
-        doneStatus === 'refused';
+      const isRefusal = REFUSAL_STATUSES.has(doneStatus);
 
       if (isRefusal) {
+        syncSourcesBlock({ force: true, isRefusal: true });
+        ui.answerEl.innerHTML = renderAnswer(turn.text, [], { streaming: false });
         clearGalaxyHighlights();
         turn.outcome = 'refused';
         document.documentElement.dataset.turnState = 'refused';
@@ -805,6 +978,8 @@ export function mountChat({ ensureBackendReady } = {}) {
         });
         announce('Observatory could not answer that question.');
       } else {
+        ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: false });
+        syncSourcesBlock({ force: true });
         const isDegraded = doneStatus === 'degraded' || doneStatus === 'degraded_offline';
         if (isDegraded) {
           appendStateNote(ui.extrasEl, {
@@ -832,6 +1007,7 @@ export function mountChat({ ensureBackendReady } = {}) {
         ui.statusLine.remove();
         ui.answerEl.setAttribute('aria-busy', 'false');
         ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: false });
+        syncSourcesBlock({ force: true });
         turn.outcome = 'stopped';
         document.documentElement.dataset.turnState = 'stopped';
         announce('Response stopped.');
@@ -843,9 +1019,10 @@ export function mountChat({ ensureBackendReady } = {}) {
       if (turn.text) {
         ui.answerEl.innerHTML = renderAnswer(turn.text, turn.sources, { streaming: false });
       }
+      syncSourcesBlock({ force: true });
       clearGalaxyHighlights();
 
-      if (error instanceof RateLimitError) {
+      if (error instanceof api.RateLimitError) {
         turn.outcome = 'ratelimit';
         document.documentElement.dataset.turnState = 'ratelimit';
         appendStateNote(ui.extrasEl, {
